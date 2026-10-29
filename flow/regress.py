@@ -7,6 +7,9 @@ For every block and configuration in tests/manifest.yaml (+ manifest.d/):
                the RTL (formal, or gate-level simulation where noted)
 
     regress.py [--libs sky130hd,nangate45] [--only DW01_add,DW_div] [-j 16]
+    regress.py --spec-only [--quick]   (no circt-abc needed: what CI runs;
+                                        --quick: each block's first config)
+Exit status 1 if any job failed.
 """
 from __future__ import annotations
 
@@ -52,23 +55,27 @@ def main():
     ap.add_argument("--only", default="")
     ap.add_argument("-j", "--jobs", type=int, default=min(16, os.cpu_count() or 4))
     ap.add_argument("--out", type=Path, default=LIBROOT / "results")
+    ap.add_argument("--spec-only", action="store_true",
+                    help="only the spec checks (no synthesis, no circt-abc)")
+    ap.add_argument("--quick", action="store_true",
+                    help="only the first configuration of each block")
     ap.add_argument("--summary-only", action="store_true",
                     help="rebuild summary.md from the result.json files on disk")
     a = ap.parse_args()
     a.out = a.out.resolve()
     os.environ["CIP_CELL_CACHE"] = str(a.out / ".cells")   # inherited by job.py
-    libs = a.libs.split(",")
+    libs = [] if a.spec_only else a.libs.split(",")
     only = set(filter(None, a.only.split(",")))
     jobs = []
     for ip, m in MANIFEST.items():
         if only and ip not in only:
             continue
-        for p in m["configs"]:
+        for p in m["configs"][:1] if a.quick else m["configs"]:
             jobs.append((ip, p, None, ["spec", ip, json.dumps(p)], a.out / "spec" / ip / tag(p)))
             for lib in libs:
                 jobs.append((ip, p, lib, ["synth", ip, json.dumps(p), lib],
                              a.out / lib / ip / tag(p)))
-    if CHIPWARE:
+    if CHIPWARE and libs:
         for ip in CW_WRAPPERS:
             if not only or ip in only:
                 jobs.append((ip, {}, "sky130hd", ["synth", ip, "{}", "sky130hd"],
@@ -80,8 +87,7 @@ def main():
             r = json.loads(f.read_text()) if f.exists() else {"error": "not run"}
             r.update(ip=ip, params=p, lib=lib)
             results.append(r)
-        write_summary(results, libs, a.out)
-        return
+        sys.exit(0 if write_summary(results, libs, a.out) else 1)
     print(f"[regress] {len(jobs)} jobs, {a.jobs} in parallel", flush=True)
     with ThreadPoolExecutor(a.jobs) as ex:
         futs = [(j, ex.submit(run_job, j[3], j[4])) for j in jobs]
@@ -95,7 +101,7 @@ def main():
                 v += f"/{r['gate_sim']}"
             print(f"  {ip:18s} {fmt_cfg(p):48s} {lib or 'spec':10s} "
                   f"{r.get('error', v)[:60]}", flush=True)
-    write_summary(results, libs, a.out)
+    sys.exit(0 if write_summary(results, libs, a.out) else 1)
 
 
 def ok(r):
@@ -146,6 +152,7 @@ def write_summary(results, libs, out: Path):
                          f"{(r.get('error') or r.get('detail') or '')[:300]!r}")
     (out / "summary.md").write_text("\n".join(lines) + "\n")
     print(f"[regress] {n_ok}/{len(results)} passed -> {out / 'summary.md'}")
+    return n_ok == len(results)
 
 
 if __name__ == "__main__":

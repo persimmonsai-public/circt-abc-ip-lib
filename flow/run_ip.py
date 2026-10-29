@@ -29,9 +29,8 @@ HERE = Path(__file__).resolve().parent
 LIBROOT = HERE.parent
 CIRCT_ABC = Path(os.environ.get("CIRCT_ABC_ROOT", LIBROOT.parent / "circt-abc"))
 sys.path.insert(0, str(CIRCT_ABC / "scripts"))
-
-from circt_flow.config import FlowConfig  # noqa: E402
-from circt_flow import stages  # noqa: E402
+# circt_flow is imported in synthesize(): the spec checks, which import this
+# module for YOSYS and the liberty names, run without a circt-abc checkout.
 
 CIRCT_BIN = CIRCT_ABC / "third_party" / "circt" / "build" / "bin"
 CIRCT_VERILOG = Path(os.environ.get("CIRCT_VERILOG", CIRCT_BIN / "circt-verilog"))
@@ -119,6 +118,8 @@ def stat(netlist: Path, top: str, lib: Path) -> dict:
 
 def synthesize(top: str, files, params: dict, lib: Path, out: Path,
                clock_ps: int = 2000, defines=(), clock_gating: bool = False) -> dict:
+    from circt_flow.config import FlowConfig
+    from circt_flow import stages
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     if not is_public_lib(lib):

@@ -1,0 +1,61 @@
+# Quick spec check on every push and pull request: the first configuration
+# of every block against its specification (SAT proof or reference-model
+# simulation), with the OSS CAD Suite release the formal container pins.
+# Synthesis is not run here: it needs a circt-abc build.
+name: ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  spec-quick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pyyaml numpy
+
+      - name: Cache the OSS CAD Suite
+        uses: actions/cache@v4
+        with:
+          path: ~/ocs
+          key: ocs-${{ hashFiles('tools/formal/Dockerfile') }}
+      - name: Install the OSS CAD Suite
+        run: |
+          tools/ci/oss_cad_suite.sh ~/ocs
+          echo "$HOME/ocs/oss-cad-suite/bin" >> "$GITHUB_PATH"
+          echo "YOSYS=$HOME/ocs/oss-cad-suite/bin/yosys" >> "$GITHUB_ENV"
+
+      - name: Tool versions
+        run: |
+          yosys -V
+          iverilog -V 2>/dev/null | head -1
+          python3 --version
+
+      - name: Spec checks (first configuration of every block)
+        run: python3 flow/regress.py --spec-only --quick -j "$(nproc)"
+
+      - name: Summary
+        if: always()
+        run: |
+          [ -f results/summary.md ] && cat results/summary.md >> "$GITHUB_STEP_SUMMARY" || true
+
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: spec-results
+          path: |
+            results/summary.md
+            results/spec/**/result.json
+            results/spec/**/*.log
+          if-no-files-found: ignore

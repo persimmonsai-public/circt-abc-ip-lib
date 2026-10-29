@@ -145,4 +145,18 @@ See `results/summary.md` after a run; the latest run, and the circt-abc issues i
   also be named one by one: `CIRCT_VERILOG`, `CIRCT_OPT`, `CIRCT_ABC_OPT`,
   `YOSYS`, `ABC_BIN`.
 - Icarus Verilog for simulation (on `PATH`, or `IVERILOG_BIN`).
-- Python 3.9+ with PyYAML.
+- Python 3.9+ with PyYAML. The floating-point and fixed-point spec checks also
+  need NumPy.
+- The spec checks alone (`flow/regress.py --spec-only`) need no circt-abc:
+  Yosys with the slang frontend, Icarus Verilog and Python, as in the OSS
+  CAD Suite release `tools/ci/oss_cad_suite.sh` installs.
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push and pull request: the first
+configuration of every block against its specification
+(`flow/regress.py --spec-only --quick`), with the OSS CAD Suite release
+pinned in `tools/formal/Dockerfile`. It takes a few minutes. Synthesis,
+the netlist checks, the full configuration set, the planted-bug controls
+and the formal proofs are not run there: they need circt-abc or hours of
+compute; run them locally.

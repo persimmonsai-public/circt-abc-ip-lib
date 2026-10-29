@@ -10,6 +10,7 @@ requires each to be caught:
                      with the same pins; the netlist check must FAIL.
 
     controls.py [--only IP,IP]   (needs results/ from a regression run)
+    controls.py --spec-only      (the spec controls only: no netlists needed)
 Writes results/controls.md. Exit status is non-zero if any bug escaped.
 """
 from __future__ import annotations
@@ -88,7 +89,7 @@ def run_job(args, out, env=None):
 def formal_controls(only) -> int:
     """--formal: every planted bug of a block with a `formal:` manifest key,
     whose params are one of its formal configurations, must make
-    flow/formal.py fail at that configuration (flow/formal.py). Runs in
+    flow/formal.py fail at that configuration (doc/formal-plan.md). Runs in
     the formal container. Report: results/formal_controls/<blocks>/report.md."""
     sys.path.insert(0, str(HERE))
     import formal
@@ -131,6 +132,8 @@ def main():
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated blocks: run only their controls")
+    ap.add_argument("--spec-only", action="store_true",
+                    help="skip the netlist controls (they need synthesized netlists)")
     ap.add_argument("--formal", action="store_true",
                     help="check the planted bugs against the formal properties instead")
     a = ap.parse_args()
@@ -155,7 +158,7 @@ def main():
         rows.append(f"| spec | {ip} | {what} | {r.get('spec', r.get('error', '?'))[:40]} | "
                     f"{'caught' if caught else '**ESCAPED**'} |")
     for ip, cfg in NETLIST_BUGS:
-        if only and ip not in only:
+        if a.spec_only or (only and ip not in only):
             continue
         src = LIBROOT / "results" / "sky130hd" / ip / cfg
         res = json.loads((src / "result.json").read_text())
