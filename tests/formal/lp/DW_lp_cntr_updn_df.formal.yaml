@@ -1,0 +1,5 @@
+# Formal settings for DW_lp_cntr_updn_df (flow/formal.py)
+dir: lp
+tasks: [prove, cover]
+depth: 20
+configs: [{width: 3, rst_mode: 1, reg_trmcnt: 0}, {width: 4, rst_mode: 0, reg_trmcnt: 1}, {width: 10, rst_mode: 1, reg_trmcnt: 0}]

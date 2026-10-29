@@ -1,0 +1,16 @@
+# Planted bugs for the original set (doc/compatibility.md), beyond the
+# inline SPEC_BUGS in flow/controls.py. Each `old` occurs exactly once in
+# rtl/dw/<file>; the spec check (and, with --formal, the formal
+# properties) must FAIL.
+- ip: DW_fifo_s1_sf
+  params: {width: 16, depth: 7, ae_level: 2, af_level: 2, err_mode: 2, rst_mode: 1}
+  file: DW_fifo_s1_sf.v
+  old: "wire [AW-1:0] rd_ptr_inc = (rd_ptr == depth - 1)"
+  new: "wire [AW-1:0] rd_ptr_inc = (rd_ptr == depth)"
+  what: read pointer wraps one slot late (non-power-of-two depth)
+- ip: DW_fifo_s1_sf
+  params: {width: 8, depth: 4, ae_level: 1, af_level: 1, err_mode: 0, rst_mode: 0}
+  file: DW_fifo_s1_sf.v
+  old: "wire          err_d    = (err_mode == 2) ? err_now : (err_q | err_now);"
+  new: "wire          err_d    = err_now;"
+  what: error not latched in err_mode 0

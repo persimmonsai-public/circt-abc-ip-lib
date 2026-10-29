@@ -1,0 +1,78 @@
+# Planted bugs aimed at the formal properties of the single-clock FIFOs
+# DW_fifoctl_s1_sf, DW_fifoctl_s1_df, DW_fifo_s1_df and DW_lp_fifo_1c_df
+# (tests/formal/mem/, tests/formal/lp/; flow/formal.py phase 1), for the
+# important properties no other planted bug touches. Each `old` occurs exactly
+# once in rtl/dw/<file>; params are both a manifest and a formal configuration.
+# The spec check and, with --formal, the formal properties must FAIL.
+- ip: DW_fifoctl_s1_sf
+  params: {depth: 7, ae_level: 2, af_level: 2, err_mode: 2, rst_mode: 1}
+  file: DW_fifoctl_s1_sf.v
+  old: "wire [AW-1:0] rp_d = ~pop  ? rp : (rp == depth - 1)"
+  new: "wire [AW-1:0] rp_d = ~pop  ? rp : (rp == depth)"
+  what: read address wraps one slot late (non-power-of-two depth)
+- ip: DW_fifoctl_s1_sf
+  params: {depth: 4, ae_level: 1, af_level: 1, err_mode: 0, rst_mode: 0}
+  file: DW_fifoctl_s1_sf.v
+  old: "wire          err_d = (err_mode == 2) ? err_now : (err_q | err_now);"
+  new: "wire          err_d = err_now;"
+  what: error not latched in err_mode 0
+- ip: DW_fifoctl_s1_sf
+  params: {depth: 16, ae_level: 3, af_level: 5, err_mode: 1, rst_mode: 0}
+  file: DW_fifoctl_s1_sf.v
+  old: "wire push = ~push_req_n & (~is_full | ~pop_req_n);"
+  new: "wire push = ~push_req_n & ~is_full;"
+  what: push into a full FIFO with a pop rejected (we_n stays high)
+- ip: DW_fifoctl_s1_df
+  params: {depth: 7, err_mode: 2, rst_mode: 1}
+  file: DW_fifoctl_s1_df.v
+  old: "wire [AW-1:0] wp_d = ~push ? wp : (wp == depth - 1)"
+  new: "wire [AW-1:0] wp_d = ~push ? wp : (wp == depth)"
+  what: write address wraps one slot late (non-power-of-two depth)
+- ip: DW_fifoctl_s1_df
+  params: {depth: 16, err_mode: 1, rst_mode: 0}
+  file: DW_fifoctl_s1_df.v
+  old: "(cnt <= ae_level)"
+  new: "(cnt < ae_level)"
+  what: almost_empty level off by one
+- ip: DW_fifoctl_s1_df
+  params: {depth: 4, err_mode: 0, rst_mode: 0}
+  file: DW_fifoctl_s1_df.v
+  old: "| (~pop_req_n & is_empty);"
+  new: ";"
+  what: pop while empty not flagged as an error
+- ip: DW_fifo_s1_df
+  params: {width: 4, depth: 5, err_mode: 0, rst_mode: 3}
+  file: DW_fifoctl_s1_df.v
+  old: "wire [AW-1:0] rp_d = ~pop  ? rp : (rp == depth - 1)"
+  new: "wire [AW-1:0] rp_d = ~pop  ? rp : (rp == depth)"
+  what: read pointer wraps one slot late (data order, non-power-of-two depth)
+- ip: DW_fifo_s1_df
+  params: {width: 8, depth: 4, err_mode: 0, rst_mode: 0}
+  file: DW_fifo_s1_df.v
+  old: ".wr_n(we_n)"
+  new: ".wr_n(1'b0)"
+  what: RAM written every cycle, not only on an accepted push (overwrites the head when full)
+- ip: DW_fifo_s1_df
+  params: {width: 4, depth: 5, err_mode: 0, rst_mode: 3}
+  file: DW_fifoctl_s1_df.v
+  old: "(cnt >= (depth + 1) / 2)"
+  new: "(cnt >= depth / 2)"
+  what: half_full threshold rounded down (odd depth)
+- ip: DW_lp_fifo_1c_df
+  params: {width: 5, depth: 5, mem_mode: 0, arch_type: 0, af_from_top: 0, ram_re_ext: 0, err_mode: 2, rst_mode: 1}
+  file: DW_lp_fifo_1c_df.v
+  old: "wire [AW-1:0] rp_d  = ~pop  ? rp : (rp == depth - 1)"
+  new: "wire [AW-1:0] rp_d  = ~pop  ? rp : (rp == depth)"
+  what: read pointer wraps one slot late (data order, non-power-of-two depth)
+- ip: DW_lp_fifo_1c_df
+  params: {width: 8, depth: 8, mem_mode: 3, arch_type: 1, af_from_top: 1, ram_re_ext: 0, err_mode: 0, rst_mode: 0}
+  file: DW_lp_fifo_1c_df.v
+  old: "wire          ae_d  = upd ? (cnt_d <= ae_level) : ae_q;"
+  new: "wire          ae_d  = upd ? (cnt <= ae_level) : ae_q;"
+  what: almost_empty recomputed from the current word count instead of the next
+- ip: DW_lp_fifo_1c_df
+  params: {width: 3, depth: 2, mem_mode: 3, arch_type: 1, af_from_top: 0, ram_re_ext: 0, err_mode: 0, rst_mode: 1}
+  file: DW_lp_fifo_1c_df.v
+  old: "wire          err_d = (err_mode == 2) ? err_now : (err_q | err_now);"
+  new: "wire          err_d = err_now;"
+  what: error not latched in err_mode 0

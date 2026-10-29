@@ -1,0 +1,12 @@
+# Formal settings for DW_tap_uc (flow/formal.py). Multiclock: tck toggles on
+# every global step (rising- and falling-edge registers). The three manifest
+# configurations: identification register with parameter fields (width 2,
+# IDCODE 1), at width 3 with IDCODE 6, and id = 0 (IDCODE selects bypass).
+tasks: [prove, cover]
+depth: 40
+multiclock: true
+timeout: 900
+configs:
+  - {width: 2, id: 1, idcode_opcode: 1, version: 3, part: 4660, man_num: 291, sync_mode: 0, tst_mode: 1}
+  - {width: 3, id: 1, idcode_opcode: 6, version: 0, part: 0, man_num: 0, sync_mode: 1, tst_mode: 0}
+  - {width: 4, id: 0, idcode_opcode: 2, version: 0, part: 0, man_num: 0, sync_mode: 0, tst_mode: 1}

@@ -1,0 +1,11 @@
+# Formal settings for DW_stack (flow/formal.py). The three manifest
+# configurations (err_mode 0 and 1, rst_mode 0, 1, 2, depths 8, 5, 4) plus
+# rst_mode 3 at an odd depth.
+dir: mem
+tasks: [prove, cover]
+depth: 24
+configs:
+  - {width: 8, depth: 8, err_mode: 0, rst_mode: 0}
+  - {width: 16, depth: 5, err_mode: 1, rst_mode: 1}
+  - {width: 8, depth: 4, err_mode: 0, rst_mode: 2}
+  - {width: 4, depth: 3, err_mode: 1, rst_mode: 3}

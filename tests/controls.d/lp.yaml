@@ -1,0 +1,44 @@
+# Planted bugs for the low-power family (doc/families/lp.md). Each `old`
+# occurs exactly once in rtl/dw/<file>; the spec check must FAIL.
+- {ip: DW_lp_pipe_mgr, params: {stages: 4, id_width: 3},
+   file: cip_lp_pipe.v, old: "assign leave[i] = v[i] & can[i+1];", new: "assign leave[i] = v[i] & ~v[i+1];",
+   what: "no bubble collapsing behind a draining stage"}
+- {ip: DW_lp_pipe_mgr, params: {stages: 2, id_width: 1},
+   file: DW_lp_pipe_mgr.v, old: ".init_n(init_n)", new: ".init_n(1'b1)",
+   what: "init_n ignored"}
+- {ip: DW_piped_mac, params: {a_width: 6, b_width: 5, acc_width: 14, tc: 1, pipe_reg: 3, id_width: 2, no_pm: 0, op_iso_mode: 0},
+   file: DW_piped_mac.v, old: "wire [acc_width-1:0] base = op[W-1] ? acc_q", new: "wire [acc_width-1:0] base = clr_acc_n ? acc_q",
+   what: "clr_acc_n taken at the accumulator instead of with the launch"}
+- {ip: DW_piped_mac, params: {a_width: 5, b_width: 5, acc_width: 12, tc: 0, pipe_reg: 4, id_width: 2, no_pm: 1, op_iso_mode: 0},
+   file: DW_piped_mac.v, old: ".accept_n(accept_n & (no_pm == 0))", new: ".accept_n(accept_n)",
+   what: "no_pm = 1 still stalls on accept_n"}
+- {ip: DW_lp_piped_mult, params: {a_width: 5, b_width: 5, id_width: 3, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0},
+   file: cip_lp_piped.v, old: "assign pipe_full   = acc_n;", new: "assign pipe_full   = 1'b0;",
+   what: "zero-register pipe never reports full"}
+- {ip: DW_lp_piped_div, params: {a_width: 8, b_width: 4, id_width: 2, in_reg: 1, stages: 2, out_reg: 0, tc_mode: 1, rst_mode: 1, rem_mode: 0, op_iso_mode: 0},
+   file: cip_lp_pipe.v, old: "assign arrive_id   = id[(stages-1)*id_width +: id_width];", new: "assign arrive_id   = id[id_width-1:0];",
+   what: "arrive_id taken from the first stage"}
+- {ip: DW_lp_piped_sqrt, params: {width: 9, id_width: 2, in_reg: 1, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: DW_lp_piped_sqrt.v, old: "DW_sqrt #(width, tc_mode) u_sqrt", new: "DW_sqrt #(width, 0) u_sqrt",
+   what: "tc_mode not passed to the square root"}
+- {ip: DW_lp_piped_prod_sum, params: {a_width: 5, b_width: 6, num_inputs: 2, sum_width: 9, id_width: 2, in_reg: 1, stages: 2, out_reg: 1, tc_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: cip_lp_pipe.v, old: "assign can[i]         = ~v[i] | leave[i];", new: "assign can[i]         = ~v[i];",
+   what: "a full stage cannot load while its data leaves (throughput halved, ids/data still in order)"}
+- {ip: DW_lp_piped_fp_add, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, op_iso_mode: 0, id_width: 4, in_reg: 0, stages: 2, out_reg: 1, no_pm: 0, rst_mode: 1},
+   file: DW_lp_piped_fp_add.v, old: ".d({sc, zc}), .q({status, z})", new: ".d({sc, zc}), .q({z, status})",
+   what: "z and status swapped at the output (fp(3,4): both 8 bits)"}
+- {ip: DW_lp_piped_fp_mult, params: {sig_width: 2, exp_width: 3, ieee_compliance: 1, op_iso_mode: 0, id_width: 2, in_reg: 1, stages: 1, out_reg: 0, no_pm: 1, rst_mode: 1},
+   file: DW_lp_piped_fp_mult.v, old: "in_reg, stages, out_reg, rst_mode, no_pm) u_pipe", new: "in_reg, stages, out_reg, rst_mode, 0) u_pipe",
+   what: "no_pm not passed: the pipeline stalls on accept_n"}
+- {ip: DW_lp_cntr_up_df, params: {width: 4, rst_mode: 1, reg_trmcnt: 1},
+   file: DW_lp_cntr_up_df.v, old: "tc_q <= (count_d != term_val); end\n    end\n  endgenerate", new: "tc_q <= (count_q != term_val); end\n    end\n  endgenerate",
+   what: "registered flag compares the old count (one cycle late)"}
+- {ip: DW_lp_cntr_updn_df, params: {width: 3, rst_mode: 1, reg_trmcnt: 0},
+   file: DW_lp_cntr_updn_df.v, old: "wire [width-1:0] count_d = !ld_n ? ld_count : (enable ? nxt : count_q);", new: "wire [width-1:0] count_d = enable ? nxt : (!ld_n ? ld_count : count_q);",
+   what: "enable has priority over load"}
+- {ip: DW_lp_fifo_1c_df, params: {width: 8, depth: 8, mem_mode: 3, arch_type: 1, af_from_top: 1, ram_re_ext: 0, err_mode: 0, rst_mode: 0},
+   file: DW_lp_fifo_1c_df.v, old: "wire          upd   = (push != pop) | level_change;", new: "wire          upd   = (push != pop);",
+   what: "level_change ignored (flags miss a level update)"}
+- {ip: DW_lp_fifo_1c_df, params: {width: 5, depth: 5, mem_mode: 0, arch_type: 0, af_from_top: 0, ram_re_ext: 0, err_mode: 2, rst_mode: 1},
+   file: DW_lp_fifo_1c_df.v, old: ": (cnt_d >= af_level);", new: ": (cnt_d > af_level);",
+   what: "almost_full (af_from_top = 0) off by one"}

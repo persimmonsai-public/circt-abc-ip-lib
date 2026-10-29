@@ -1,0 +1,197 @@
+# Low-power family (DW_lp_*): pipeline management and the blocks built on
+# it. See doc/families/lp.md. Sequential reference models: tests/spec/lp_ref.v.
+
+DW_lp_pipe_mgr:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {init_n: 0.98, launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {stages: 4, id_width: 3}
+    - {stages: 1, id_width: 2}
+    - {stages: 2, id_width: 1}
+    - {stages: 7, id_width: 4}
+
+# Multiply-accumulate on the pipeline manager. pipe_reg selects how many of
+# the three optional registers exist (only the count matters functionally).
+DW_piped_mac:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {init_n: 0.99, clr_acc_n: 0.8, launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {a_width: 8, b_width: 8, acc_width: 16, tc: 0, pipe_reg: 0, id_width: 1, no_pm: 0, op_iso_mode: 0}
+    - {a_width: 6, b_width: 5, acc_width: 14, tc: 1, pipe_reg: 3, id_width: 2, no_pm: 0, op_iso_mode: 0}
+    - {a_width: 4, b_width: 7, acc_width: 11, tc: 1, pipe_reg: 7, id_width: 3, no_pm: 0, op_iso_mode: 0}
+    - {a_width: 5, b_width: 5, acc_width: 12, tc: 0, pipe_reg: 4, id_width: 2, no_pm: 1, op_iso_mode: 0}
+    - {a_width: 16, b_width: 16, acc_width: 40, tc: 1, pipe_reg: 2, id_width: 4, no_pm: 0, op_iso_mode: 0}
+  sim_only:
+    - {a_width: 16, b_width: 16, acc_width: 40, tc: 1, pipe_reg: 2, id_width: 4, no_pm: 0, op_iso_mode: 0}
+
+# ---- managed pipelined arithmetic: combinational core + cip_lp_piped.
+# R = in_reg + stages - 1 + out_reg registers; R = 0 is combinational.
+DW_lp_piped_mult:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {a_width: 8, b_width: 8, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0}
+    - {a_width: 6, b_width: 9, id_width: 2, in_reg: 1, stages: 2, out_reg: 1, tc_mode: 1, rst_mode: 1, op_iso_mode: 0}
+    - {a_width: 5, b_width: 5, id_width: 3, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0}
+    - {a_width: 4, b_width: 4, id_width: 1, in_reg: 0, stages: 1, out_reg: 1, tc_mode: 0, rst_mode: 1, op_iso_mode: 0}
+    - {a_width: 16, b_width: 16, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  sim_only:
+    - {a_width: 16, b_width: 16, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0}
+
+DW_lp_piped_div:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {a_width: 8, b_width: 8, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 0, rst_mode: 0, rem_mode: 1, op_iso_mode: 0}
+    - {a_width: 8, b_width: 4, id_width: 2, in_reg: 1, stages: 2, out_reg: 0, tc_mode: 1, rst_mode: 1, rem_mode: 0, op_iso_mode: 0}
+    - {a_width: 4, b_width: 2, id_width: 4, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, rem_mode: 1, op_iso_mode: 0}
+    - {a_width: 16, b_width: 8, id_width: 3, in_reg: 0, stages: 2, out_reg: 1, tc_mode: 1, rst_mode: 0, rem_mode: 1, op_iso_mode: 0}
+    # b_width > a_width: divide by 0 leaves a zero-extended in the remainder
+    - {a_width: 4, b_width: 6, id_width: 2, in_reg: 0, stages: 2, out_reg: 0, tc_mode: 0, rst_mode: 0, rem_mode: 0, op_iso_mode: 0}
+  sim_only:
+    - {a_width: 16, b_width: 8, id_width: 3, in_reg: 0, stages: 2, out_reg: 1, tc_mode: 1, rst_mode: 0, rem_mode: 1, op_iso_mode: 0}
+
+DW_lp_piped_sqrt:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {width: 8, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0}
+    - {width: 9, id_width: 2, in_reg: 1, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 1, op_iso_mode: 0}
+    - {width: 6, id_width: 1, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0}
+    - {width: 16, id_width: 3, in_reg: 0, stages: 2, out_reg: 1, tc_mode: 0, rst_mode: 1, op_iso_mode: 0}
+
+DW_lp_piped_prod_sum:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {a_width: 4, b_width: 4, num_inputs: 3, sum_width: 10, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0}
+    - {a_width: 5, b_width: 6, num_inputs: 2, sum_width: 9, id_width: 2, in_reg: 1, stages: 2, out_reg: 1, tc_mode: 1, rst_mode: 1, op_iso_mode: 0}
+    - {a_width: 3, b_width: 3, num_inputs: 4, sum_width: 8, id_width: 1, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0}
+    - {a_width: 8, b_width: 8, num_inputs: 2, sum_width: 17, id_width: 8, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  sim_only:
+    - {a_width: 8, b_width: 8, num_inputs: 2, sum_width: 17, id_width: 8, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0}
+
+# ---- managed pipelined floating point: the combinational DW_fp_* block
+# (verified on its own by flow/hooks/fp.py) + cip_lp_piped. The reference
+# models check the pipeline and flow control around the same FP block.
+DW_lp_piped_fp_mult:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {sig_width: 3, exp_width: 4, ieee_compliance: 1, op_iso_mode: 0, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, no_pm: 0, rst_mode: 0}
+    - {sig_width: 2, exp_width: 3, ieee_compliance: 1, op_iso_mode: 0, id_width: 2, in_reg: 1, stages: 1, out_reg: 0, no_pm: 1, rst_mode: 1}
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, op_iso_mode: 0, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, no_pm: 0, rst_mode: 0}
+  sim_only:
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, op_iso_mode: 0, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, no_pm: 0, rst_mode: 0}
+
+DW_lp_piped_fp_add:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {sig_width: 3, exp_width: 4, ieee_compliance: 1, op_iso_mode: 0, id_width: 4, in_reg: 0, stages: 2, out_reg: 1, no_pm: 0, rst_mode: 1}
+    - {sig_width: 2, exp_width: 3, ieee_compliance: 1, op_iso_mode: 0, id_width: 1, in_reg: 0, stages: 1, out_reg: 0, no_pm: 0, rst_mode: 0}
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, op_iso_mode: 0, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, no_pm: 1, rst_mode: 0}
+  sim_only:
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, op_iso_mode: 0, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, no_pm: 1, rst_mode: 0}
+
+DW_lp_piped_fp_div:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {sig_width: 3, exp_width: 4, ieee_compliance: 1, faithful_round: 0, op_iso_mode: 0, id_width: 3, in_reg: 1, stages: 3, out_reg: 0, no_pm: 0, rst_mode: 0}
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, faithful_round: 0, op_iso_mode: 0, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, no_pm: 1, rst_mode: 1}
+  sim_only:
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, faithful_round: 0, op_iso_mode: 0, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, no_pm: 1, rst_mode: 1}
+
+DW_lp_piped_fp_sum3:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {launch: 0.6, accept_n: 0.35}
+  spec_files: [lp_ref.v]
+  configs:
+    - {sig_width: 3, exp_width: 4, ieee_compliance: 1, arch_type: 0, op_iso_mode: 0, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, no_pm: 0, rst_mode: 0}
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, arch_type: 0, op_iso_mode: 0, id_width: 2, in_reg: 0, stages: 2, out_reg: 1, no_pm: 0, rst_mode: 1}
+  sim_only:
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, arch_type: 0, op_iso_mode: 0, id_width: 2, in_reg: 0, stages: 2, out_reg: 1, no_pm: 0, rst_mode: 1}
+
+# ---- counters (small widths so term_val is hit often)
+DW_lp_cntr_up_df:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {enable: 0.8, ld_n: 0.92}
+  spec_files: [lp_ref.v]
+  configs:
+    - {width: 3, rst_mode: 0, reg_trmcnt: 0}
+    - {width: 4, rst_mode: 1, reg_trmcnt: 1}
+    - {width: 12, rst_mode: 0, reg_trmcnt: 1}
+
+DW_lp_cntr_updn_df:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {enable: 0.8, ld_n: 0.92, up_dn: 0.6}
+  spec_files: [lp_ref.v]
+  configs:
+    - {width: 3, rst_mode: 1, reg_trmcnt: 0}
+    - {width: 4, rst_mode: 0, reg_trmcnt: 1}
+    - {width: 10, rst_mode: 1, reg_trmcnt: 0}
+
+# ---- FIFO: the memory family's phased-stimulus hook (flow/hooks/mem.py)
+# for flag coverage; the model is in lp_ref.v.
+DW_lp_fifo_1c_df:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [lp_ref.v]
+  clock: clk
+  reset: rst_n
+  bias: {init_n: 0.995, level_change: 0.1}
+  dont_care: {data_out: empty}
+  x_cover: [empty, full, almost_empty, almost_full, half_full, error]
+  x_reset_p: 0.0005
+  configs:
+    - {width: 8, depth: 8, mem_mode: 3, arch_type: 1, af_from_top: 1, ram_re_ext: 0, err_mode: 0, rst_mode: 0}
+    - {width: 5, depth: 5, mem_mode: 0, arch_type: 0, af_from_top: 0, ram_re_ext: 0, err_mode: 2, rst_mode: 1}
+    - {width: 12, depth: 16, mem_mode: 1, arch_type: 1, af_from_top: 1, ram_re_ext: 1, err_mode: 1, rst_mode: 0}
+    - {width: 3, depth: 2, mem_mode: 3, arch_type: 1, af_from_top: 0, ram_re_ext: 0, err_mode: 0, rst_mode: 1}

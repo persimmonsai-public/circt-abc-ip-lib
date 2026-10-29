@@ -1,0 +1,17 @@
+# Planted bugs for the filter family (doc/families/filt.md). Each `old`
+# occurs exactly once in rtl/dw/<file>; the spec check must FAIL.
+- {ip: DW_fir, params: {data_in_width: 4, coef_width: 5, data_out_width: 9, order: 2},
+   file: DW_fir.v, old: "wire [XW:0] pe = {{(XW+1-P){tc & p[P-1]}}, p};", new: "wire [XW:0] pe = {{(XW+1-P){1'b0}}, p};",
+   what: "products never sign-extended"}
+- {ip: DW_fir, params: {data_in_width: 6, coef_width: 3, data_out_width: 14, order: 9},
+   file: DW_fir.v, old: "assign coef_out = c[(order-1)*CW +: CW];", new: "assign coef_out = c[CW-1:0];",
+   what: "coef_out taken from the first coefficient"}
+- {ip: DW_fir_seq, params: {data_in_width: 5, coef_width: 4, data_out_width: 12, order: 7},
+   file: DW_fir_seq.v, old: "if (tap == 1) out_q <= sum[OW-1:0];", new: "if (tap == 2) out_q <= sum[OW-1:0];",
+   what: "result taken one tap early"}
+- {ip: DW_iir_dc, params: {data_in_width: 4, data_out_width: 6, frac_data_out_width: 2, feedback_width: 6, max_coef_width: 5, frac_coef_width: 3, saturation_mode: 1, out_reg: 0},
+   file: cip_iir.v, old: "wire signed [AW-1:0] fbs  = (a1 * sw1 + a2 * sw2) >>> FC;", new: "wire signed [AW-1:0] fbs  = (a1 * sw1 + a2 * sw1) >>> FC;",
+   what: "A2 weights w[n-1] instead of w[n-2]"}
+- {ip: DW_iir_sc, params: {data_in_width: 6, data_out_width: 10, frac_data_out_width: 3, feedback_width: 10, max_coef_width: 6, frac_coef_width: 4, saturation_mode: 0, out_reg: 0, A1_coef: 20, A2_coef: -9, B0_coef: 4, B1_coef: 8, B2_coef: 4},
+   file: cip_iir.v, old: "wire signed [AW-1:0] yal  = (ys <<< SL) >>> SR;", new: "wire signed [AW-1:0] yal  = (ys <<< SL) >> SR;",
+   what: "output alignment shifts in zeros (negative outputs rounded wrongly)"}

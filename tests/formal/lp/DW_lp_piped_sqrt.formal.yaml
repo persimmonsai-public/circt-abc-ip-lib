@@ -1,0 +1,12 @@
+# Formal settings for DW_lp_piped_sqrt (flow/formal.py).
+# The four manifest configurations (R = in_reg + stages - 1 + out_reg = 3,
+# 1, 0, 2; rst_mode 0 and 1; tc_mode 0 and 1) plus R = 0 with tc_mode = 1.
+dir: lp
+tasks: [prove, cover]
+depth: 20
+configs:
+  - {width: 8, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0}
+  - {width: 9, id_width: 2, in_reg: 1, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 1, op_iso_mode: 0}
+  - {width: 6, id_width: 1, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0}
+  - {width: 16, id_width: 3, in_reg: 0, stages: 2, out_reg: 1, tc_mode: 0, rst_mode: 1, op_iso_mode: 0}
+  - {width: 5, id_width: 2, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 1}

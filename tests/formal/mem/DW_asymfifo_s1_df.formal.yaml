@@ -1,0 +1,13 @@
+# Formal settings for DW_asymfifo_s1_df (flow/formal.py). The three manifest
+# configurations (pack K = 2, unpack K = 2, pack K = 3; every err_mode class;
+# rst_mode 0 and 1; depths 8, 6, 4), plus unpack K = 3 with byte_order 1 at an
+# odd depth and an equal-width configuration. The level ports are free inputs.
+dir: mem
+tasks: [prove, cover]
+depth: 40
+configs:
+  - {data_in_width: 8, data_out_width: 16, depth: 8, err_mode: 1, rst_mode: 1, byte_order: 0}
+  - {data_in_width: 16, data_out_width: 8, depth: 6, err_mode: 0, rst_mode: 1, byte_order: 0}
+  - {data_in_width: 4, data_out_width: 12, depth: 4, err_mode: 2, rst_mode: 0, byte_order: 1}
+  - {data_in_width: 6, data_out_width: 2, depth: 5, err_mode: 1, rst_mode: 0, byte_order: 1}
+  - {data_in_width: 3, data_out_width: 3, depth: 3, err_mode: 2, rst_mode: 1, byte_order: 0}

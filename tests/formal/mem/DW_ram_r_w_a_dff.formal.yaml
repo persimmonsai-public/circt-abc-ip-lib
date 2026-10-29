@@ -1,0 +1,13 @@
+# Formal settings for DW_ram_r_w_a_dff (flow/formal.py). Multiclock: the write
+# clock is the rising edge of wr_n, or test_clk in test mode. test_mode is a
+# port held constant through a run, so both values are explored in every
+# configuration. The manifest configs (depth 8 and the non-power-of-two 6,
+# both rst_mode values) plus narrow ones.
+tasks: [prove, cover]
+depth: 20
+multiclock: true
+configs:
+  - {data_width: 8, depth: 8, rst_mode: 0}
+  - {data_width: 16, depth: 6, rst_mode: 1}
+  - {data_width: 2, depth: 5, rst_mode: 0}
+  - {data_width: 2, depth: 16, rst_mode: 1}

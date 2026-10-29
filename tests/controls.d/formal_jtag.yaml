@@ -1,0 +1,60 @@
+# Planted bugs for the JTAG formal properties (tests/formal/jtag/, formal
+# phase 2, flow/formal.py): DW_tap_uc's identification register and DR
+# controls, and each boundary-scan cell's capture source, enables and output
+# muxes. Each `old` occurs exactly once in rtl/dw/<file>; `params` is both a
+# manifest configuration and a formal configuration of the block. The spec
+# check (and, with --formal, the formal properties) must FAIL.
+- {ip: DW_tap_uc, params: {width: 2, id: 1, idcode_opcode: 1, version: 3, part: 4660, man_num: 291, sync_mode: 0, tst_mode: 1},
+   file: DW_tap_uc.v, old: "wire [31:0] idv = user_code_sel ? user_code_val", new: "wire [31:0] idv = 1'b0 ? user_code_val",
+   what: "user_code_sel ignored (always the composed identification value)"}
+- {ip: DW_tap_uc, params: {width: 2, id: 1, idcode_opcode: 1, version: 3, part: 4660, man_num: 291, sync_mode: 0, tst_mode: 1},
+   file: DW_tap_uc.v, old: "{ver_sel ? ver : VER,", new: "{ver_sel ? VER : ver,",
+   what: "ver_sel select swapped"}
+- {ip: DW_tap_uc, params: {width: 3, id: 1, idcode_opcode: 6, version: 0, part: 0, man_num: 0, sync_mode: 1, tst_mode: 0},
+   file: DW_tap_uc.v, old: "mnfr_id_sel ? mnfr_id : MAN, 1'b1};", new: "mnfr_id_sel ? mnfr_id : MAN, 1'b0};",
+   what: "identification value loses its fixed LSB 1"}
+- {ip: DW_tap_uc, params: {width: 3, id: 1, idcode_opcode: 6, version: 0, part: 0, man_num: 0, sync_mode: 1, tst_mode: 0},
+   file: cip_tap.v, old: "((ir == IDCODE) | dev_id_sel);", new: "(ir == IDCODE);",
+   what: "device_id_sel does not select the identification register"}
+- {ip: DW_tap_uc, params: {width: 4, id: 0, idcode_opcode: 2, version: 0, part: 0, man_num: 0, sync_mode: 0, tst_mode: 1},
+   file: cip_tap.v, old: "assign update_dr       = ~tck & (st == UPDR);", new: "assign update_dr       = (st == UPDR);",
+   what: "update_dr not gated by tck low"}
+- {ip: DW_tap_uc, params: {width: 4, id: 0, idcode_opcode: 2, version: 0, part: 0, man_num: 0, sync_mode: 0, tst_mode: 1},
+   file: cip_tap.v, old: "wire dr_out = sel_byp ? byp : sel_id ? idr[0] : so;", new: "wire dr_out = sel_byp ? byp : sel_id ? idr[0] : tdi;",
+   what: "external data register path returns tdi instead of so"}
+- {ip: DW_bc_1, params: {}, file: DW_bc_1.v, old: "cap <= shift_dr ? si : (data_in);", new: "cap <= shift_dr ? data_in : (si);",
+   what: "shift and capture sources swapped"}
+- {ip: DW_bc_1, params: {}, file: DW_bc_1.v, old: "if (update_en) upd <= cap;", new: "upd <= cap;",
+   what: "update_en ignored"}
+- {ip: DW_bc_2, params: {}, file: DW_bc_2.v, old: "if (update_en) upd <= cap;", new: "if (!update_en) upd <= cap;",
+   what: "update_en polarity"}
+- {ip: DW_bc_2, params: {}, file: DW_bc_2.v, old: "assign data_out = mode ? upd : data_in;", new: "assign data_out = mode ? data_in : upd;",
+   what: "output mux select inverted"}
+- {ip: DW_bc_3, params: {}, file: DW_bc_3.v, old: "assign data_out = mode ? cap : data_in;", new: "assign data_out = data_in;",
+   what: "mode ignored (capture/shift flop never driven out)"}
+- {ip: DW_bc_3, params: {}, file: DW_bc_3.v, old: "if (!capture_en) cap", new: "cap",
+   what: "capture_en ignored"}
+- {ip: DW_bc_4, params: {}, file: DW_bc_4.v, old: "assign data_out = data_in;", new: "assign data_out = cap;",
+   what: "observe-only cell drives its capture flop out"}
+- {ip: DW_bc_4, params: {}, file: DW_bc_4.v, old: "cap <= shift_dr ? si : (data_in);", new: "cap <= si;",
+   what: "capture of data_in replaced by shift"}
+- {ip: DW_bc_5, params: {}, file: DW_bc_5.v, old: "(intest ? data_out : data_in)", new: "(data_in)",
+   what: "intest ignored (always captures data_in)"}
+- {ip: DW_bc_5, params: {}, file: DW_bc_5.v, old: "(intest ? data_out : data_in)", new: "(intest ? upd : data_in)",
+   what: "intest captures the update flop instead of data_out"}
+- {ip: DW_bc_7, params: {}, file: DW_bc_7.v, old: "(control_out ? output_data : pin_input)", new: "(control_out ? pin_input : output_data)",
+   what: "control_out capture select inverted"}
+- {ip: DW_bc_7, params: {}, file: DW_bc_7.v, old: "assign ic_input = mode2 ? upd : pin_input;", new: "assign ic_input = mode1 ? upd : pin_input;",
+   what: "ic_input mux on mode1 instead of mode2"}
+- {ip: DW_bc_8, params: {}, file: DW_bc_8.v, old: "assign ic_input = pin_input;", new: "assign ic_input = mode ? upd : pin_input;",
+   what: "ic_input muxed with the update flop"}
+- {ip: DW_bc_8, params: {}, file: DW_bc_8.v, old: "cap <= shift_dr ? si : (pin_input);", new: "cap <= shift_dr ? si : (output_data);",
+   what: "captures output_data instead of pin_input"}
+- {ip: DW_bc_9, params: {}, file: DW_bc_9.v, old: "(mode1 ? output_data : pin_input)", new: "(mode2 ? output_data : pin_input)",
+   what: "capture select on mode2 instead of mode1"}
+- {ip: DW_bc_9, params: {}, file: DW_bc_9.v, old: "if (update_en) upd <= cap;", new: "if (update_en) upd <= si;",
+   what: "update flop loads si instead of the capture/shift flop"}
+- {ip: DW_bc_10, params: {}, file: DW_bc_10.v, old: "assign data_out = mode ? upd : output_data;", new: "assign data_out = mode ? upd : pin_input;",
+   what: "normal mode passes pin_input instead of output_data"}
+- {ip: DW_bc_10, params: {}, file: DW_bc_10.v, old: "always @(posedge update_clk)", new: "always @(posedge capture_clk)",
+   what: "update flop clocked by capture_clk"}

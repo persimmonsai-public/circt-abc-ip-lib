@@ -1,0 +1,64 @@
+# Planted bugs for the arbiters' formal properties (tests/formal/code/,
+# flow/formal.py): each targets a property no older planted bug touches,
+# and each must make flow/formal.py FAIL (flow/controls.py --formal) as well
+# as the spec check.
+- ip: DW_arb_sp
+  params: {n: 5, park_mode: 0, park_index: 0, output_mode: 0}
+  file: DW_arb_sp.v
+  old: "wire [n-1:0] sel = req & (~req + 1'b1);"
+  new: "wire [n-1:0] sel = request & (~request + 1'b1);"
+  what: "priority select ignores mask and enable"
+- ip: DW_arb_sp
+  params: {n: 4, park_mode: 1, park_index: 0, output_mode: 1}
+  file: DW_arb_sp.v
+  old: "wire [n-1:0] ng  = lk ? own : sel;"
+  new: "wire [n-1:0] ng  = sel;"
+  what: "a locked owner loses the grant to a higher priority"
+- ip: DW_arb_sp
+  params: {n: 8, park_mode: 1, park_index: 5, output_mode: 0}
+  file: DW_arb_sp.v
+  old: "end else if (!init_n) begin\n      own <= {n{1'b0}};"
+  new: "end else if (!init_n) begin\n      own <= own;"
+  what: "init_n does not clear the owner (a lock survives init)"
+- ip: DW_arb_dp
+  params: {n: 4, park_mode: 1, park_index: 0, output_mode: 1}
+  file: DW_arb_dp.v
+  old: "prior[j*IW +: IW] < best)) begin"
+  new: "prior[j*IW +: IW] <= best)) begin"
+  what: "priority ties go to the highest index"
+- ip: DW_arb_dp
+  params: {n: 8, park_mode: 1, park_index: 3, output_mode: 1}
+  file: DW_arb_dp.v
+  old: "own <= ng; g_q"
+  new: "own <= g_d; g_q"
+  what: "the park becomes an owner (its lock bit then locks it)"
+- ip: DW_arb_fcfs
+  params: {n: 5, park_mode: 0, park_index: 0, output_mode: 0}
+  file: DW_arb_fcfs.v
+  old: "wire [n-1:0] sel = (|(own & req)) ? own : win;"
+  new: "wire [n-1:0] sel = win;"
+  what: "the owner does not keep the grant while it requests"
+- ip: DW_arb_fcfs
+  params: {n: 8, park_mode: 1, park_index: 2, output_mode: 0}
+  file: DW_arb_fcfs.v
+  old: "own <= ng; older <= oe; pend <= req;"
+  new: "own <= ng; older <= oe; pend <= request;"
+  what: "a masked or disabled request keeps its place in the arrival order"
+- ip: DW_arb_2t
+  params: {n: 8, p_width: 3, park_mode: 1, park_index: 6, output_mode: 1}
+  file: DW_arb_2t.v
+  old: "tier[j] && j > last)"
+  new: "tier[j] && j >= last)"
+  what: "round robin within the tier re-grants the last winner first"
+- ip: DW_arb_2t
+  params: {n: 5, p_width: 1, park_mode: 0, park_index: 0, output_mode: 0}
+  file: DW_arb_2t.v
+  old: "tier[j] = req[j] && (prior[j*p_width +: p_width] == best);"
+  new: "tier[j] = req[j];"
+  what: "the priority tier is ignored (plain round robin)"
+- ip: DW_arb_2t
+  params: {n: 4, p_width: 2, park_mode: 1, park_index: 0, output_mode: 1}
+  file: DW_arb_2t.v
+  old: "end else if (!init_n) begin\n      own <= {n{1'b0}}; last <= n - 1;"
+  new: "end else if (!init_n) begin\n      own <= {n{1'b0}}; last <= 0;"
+  what: "init_n puts the round-robin pointer at 0 (requester 1 goes first)"

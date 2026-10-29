@@ -1,0 +1,14 @@
+# Formal settings for DW_lp_fifo_1c_df (flow/formal.py).
+# The manifest configurations with the 12-bit data width narrowed to 2 (the
+# tracked-word proof does not depend on it): af_from_top 0 and 1, every
+# err_mode class (0, 1, 2), rst_mode 0 and 1, depths 2, 5, 8, 16, and the
+# ignored mem_mode / arch_type / ram_re_ext values. ae_level, af_level,
+# level_change and init_n are free inputs.
+dir: lp
+tasks: [prove, cover]
+depth: 24
+configs:
+  - {width: 8, depth: 8, mem_mode: 3, arch_type: 1, af_from_top: 1, ram_re_ext: 0, err_mode: 0, rst_mode: 0}
+  - {width: 5, depth: 5, mem_mode: 0, arch_type: 0, af_from_top: 0, ram_re_ext: 0, err_mode: 2, rst_mode: 1}
+  - {width: 2, depth: 16, mem_mode: 1, arch_type: 1, af_from_top: 1, ram_re_ext: 1, err_mode: 1, rst_mode: 0}
+  - {width: 3, depth: 2, mem_mode: 3, arch_type: 1, af_from_top: 0, ram_re_ext: 0, err_mode: 0, rst_mode: 1}

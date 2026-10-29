@@ -1,0 +1,93 @@
+# Fixed-point math: DW_exp2, DW_log2, DW_ln, DW_inv_sqrt (doc/families/fxp.md).
+# Spec check: flow/hooks/fxp.py -- Icarus simulation against the exact
+# reference tests/fxp/fxpref.py. Exhaustive (every input, reported PROVEN)
+# up to 20 bits; >= 60k directed + random vectors at 32 bits (SIM_PASS).
+# sim_only: the netlist check uses gate-level simulation instead of SAT.
+
+DW_exp2:
+  category: fxp
+  kind: comb
+  spec_hook: fxp:check
+  configs:
+    - {op_width: 2, arch: 2, err_range: 1}
+    - {op_width: 4, arch: 2, err_range: 1}
+    - {op_width: 8, arch: 2, err_range: 1}
+    - {op_width: 8, arch: 0, err_range: 2}
+    - {op_width: 12, arch: 1, err_range: 1}
+    - {op_width: 16, arch: 2, err_range: 1}
+    - {op_width: 20, arch: 2, err_range: 1}
+    - {op_width: 32, arch: 2, err_range: 1}
+  sim_only:
+    - {op_width: 16, arch: 2, err_range: 1}
+    - {op_width: 20, arch: 2, err_range: 1}
+    - {op_width: 32, arch: 2, err_range: 1}
+
+DW_log2:
+  category: fxp
+  kind: comb
+  spec_hook: fxp:check
+  configs:
+    - {op_width: 2, arch: 2, err_range: 1}
+    - {op_width: 4, arch: 2, err_range: 1}
+    - {op_width: 8, arch: 2, err_range: 1}
+    - {op_width: 8, arch: 1, err_range: 2}
+    - {op_width: 12, arch: 0, err_range: 1}
+    - {op_width: 16, arch: 2, err_range: 1}
+    - {op_width: 20, arch: 2, err_range: 1}
+    - {op_width: 32, arch: 2, err_range: 1}
+  sim_only:
+    - {op_width: 16, arch: 2, err_range: 1}
+    - {op_width: 20, arch: 2, err_range: 1}
+    - {op_width: 32, arch: 2, err_range: 1}
+
+DW_ln:
+  category: fxp
+  kind: comb
+  spec_hook: fxp:check
+  configs:
+    - {op_width: 2, arch: 1, err_range: 1}
+    - {op_width: 4, arch: 1, err_range: 1}
+    - {op_width: 8, arch: 1, err_range: 1}
+    - {op_width: 8, arch: 0, err_range: 2}
+    - {op_width: 12, arch: 1, err_range: 1}
+    - {op_width: 16, arch: 1, err_range: 1}
+    - {op_width: 20, arch: 1, err_range: 1}
+    - {op_width: 32, arch: 1, err_range: 1}
+  sim_only:
+    - {op_width: 16, arch: 1, err_range: 1}
+    - {op_width: 20, arch: 1, err_range: 1}
+    - {op_width: 32, arch: 1, err_range: 1}
+
+DW_inv_sqrt:
+  category: fxp
+  kind: comb
+  spec_hook: fxp:check
+  configs:
+    - {a_width: 2, prec_control: 0}
+    - {a_width: 4, prec_control: 1}
+    - {a_width: 8, prec_control: 0}
+    - {a_width: 10, prec_control: 4}
+    - {a_width: 12, prec_control: 0}
+    - {a_width: 16, prec_control: 0}
+    - {a_width: 20, prec_control: 0}
+    - {a_width: 32, prec_control: 0}
+  sim_only:
+    - {a_width: 16, prec_control: 0}
+    - {a_width: 20, prec_control: 0}
+    - {a_width: 32, prec_control: 0}
+
+# Sine / cosine: exhaustive (with both SIN_COS values) up to A_width 20.
+DW_sincos:
+  category: fxp
+  kind: comb
+  spec_hook: fxp:check
+  configs:
+    - {A_width: 2, WAVE_width: 4, arch: 0, err_range: 1}
+    - {A_width: 6, WAVE_width: 6, arch: 0, err_range: 1}
+    - {A_width: 8, WAVE_width: 10, arch: 1, err_range: 2}
+    - {A_width: 10, WAVE_width: 8, arch: 0, err_range: 1}
+    - {A_width: 16, WAVE_width: 18, arch: 0, err_range: 1}
+    - {A_width: 24, WAVE_width: 25, arch: 0, err_range: 1}
+  sim_only:
+    - {A_width: 16, WAVE_width: 18, arch: 0, err_range: 1}
+    - {A_width: 24, WAVE_width: 25, arch: 0, err_range: 1}

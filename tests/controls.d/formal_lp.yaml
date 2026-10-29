@@ -1,0 +1,62 @@
+# Planted bugs for the formal properties of the pipeline-managed lp blocks
+# (flow/formal.py, phase 2): DW_lp_pipe_mgr, DW_piped_mac and
+# DW_lp_piped_{mult,div,sqrt,prod_sum}. Each targets a property no bug in
+# tests/controls.d/lp.yaml touches. Each `old` occurs exactly once in
+# rtl/dw/<file>; params are both a manifest and a formal configuration.
+- {ip: DW_lp_pipe_mgr, params: {stages: 7, id_width: 4},
+   file: cip_lp_pipe.v, old: "assign pipe_en_bus[i] = src_v[i] & can[i];", new: "assign pipe_en_bus[i] = can[i];",
+   what: "an empty source enables (and fills) the stage after it"}
+- {ip: DW_lp_pipe_mgr, params: {stages: 4, id_width: 3},
+   file: cip_lp_pipe.v, old: "always @(posedge clk or negedge rst_n)", new: "always @(posedge clk)",
+   what: "rst_n synchronous instead of asynchronous"}
+- {ip: DW_lp_pipe_mgr, params: {stages: 1, id_width: 2},
+   file: cip_lp_pipe.v, old: "assign pipe_ovf    = launch & ~can[0];", new: "assign pipe_ovf    = ~can[0];",
+   what: "pipe_ovf without a launch"}
+- {ip: DW_lp_pipe_mgr, params: {stages: 7, id_width: 4},
+   file: cip_lp_pipe.v, old: "for (k = 0; k < stages; k = k + 1) cnt = cnt + v[k];", new: "for (k = 1; k < stages; k = k + 1) cnt = cnt + v[k];",
+   what: "pipe_census misses stage 0"}
+- {ip: DW_piped_mac, params: {a_width: 6, b_width: 5, acc_width: 14, tc: 1, pipe_reg: 3, id_width: 2, no_pm: 0, op_iso_mode: 0},
+   file: DW_piped_mac.v, old: "wire [XW:0] px = {{(XW-P+1){(tc != 0) & p[P-1]}}, p};", new: "wire [XW:0] px = {{(XW-P+1){1'b0}}, p};",
+   what: "signed product zero-extended into the accumulator"}
+- {ip: DW_piped_mac, params: {a_width: 4, b_width: 7, acc_width: 11, tc: 1, pipe_reg: 7, id_width: 3, no_pm: 0, op_iso_mode: 0},
+   file: DW_piped_mac.v, old: "else if (en[N])   acc_q <= sum;", new: "else if (en[0])   acc_q <= sum;",
+   what: "accumulator loads when stage 0 loads (wrong stage enable)"}
+- {ip: DW_piped_mac, params: {a_width: 6, b_width: 5, acc_width: 14, tc: 1, pipe_reg: 3, id_width: 2, no_pm: 0, op_iso_mode: 0},
+   file: DW_piped_mac.v, old: "else if (!init_n) acc_q <= {acc_width{1'b0}};", new: "else if (1'b0) acc_q <= {acc_width{1'b0}};",
+   what: "init_n does not clear acc"}
+- {ip: DW_piped_mac, params: {a_width: 5, b_width: 5, acc_width: 12, tc: 0, pipe_reg: 4, id_width: 2, no_pm: 1, op_iso_mode: 0},
+   file: DW_piped_mac.v, old: "always @(posedge clk or negedge rst_n)", new: "always @(posedge clk)",
+   what: "acc cleared by a synchronous instead of an asynchronous rst_n"}
+- {ip: DW_lp_piped_mult, params: {a_width: 5, b_width: 5, id_width: 3, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0},
+   file: cip_lp_piped.v, old: "assign arrive      = launch;", new: "assign arrive      = launch & ~acc_n;",
+   what: "R = 0: arrive only when accepted"}
+- {ip: DW_lp_piped_mult, params: {a_width: 6, b_width: 9, id_width: 2, in_reg: 1, stages: 2, out_reg: 1, tc_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: DW_lp_piped_mult.v, old: ".TC(tc_mode != 0)", new: ".TC(1'b0)",
+   what: "tc_mode ignored (unsigned product)"}
+- {ip: DW_lp_piped_mult, params: {a_width: 8, b_width: 8, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0},
+   file: cip_lp_piped.v, old: ".enable(en)", new: ".enable({R{1'b1}})",
+   what: "data registers always enabled: a stalled result is overwritten (ids still right)"}
+- {ip: DW_lp_piped_div, params: {a_width: 8, b_width: 4, id_width: 2, in_reg: 1, stages: 2, out_reg: 0, tc_mode: 1, rst_mode: 1, rem_mode: 0, op_iso_mode: 0},
+   file: DW_lp_piped_div.v, old: "DW_div #(a_width, b_width, tc_mode, rem_mode) u_div", new: "DW_div #(a_width, b_width, tc_mode, 1) u_div",
+   what: "rem_mode not passed (remainder instead of modulus)"}
+- {ip: DW_lp_piped_div, params: {a_width: 8, b_width: 8, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 0, rst_mode: 0, rem_mode: 1, op_iso_mode: 0},
+   file: cip_lp_piped.v, old: "cip_lp_pipe #(R, id_width, rst_mode) u_pm", new: "cip_lp_pipe #(R, id_width, 1) u_pm",
+   what: "rst_mode 0 manager reset made synchronous"}
+- {ip: DW_lp_piped_div, params: {a_width: 4, b_width: 2, id_width: 4, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, rem_mode: 1, op_iso_mode: 0},
+   file: DW_lp_piped_div.v, old: ".d({z, q, r})", new: ".d({1'b0, q, r})",
+   what: "div_by_0 never set"}
+- {ip: DW_lp_piped_sqrt, params: {width: 8, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0},
+   file: cip_lp_piped.v, old: "wire acc_n = accept_n & (no_pm == 0);", new: "wire acc_n = 1'b0;",
+   what: "accept_n ignored: results pushed (lost) while not accepted"}
+- {ip: DW_lp_piped_sqrt, params: {width: 16, id_width: 3, in_reg: 0, stages: 2, out_reg: 1, tc_mode: 0, rst_mode: 1, op_iso_mode: 0},
+   file: DW_lp_piped_sqrt.v, old: ".d(r), .q(root)", new: ".d(r + 1'b1), .q(root)",
+   what: "root one too large"}
+- {ip: DW_lp_piped_sqrt, params: {width: 6, id_width: 1, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0},
+   file: cip_lp_piped.v, old: "assign push_out_n  = ~(launch & ~acc_n);", new: "assign push_out_n  = ~launch;",
+   what: "R = 0: pushed without accept_n"}
+- {ip: DW_lp_piped_prod_sum, params: {a_width: 3, b_width: 3, num_inputs: 4, sum_width: 8, id_width: 1, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0},
+   file: DW_lp_piped_prod_sum.v, old: ".TC(tc_mode != 0)", new: ".TC(1'b0)",
+   what: "tc_mode ignored (unsigned products)"}
+- {ip: DW_lp_piped_prod_sum, params: {a_width: 4, b_width: 4, num_inputs: 3, sum_width: 10, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0},
+   file: cip_lp_pipe.v, old: "assign arrive      = v[stages-1];", new: "assign arrive      = |v;",
+   what: "arrive while any stage holds data"}

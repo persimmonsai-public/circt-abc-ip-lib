@@ -1,0 +1,31 @@
+# Toolchain smoke test: prove with PDR, k-induction (Yices and Bitwuzla),
+# BMC (z3), and reach the cover. Every task must PASS.
+[tasks]
+pdr
+kind_yices
+kind_bitwuzla
+bmc_z3
+cover
+
+[options]
+pdr: mode prove
+kind_yices: mode prove
+kind_bitwuzla: mode prove
+bmc_z3: mode bmc
+bmc_z3: depth 20
+cover: mode cover
+cover: depth 20
+
+[engines]
+pdr: abc pdr
+kind_yices: smtbmc yices
+kind_bitwuzla: smtbmc bitwuzla
+bmc_z3: smtbmc z3
+cover: smtbmc yices
+
+[script]
+read_verilog -formal smoke_cnt.v
+prep -top smoke_cnt
+
+[files]
+smoke_cnt.v

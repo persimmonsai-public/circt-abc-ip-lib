@@ -1,0 +1,11 @@
+# Formal settings for DW_stackctl (flow/formal.py). The two manifest
+# configurations (depth 8 / 5, err_mode 0 / 1, rst_mode 0 / 1) plus depth 1
+# and depth 3.
+dir: mem
+tasks: [prove, cover]
+depth: 24
+configs:
+  - {depth: 8, err_mode: 0, rst_mode: 0}
+  - {depth: 5, err_mode: 1, rst_mode: 1}
+  - {depth: 3, err_mode: 0, rst_mode: 1}
+  - {depth: 1, err_mode: 1, rst_mode: 0}

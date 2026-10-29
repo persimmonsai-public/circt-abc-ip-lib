@@ -1,0 +1,12 @@
+# Formal settings for DW_sqrt_pipe (flow/formal.py).
+# The manifest configurations plus num_stages = 1 (combinational, not in the
+# manifest): every stall_mode, rst_mode and tc_mode.
+dir: dp
+tasks: [prove, cover]
+depth: 12
+timeout: 600
+configs:
+  - {width: 8, tc_mode: 0, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+  - {width: 9, tc_mode: 1, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0}
+  - {width: 16, tc_mode: 0, num_stages: 4, stall_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  - {width: 7, tc_mode: 1, num_stages: 1, stall_mode: 1, rst_mode: 1, op_iso_mode: 1}

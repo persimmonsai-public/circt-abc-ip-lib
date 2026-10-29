@@ -1,0 +1,13 @@
+# Formal settings for DW_lp_piped_prod_sum (flow/formal.py).
+# The three formal-capable manifest configurations (R = in_reg + stages - 1
+# + out_reg = 2, 3, 0; a sum narrower than one product at 5 x 6 / 9 bits)
+# plus R = 1 with an unsigned sum and a synchronous reset. The 8 x 8 / 17
+# manifest configuration is sim_only.
+dir: lp
+tasks: [prove, cover]
+depth: 20
+configs:
+  - {a_width: 4, b_width: 4, num_inputs: 3, sum_width: 10, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 0, rst_mode: 0, op_iso_mode: 0}
+  - {a_width: 5, b_width: 6, num_inputs: 2, sum_width: 9, id_width: 2, in_reg: 1, stages: 2, out_reg: 1, tc_mode: 1, rst_mode: 1, op_iso_mode: 0}
+  - {a_width: 3, b_width: 3, num_inputs: 4, sum_width: 8, id_width: 1, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  - {a_width: 3, b_width: 3, num_inputs: 2, sum_width: 7, id_width: 2, in_reg: 0, stages: 1, out_reg: 1, tc_mode: 0, rst_mode: 1, op_iso_mode: 1}

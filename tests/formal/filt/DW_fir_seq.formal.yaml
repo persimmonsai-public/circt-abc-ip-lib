@@ -1,0 +1,22 @@
+# Formal settings for DW_fir_seq (flow/formal.py).
+# The three manifest configurations: order 2, 6 and 7, all proven.
+# abc pdr (and suprove, rIC3) did not close order 6 or 7 in 30 min, even at
+# 2-bit data: the solver has to discover how the block's coefficient chain,
+# sample line and accumulator relate to the ghost state. The helper
+# invariants in DW_fir_seq_aux.v state that relation, after which
+# k-induction with bitwuzla (k = 2) proves every configuration: order 2 in
+# about 1 s, order 7 (5 x 4) in 16 s, order 6 (8 x 8) in 12-18 min.
+dir: filt
+# k-induction only searches k steps from reset for a counterexample, so a
+# BMC task (16 steps: reset, a full coefficient load, a checked computation)
+# finds the real failures; prove alone would report UNKNOWN(induction).
+tasks: [prove, bmc, cover]
+engine: smtbmc bitwuzla
+bmc_engine: smtbmc yices         # faster than bitwuzla for this BMC (order 6: ~9 min)
+k: 2
+depth: 16
+timeout: 2400
+configs:
+  - {data_in_width: 4, coef_width: 5, data_out_width: 9, order: 2}
+  - {data_in_width: 5, coef_width: 4, data_out_width: 12, order: 7}
+  - {data_in_width: 8, coef_width: 8, data_out_width: 18, order: 6}

@@ -1,0 +1,39 @@
+circt-abc-ip-lib
+Copyright 2026 The circt-abc-ip-lib authors
+
+Licensed under the Apache License v2.0 with LLVM Exceptions (see LICENSE).
+
+This library is an independent implementation. It is not affiliated with,
+endorsed by, or derived from the products of Synopsys, Inc. or Cadence
+Design Systems, Inc. DesignWare is a trademark of Synopsys, Inc.; ChipWare
+is a trademark of Cadence Design Systems, Inc. The names are used only to
+identify the interfaces these blocks are compatible with.
+
+Sources of interface information (all public):
+  - Synopsys's publicly downloadable instantiation templates
+    (synopsys.com/dw/doc.php/doc/dwf/examples/<NAME>_inst.v), which give
+    module, parameter and port names. No simulation model, licensed
+    datasheet or other material behind a login was used.
+  - github.com/chipsalliance/chisel-interface (Apache-2.0; SPDX-FileCopyrightText:
+    2024 Jiuyang Liu): interface-only bindings, used for legal parameter
+    ranges. Revision current on 2026-10-29: a61c4d8dbbe2.
+  - github.com/SingularityKChen/chisel-chipware (Apache-2.0, SingularityKChen):
+    interface tables for the ChipWare names; rtl/cw/tables and the ChipWare
+    wrapper pages carry facts and short attributed fragments from them.
+    Revision current on 2026-10-29: d22243ff44c6.
+  - Public instantiations of these components in open-source projects.
+  - Standards: IEEE 754-2019 (floating point) and IEEE 802.3 clause 36
+    (8b/10b).
+  - Publicly accessible application notes, for generic techniques only
+    (e.g. Xilinx XAPP052, the XNOR Fibonacci LFSR convention).
+
+All RTL, checkers and scripts here were written from scratch. The
+floating-point `rnd` encoding and `status` bit layout are this library's
+own (doc/families/fp.md) and may differ from the vendor components'. Where the
+public material does not define a behaviour (for example, outputs on
+divide by zero), this library defines its own; doc/compatibility.md lists
+every such choice.
+
+The standard-cell libraries used for testing (SKY130 HD, Apache-2.0;
+Nangate45 Open Cell Library) are fetched from OpenSTA's examples by
+tech/fetch_libs.sh and are not redistributed in this repository.

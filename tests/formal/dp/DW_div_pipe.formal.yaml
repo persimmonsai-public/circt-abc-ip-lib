@@ -1,0 +1,20 @@
+# Formal settings for DW_div_pipe (flow/formal.py).
+# The manifest configurations, plus num_stages = 1 (combinational) and a
+# 4-stage unsigned modulus configuration (not in the manifest): every
+# stall_mode, rst_mode, tc_mode and rem_mode. The manifest's 16/8-bit
+# configuration (sim_only there) did not prove within 600 s; a 10/5-bit one
+# of the same class is proven, and the 16/8-bit one is checked by BMC to
+# depth 8 with bitwuzla (about 4 min; yices did not reach depth 5 in 30).
+dir: dp
+tasks: [prove, cover]
+depth: 12
+timeout: 600
+configs:
+  - {a_width: 8, b_width: 8, tc_mode: 0, rem_mode: 1, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+  - {a_width: 8, b_width: 4, tc_mode: 1, rem_mode: 0, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0}
+  - {a_width: 8, b_width: 8, tc_mode: 1, rem_mode: 1, num_stages: 2, stall_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  - {a_width: 5, b_width: 3, tc_mode: 1, rem_mode: 0, num_stages: 1, stall_mode: 1, rst_mode: 1, op_iso_mode: 1}
+  - {a_width: 5, b_width: 4, tc_mode: 0, rem_mode: 0, num_stages: 4, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+  - {a_width: 10, b_width: 5, tc_mode: 1, rem_mode: 1, num_stages: 4, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+  - {a_width: 4, b_width: 7, tc_mode: 1, rem_mode: 0, num_stages: 2, stall_mode: 1, rst_mode: 0, op_iso_mode: 0}   # b_width > a_width
+  - {a_width: 16, b_width: 8, tc_mode: 1, rem_mode: 1, num_stages: 4, stall_mode: 1, rst_mode: 1, op_iso_mode: 0, formal: {tasks: [bmc, cover], bmc_engine: smtbmc bitwuzla, depth: 8, timeout: 1800}}

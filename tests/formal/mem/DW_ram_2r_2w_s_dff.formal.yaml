@@ -1,0 +1,11 @@
+# Formal settings for DW_ram_2r_2w_s_dff (flow/formal.py): the first two
+# manifest configs (8 and 2 words, both rst_mode values) and the 16-word one
+# at a narrow width (data width does not matter to the tracked-address proof).
+# 2^addr_width words, so there is no non-power-of-two depth.
+tasks: [prove, cover]
+depth: 20
+configs:
+  - {width: 8, addr_width: 3, rst_mode: 0}
+  - {width: 5, addr_width: 1, rst_mode: 1}
+  - {width: 2, addr_width: 4, rst_mode: 0}
+  - {width: 3, addr_width: 2, rst_mode: 1}

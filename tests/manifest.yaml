@@ -1,0 +1,65 @@
+# Test manifest: every block in rtl/dw, the parameter sets it is verified
+# and synthesized at, and how it is checked.
+#
+#   kind: comb  -> spec check = tests/spec/comb_chk.v <name>_chk, proven by SAT
+#                  (configs listed under `sim_only` are too wide to prove and
+#                  get 4000 random vectors instead)
+#   kind: seq   -> spec check = tests/spec/seq_ref.v <name>_ref, compared by
+#                  random simulation (clock/reset named under `clock`/`reset`)
+#
+# Every config is also synthesized through circt-abc on each library and the
+# netlist is checked against the RTL (flow/equiv.py, falling back to gate-level
+# random simulation where SAT does not finish).
+#
+# category groups blocks by kind (doc/ip/README.md indexes them by family).
+
+DW01_add:     {category: arith, kind: comb, configs: [{width: 1}, {width: 8}, {width: 32}, {width: 64}]}
+DW01_sub:     {category: arith, kind: comb, configs: [{width: 8}, {width: 32}]}
+DW01_addsub:  {category: arith, kind: comb, configs: [{width: 8}, {width: 32}]}
+DW01_inc:     {category: arith, kind: comb, configs: [{width: 8}, {width: 32}]}
+DW01_dec:     {category: arith, kind: comb, configs: [{width: 8}, {width: 32}]}
+DW01_incdec:  {category: arith, kind: comb, configs: [{width: 8}, {width: 32}]}
+DW01_absval:  {category: arith, kind: comb, configs: [{width: 8}, {width: 32}]}
+DW01_cmp2:    {category: arith, kind: comb, configs: [{width: 1}, {width: 8}, {width: 32}]}
+DW01_cmp6:    {category: arith, kind: comb, configs: [{width: 1}, {width: 8}, {width: 32}]}
+DW01_csa:     {category: arith, kind: comb, configs: [{width: 1}, {width: 16}]}
+DW01_satrnd:  {category: arith, kind: comb, configs: [{width: 16, msb_out: 11, lsb_out: 4}, {width: 12, msb_out: 7, lsb_out: 0}, {width: 24, msb_out: 15, lsb_out: 8}]}
+DW02_mult:    {category: arith, kind: comb, configs: [{A_width: 8, B_width: 8}, {A_width: 6, B_width: 10}, {A_width: 16, B_width: 16}], sim_only: [{A_width: 16, B_width: 16}]}
+DW02_mac:     {category: arith, kind: comb, configs: [{A_width: 8, B_width: 8}, {A_width: 16, B_width: 16}], sim_only: [{A_width: 16, B_width: 16}]}
+DW02_sum:     {category: arith, kind: comb, configs: [{num_inputs: 4, input_width: 8}, {num_inputs: 8, input_width: 16}]}
+DW02_tree:    {category: arith, kind: comb, configs: [{num_inputs: 4, input_width: 8}, {num_inputs: 8, input_width: 16}]}
+DW02_multp:   {category: arith, kind: comb, configs: [{a_width: 8, b_width: 8, out_width: 18}, {a_width: 12, b_width: 12, out_width: 26}], sim_only: [{a_width: 12, b_width: 12, out_width: 26}]}
+DW_square:    {category: arith, kind: comb, configs: [{width: 8}, {width: 16}], sim_only: [{width: 16}]}
+DW_div:       {category: arith, kind: comb, configs: [{a_width: 8, b_width: 8, tc_mode: 0, rem_mode: 1}, {a_width: 8, b_width: 8, tc_mode: 1, rem_mode: 1}, {a_width: 8, b_width: 4, tc_mode: 1, rem_mode: 0}, {a_width: 16, b_width: 8, tc_mode: 0, rem_mode: 1}, {a_width: 32, b_width: 16, tc_mode: 1, rem_mode: 1}, {a_width: 4, b_width: 8, tc_mode: 1, rem_mode: 1}, {a_width: 5, b_width: 8, tc_mode: 0, rem_mode: 0}], sim_only: [{a_width: 32, b_width: 16, tc_mode: 1, rem_mode: 1}]}
+DW_sqrt:      {category: arith, kind: comb, configs: [{width: 8, tc_mode: 0}, {width: 9, tc_mode: 1}, {width: 16, tc_mode: 0}, {width: 32, tc_mode: 0}], sim_only: [{width: 32, tc_mode: 0}]}
+DW_minmax:    {category: arith, kind: comb, configs: [{width: 8, num_inputs: 4}, {width: 16, num_inputs: 5}, {width: 32, num_inputs: 8}]}
+
+DW01_ash:     {category: shift, kind: comb, configs: [{A_width: 8, SH_width: 3}, {A_width: 8, SH_width: 4}, {A_width: 32, SH_width: 5}, {A_width: 4, SH_width: 5}, {A_width: 8, SH_width: 6}]}
+DW_rash:      {category: shift, kind: comb, configs: [{A_width: 8, SH_width: 3}, {A_width: 32, SH_width: 5}, {A_width: 4, SH_width: 5}, {A_width: 8, SH_width: 6}]}
+DW01_bsh:     {category: shift, kind: comb, configs: [{A_width: 8, SH_width: 3}, {A_width: 12, SH_width: 4}, {A_width: 32, SH_width: 5}]}
+
+DW01_decode:  {category: logic, kind: comb, configs: [{width: 3}, {width: 6}]}
+DW01_mux_any: {category: logic, kind: comb, configs: [{A_width: 8, SEL_width: 2, MUX_width: 2}, {A_width: 10, SEL_width: 3, MUX_width: 3}, {A_width: 64, SEL_width: 3, MUX_width: 8}]}
+DW01_prienc:  {category: logic, kind: comb, configs: [{A_width: 8, INDEX_width: 4}, {A_width: 32, INDEX_width: 6}]}
+DW_lzd:       {category: logic, kind: comb, configs: [{a_width: 8}, {a_width: 12}, {a_width: 32}]}
+DW_thermdec:  {category: logic, kind: comb, configs: [{width: 3}, {width: 5}]}
+DW_bin2gray:  {category: logic, kind: comb, configs: [{width: 8}, {width: 32}]}
+DW_gray2bin:  {category: logic, kind: comb, configs: [{width: 8}, {width: 32}]}
+DW_inc_gray:  {category: logic, kind: comb, configs: [{width: 8}, {width: 16}]}
+
+DW03_updn_ctr:    {category: seq, kind: seq, clock: clk, reset: reset, configs: [{width: 8}, {width: 16}]}
+DW03_bictr_scnto: {category: seq, kind: seq, clock: clk, reset: reset, configs: [{width: 8, count_to: 200}, {width: 4, count_to: 9}]}
+DW_cntr_gray:     {category: seq, kind: seq, clock: clk, reset: rst_n, configs: [{width: 4}, {width: 8}]}
+DW_ram_r_w_s_dff: {category: seq, kind: seq, clock: clk, reset: rst_n, configs: [{data_width: 8, depth: 8, rst_mode: 0}, {data_width: 16, depth: 6, rst_mode: 1}, {data_width: 32, depth: 16, rst_mode: 0}]}
+DW_fifo_s1_sf:    {category: seq, kind: seq, clock: clk, reset: rst_n, tie_high: [diag_n], dont_care: {data_out: empty},
+                   formal: {dir: orig, tasks: [prove, cover], depth: 24,
+                            configs: [{width: 8, depth: 4, ae_level: 1, af_level: 1, err_mode: 0, rst_mode: 0}, {width: 16, depth: 7, ae_level: 2, af_level: 2, err_mode: 2, rst_mode: 1},
+                                      {width: 2, depth: 16, ae_level: 4, af_level: 4, err_mode: 1, rst_mode: 2}]}, configs: [{width: 8, depth: 4, ae_level: 1, af_level: 1, err_mode: 0, rst_mode: 0}, {width: 16, depth: 7, ae_level: 2, af_level: 2, err_mode: 2, rst_mode: 1}, {width: 32, depth: 16, ae_level: 4, af_level: 4, err_mode: 1, rst_mode: 2}]}
+
+# ChipWare-only implementation (the other CW_* parts are wrappers, covered by
+# the `chipware` smoke list below).
+CW_sum:       {category: arith, kind: comb, configs: [{nI: 2, wAi: 8, wZ: 8}, {nI: 5, wAi: 8, wZ: 12}, {nI: 4, wAi: 16, wZ: 16}]}
+
+# Every generated ChipWare wrapper (rtl/cw/CW_*.v) is synthesized at its
+# default parameters on sky130hd and its netlist checked against the RTL.
+chipware: all

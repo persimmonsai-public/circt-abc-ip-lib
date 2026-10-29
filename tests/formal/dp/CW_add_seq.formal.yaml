@@ -1,0 +1,13 @@
+# Formal settings for CW_add_seq (flow/formal.py).
+dir: dp
+tasks: [prove, cover]
+depth: 24
+timeout: 900
+# The four non-wide manifest configurations are proven; the 32-bit one did
+# not close in 900 s and is checked by BMC (reset and two operations).
+configs:
+  - {a_width: 8, b_width: 8, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+  - {a_width: 9, b_width: 5, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1}
+  - {a_width: 6, b_width: 10, num_cyc: 6, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0}
+  - {a_width: 7, b_width: 7, num_cyc: 5, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 1}
+  - {a_width: 32, b_width: 32, num_cyc: 5, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0, formal: {tasks: [bmc, cover], depth: 12, timeout: 1800}}

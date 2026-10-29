@@ -1,0 +1,10 @@
+# Formal settings for DW_ram_r_w_s_dff (flow/formal.py). Data width does not
+# matter to the tracked-address proof, so the 32-bit manifest config is
+# replaced by a 2-bit one at the same depth.
+tasks: [prove, cover]
+depth: 20
+configs:
+  - {data_width: 8, depth: 8, rst_mode: 0}
+  - {data_width: 16, depth: 6, rst_mode: 1}
+  - {data_width: 2, depth: 16, rst_mode: 0}
+  - {data_width: 3, depth: 5, rst_mode: 0}

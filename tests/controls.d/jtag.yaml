@@ -1,0 +1,26 @@
+# Planted bugs for the JTAG family (doc/families/jtag.md). Each `old`
+# occurs exactly once in rtl/dw/<file>; the spec check must FAIL.
+- {ip: DW_tap, params: {width: 3, id: 1, version: 5, part: 41394, man_num: 1094, sync_mode: 1, tst_mode: 0},
+   file: cip_tap.v, old: "EX2DR: nx = tms ? UPDR  : SHDR;", new: "EX2DR: nx = tms ? UPDR  : PSDR;",
+   what: "Exit2-DR returns to Pause-DR instead of Shift-DR"}
+- {ip: DW_tap, params: {width: 2, id: 0, version: 0, part: 0, man_num: 0, sync_mode: 0, tst_mode: 1},
+   file: cip_tap.v, old: "    else if (st == UPIR) ir <= ir_sr;", new: "    else if (st == EX1IR) ir <= ir_sr;",
+   what: "instruction updated in Exit1-IR"}
+- {ip: DW_tap_uc, params: {width: 3, id: 1, idcode_opcode: 6, version: 0, part: 0, man_num: 0, sync_mode: 1, tst_mode: 0},
+   file: cip_tap.v, old: "else if (st == SHDR) idr <= {tdi, idr[31:1]};", new: "else if (st == SHDR) idr <= {idr[30:0], tdi};",
+   what: "identification register shifts MSB first"}
+- {ip: DW_bc_2, params: {},
+   file: DW_bc_2.v, old: "cap <= shift_dr ? si : (data_out);", new: "cap <= shift_dr ? si : (data_in);",
+   what: "BC_2 captures data_in instead of its own output"}
+- {ip: DW_bc_7, params: {},
+   file: DW_bc_7.v, old: "if (!capture_en) cap", new: "if (capture_en) cap",
+   what: "capture_en polarity"}
+- {ip: DW_bc_9, params: {},
+   file: DW_bc_9.v, old: "assign data_out = mode2 ? upd : output_data;", new: "assign data_out = mode1 ? upd : output_data;",
+   what: "output mux on mode1 instead of mode2"}
+- {ip: DW_tap, params: {width: 3, id: 1, version: 5, part: 41394, man_num: 1094, sync_mode: 1, tst_mode: 0},
+   file: cip_tap.v, old: "wire [width-1:0] ir_cap = ({sentinel_val, 1'b0} & ~(ONE << 1)) | ONE;", new: "wire [width-1:0] ir_cap = ({sentinel_val, 1'b0} & ~(ONE << 1));",
+   what: "Capture-IR loses the fixed 1 in bit 0"}
+- {ip: DW_tap, params: {width: 2, id: 0, version: 0, part: 0, man_num: 0, sync_mode: 0, tst_mode: 1},
+   file: cip_tap.v, old: "else if (st == SHDR) byp <= tdi;", new: "else if (st == SHDR) byp <= 1'b0;",
+   what: "bypass register never loads tdi"}

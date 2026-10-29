@@ -1,0 +1,41 @@
+# Planted bugs added for the formal properties of DW_lp_piped_fp_mult, _add,
+# _div and _sum3 (flow/formal.py, phase 2): the pipeline must carry the
+# right operands, rnd and status, and the flow-control / reset contract
+# (doc/families/lp.md) must hold. Each `old` occurs exactly once in
+# rtl/dw/<file>; the spec check (and flow/controls.py --formal) must FAIL.
+- {ip: DW_lp_piped_fp_mult, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, op_iso_mode: 0, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, no_pm: 0, rst_mode: 0},
+   file: DW_lp_piped_fp_mult.v, old: ".a(a), .b(b), .rnd(rnd)", new: ".a(a), .b(b), .rnd(3'd0)",
+   what: "rnd not carried to the multiplier (always round to nearest even)"}
+- {ip: DW_lp_piped_fp_mult, params: {sig_width: 2, exp_width: 3, ieee_compliance: 1, op_iso_mode: 0, id_width: 2, in_reg: 1, stages: 1, out_reg: 0, no_pm: 1, rst_mode: 1},
+   file: DW_lp_piped_fp_mult.v, old: ".d({sc, zc})", new: ".d({8'd0, zc})",
+   what: "status dropped: zeros go down the pipe"}
+- {ip: DW_lp_piped_fp_mult, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, op_iso_mode: 0, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, no_pm: 0, rst_mode: 0},
+   file: DW_lp_piped_fp_mult.v, old: "in_reg, stages, out_reg, rst_mode, no_pm) u_pipe", new: "in_reg, stages, out_reg, 1, no_pm) u_pipe",
+   what: "rst_mode not passed: rst_mode = 0 gets a synchronous reset"}
+- {ip: DW_lp_piped_fp_add, params: {sig_width: 10, exp_width: 5, ieee_compliance: 1, op_iso_mode: 0, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, no_pm: 1, rst_mode: 0},
+   file: DW_lp_piped_fp_add.v, old: ".a(a), .b(b), .rnd(rnd)", new: ".a(a), .b(a), .rnd(rnd)",
+   what: "operand b replaced by a (fp16, three registers)"}
+- {ip: DW_lp_piped_fp_add, params: {sig_width: 2, exp_width: 3, ieee_compliance: 1, op_iso_mode: 0, id_width: 1, in_reg: 0, stages: 1, out_reg: 0, no_pm: 0, rst_mode: 0},
+   file: cip_lp_piped.v, old: "assign push_out_n  = ~(launch & ~acc_n);", new: "assign push_out_n  = ~launch;",
+   what: "zero-register pipe pushes although accept_n = 1"}
+- {ip: DW_lp_piped_fp_add, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, op_iso_mode: 0, id_width: 4, in_reg: 0, stages: 2, out_reg: 1, no_pm: 0, rst_mode: 1},
+   file: cip_lp_piped.v, old: ".enable(en)", new: ".enable({R{1'b1}})",
+   what: "data registers clocked every cycle: results run ahead of their valid bits when stalled"}
+- {ip: DW_lp_piped_fp_div, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, faithful_round: 0, op_iso_mode: 0, id_width: 3, in_reg: 1, stages: 3, out_reg: 0, no_pm: 0, rst_mode: 0},
+   file: DW_lp_piped_fp_div.v, old: ".a(a), .b(b), .rnd(rnd)", new: ".a(b), .b(a), .rnd(rnd)",
+   what: "dividend and divisor swapped"}
+- {ip: DW_lp_piped_fp_div, params: {sig_width: 10, exp_width: 5, ieee_compliance: 1, faithful_round: 0, op_iso_mode: 0, id_width: 8, in_reg: 0, stages: 4, out_reg: 0, no_pm: 1, rst_mode: 1},
+   file: cip_lp_pipe.v, old: "? src_id[i*id_width +: id_width]", new: "? launch_id",
+   what: "every stage loads the current launch_id instead of the previous stage's id"}
+- {ip: DW_lp_piped_fp_div, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, faithful_round: 0, op_iso_mode: 0, id_width: 3, in_reg: 1, stages: 3, out_reg: 0, no_pm: 0, rst_mode: 0},
+   file: cip_lp_pipe.v, old: "cnt = cnt + v[k];", new: "cnt = cnt | v[k];",
+   what: "pipe_census saturates at 1 (OR instead of a count)"}
+- {ip: DW_lp_piped_fp_sum3, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, arch_type: 0, op_iso_mode: 0, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, no_pm: 0, rst_mode: 0},
+   file: DW_lp_piped_fp_sum3.v, old: ".c(c)", new: ".c(b)",
+   what: "operand c replaced by b"}
+- {ip: DW_lp_piped_fp_sum3, params: {sig_width: 10, exp_width: 5, ieee_compliance: 1, arch_type: 0, op_iso_mode: 0, id_width: 2, in_reg: 0, stages: 2, out_reg: 1, no_pm: 0, rst_mode: 1},
+   file: cip_lp_pipe.v, old: "assign pipe_ovf    = launch & ~can[0];", new: "assign pipe_ovf    = ~can[0];",
+   what: "pipe_ovf raised while full without a launch"}
+- {ip: DW_lp_piped_fp_sum3, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, arch_type: 0, op_iso_mode: 0, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, no_pm: 0, rst_mode: 0},
+   file: cip_lp_pipe.v, old: "assign arrive      = v[stages-1];", new: "assign arrive      = v[0];",
+   what: "arrive taken from the first stage"}

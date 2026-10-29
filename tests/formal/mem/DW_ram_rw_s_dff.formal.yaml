@@ -1,0 +1,9 @@
+# Formal settings for DW_ram_rw_s_dff (flow/formal.py): the manifest configs
+# (depth 8 and the non-power-of-two 6, both rst_mode values) plus a narrow
+# 16-deep one.
+tasks: [prove, cover]
+depth: 20
+configs:
+  - {data_width: 8, depth: 8, rst_mode: 0}
+  - {data_width: 16, depth: 6, rst_mode: 1}
+  - {data_width: 2, depth: 16, rst_mode: 1}

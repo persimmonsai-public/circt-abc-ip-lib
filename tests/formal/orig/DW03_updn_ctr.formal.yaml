@@ -1,0 +1,5 @@
+# Formal settings for DW03_updn_ctr (flow/formal.py)
+dir: orig
+tasks: [prove, cover]
+depth: 20
+configs: [{width: 8}, {width: 16}]

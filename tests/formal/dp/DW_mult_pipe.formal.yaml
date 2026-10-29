@@ -1,0 +1,12 @@
+# Formal settings for DW_mult_pipe (flow/formal.py).
+# The manifest configurations except the sim_only 16x16 one: every stall_mode,
+# every rst_mode, num_stages 1 (combinational), 2, 3, 4, op_iso_mode 0 and 1.
+dir: dp
+tasks: [prove, cover]
+depth: 12
+timeout: 600
+configs:
+  - {a_width: 8, b_width: 8, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+  - {a_width: 6, b_width: 10, num_stages: 4, stall_mode: 0, rst_mode: 2, op_iso_mode: 0}
+  - {a_width: 8, b_width: 8, num_stages: 3, stall_mode: 1, rst_mode: 0, op_iso_mode: 1}
+  - {a_width: 4, b_width: 4, num_stages: 1, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}

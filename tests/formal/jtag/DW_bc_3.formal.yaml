@@ -1,0 +1,8 @@
+# Formal settings for DW_bc_3 (flow/formal.py).
+# Multiclock: capture_clk, free;
+# no reset, so the flops start unknown. The cell has no parameters.
+tasks: [prove, cover]
+depth: 20
+multiclock: true
+timeout: 600
+configs: [{}]

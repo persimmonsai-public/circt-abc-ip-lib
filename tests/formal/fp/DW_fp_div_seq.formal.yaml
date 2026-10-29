@@ -1,0 +1,14 @@
+# Formal settings for DW_fp_div_seq (flow/formal.py).
+# The five manifest configurations at the (2, 3) and (3, 4) formats: every
+# input_mode / output_mode / early_start / rst_mode / internal_reg class and
+# num_cyc 3 to 8 (7 = 2 * sig_width + 3, the upper limit at sig_width 2).
+dir: fp
+tasks: [prove, cover]
+depth: 24
+timeout: 1800
+configs:
+  - {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 4, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0, internal_reg: 1}
+  - {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 3, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 1, internal_reg: 0}
+  - {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 7, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0, internal_reg: 1}
+  - {sig_width: 3, exp_width: 4, ieee_compliance: 1, num_cyc: 5, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0, internal_reg: 1}
+  - {sig_width: 3, exp_width: 4, ieee_compliance: 1, num_cyc: 8, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1, internal_reg: 1}

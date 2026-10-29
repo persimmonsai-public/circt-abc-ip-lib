@@ -1,0 +1,130 @@
+# Planted bugs for the RAMs' formal properties (tests/formal/mem/DW_ram_*,
+# flow/formal.py phase 1). Each `old` occurs exactly once in
+# rtl/dw/<file>; `params` is both a manifest and a formal configuration. The
+# spec check (and, with --formal, the formal properties) must FAIL.
+- ip: DW_ram_r_w_s_dff
+  params: {data_width: 16, depth: 6, rst_mode: 1}
+  file: DW_ram_r_w_s_dff.v
+  old: "assign data_out = (rd_addr < depth) ? mem[rd_addr] : {data_width{1'b0}};"
+  new: "assign data_out = mem[rd_addr];"
+  what: out-of-range read not forced to 0 (non-power-of-two depth)
+- ip: DW_ram_r_w_s_dff
+  params: {data_width: 8, depth: 8, rst_mode: 0}
+  file: DW_ram_r_w_s_dff.v
+  old: "wire we = !cs_n && !wr_n && wr_addr < depth;"
+  new: "wire we = !cs_n && wr_addr < depth;"
+  what: write strobe ignored (cs_n alone writes)
+- ip: DW_ram_r_w_s_dff
+  params: {data_width: 8, depth: 8, rst_mode: 0}
+  file: DW_ram_r_w_s_dff.v
+  old: "if (rst_mode == 0) begin : g_arst"
+  new: "if (rst_mode == 1) begin : g_arst"
+  what: rst_mode 0 resets synchronously
+- ip: DW_ram_rw_s_dff
+  params: {data_width: 8, depth: 8, rst_mode: 0}
+  file: DW_ram_rw_s_dff.v
+  old: "assign data_out = (rw_addr < depth) ? mem[rw_addr] : {data_width{1'b0}};"
+  new: "assign data_out = (!cs_n && !wr_n) ? data_in : (rw_addr < depth) ? mem[rw_addr] : {data_width{1'b0}};"
+  what: write-through read (new word shown during the write cycle)
+- ip: DW_ram_rw_s_dff
+  params: {data_width: 16, depth: 6, rst_mode: 1}
+  file: DW_ram_rw_s_dff.v
+  old: "wire we = !cs_n && !wr_n && rw_addr < depth;"
+  new: "wire we = !wr_n && rw_addr < depth;"
+  what: chip select ignored
+- ip: DW_ram_rw_s_dff
+  params: {data_width: 16, depth: 6, rst_mode: 1}
+  file: DW_ram_rw_s_dff.v
+  old: "if (rst_mode == 0) begin : g_arst"
+  new: "if (rst_mode == 0 || rst_mode == 1) begin : g_arst"
+  what: rst_mode 1 resets asynchronously
+- ip: DW_ram_2r_w_s_dff
+  params: {data_width: 8, depth: 8, rst_mode: 0}
+  file: DW_ram_2r_w_s_dff.v
+  old: "assign data_rd2_out = (rd2_addr < depth) ? mem[rd2_addr] : {data_width{1'b0}};"
+  new: "assign data_rd2_out = (rd2_addr < depth) ? mem[rd1_addr] : {data_width{1'b0}};"
+  what: read port 2 decodes port 1's address
+- ip: DW_ram_2r_w_s_dff
+  params: {data_width: 12, depth: 5, rst_mode: 1}
+  file: DW_ram_2r_w_s_dff.v
+  old: "wire we = !cs_n && !wr_n && wr_addr < depth;"
+  new: "wire we = !cs_n && !wr_n && wr_addr < depth - 1;"
+  what: last word never written (write address range off by one)
+- ip: DW_ram_2r_w_s_dff
+  params: {data_width: 12, depth: 5, rst_mode: 1}
+  file: DW_ram_2r_w_s_dff.v
+  old: "assign data_rd1_out = (rd1_addr < depth) ? mem[rd1_addr] : {data_width{1'b0}};"
+  new: "assign data_rd1_out = (rd1_addr <= depth) ? mem[rd1_addr] : {data_width{1'b0}};"
+  what: read port 1 range check off by one (address == depth not forced to 0)
+- ip: DW_ram_2r_2w_s_dff
+  params: {width: 8, addr_width: 3, rst_mode: 0}
+  file: DW_ram_2r_2w_s_dff.v
+  old: "assign data_r2 = en_r2_n ? {width{1'b0}} : mem[addr_r2*width +: width];"
+  new: "assign data_r2 = mem[addr_r2*width +: width];"
+  what: disabled read port 2 does not read 0
+- ip: DW_ram_2r_2w_s_dff
+  params: {width: 8, addr_width: 3, rst_mode: 0}
+  file: DW_ram_2r_2w_s_dff.v
+  old: "wire             we = (!en_w1_n && addr_w1 == i) || (!en_w2_n && addr_w2 == i);"
+  new: "wire             we = (!en_w1_n && addr_w1 == i) || (addr_w2 == i);"
+  what: write port 2 ignores its enable
+- ip: DW_ram_2r_2w_s_dff
+  params: {width: 5, addr_width: 1, rst_mode: 1}
+  file: DW_ram_2r_2w_s_dff.v
+  old: "if (rst_mode == 0) begin : g_arst"
+  new: "if (rst_mode == 0 || rst_mode == 1) begin : g_arst"
+  what: rst_mode 1 resets asynchronously
+- ip: DW_ram_r_w_a_dff
+  params: {data_width: 8, depth: 8, rst_mode: 0}
+  file: DW_ram_r_w_a_dff.v
+  old: "wire wclk = test_mode ? test_clk : wr_n;"
+  new: "wire wclk = test_mode ? test_clk : !wr_n;"
+  what: normal-mode write on the falling edge of wr_n (start of the strobe)
+- ip: DW_ram_r_w_a_dff
+  params: {data_width: 16, depth: 6, rst_mode: 1}
+  file: DW_ram_r_w_a_dff.v
+  old: "wire we   = !cs_n && (!test_mode || !wr_n) && wr_addr < depth;"
+  new: "wire we   = (!test_mode || !wr_n) && wr_addr < depth;"
+  what: chip select ignored
+- ip: DW_ram_r_w_a_dff
+  params: {data_width: 16, depth: 6, rst_mode: 1}
+  file: DW_ram_r_w_a_dff.v
+  old: "always @(posedge wclk)"
+  new: "always @(posedge wclk or negedge rst_n)"
+  what: rst_mode 1 resets asynchronously (not only on a write-clock edge)
+- ip: DW_ram_rw_a_dff
+  params: {data_width: 8, depth: 8, rst_mode: 0}
+  file: DW_ram_rw_a_dff.v
+  old: "wire wclk = test_mode ? test_clk : wr_n;"
+  new: "wire wclk = wr_n;"
+  what: test mode does not switch the write clock to test_clk
+- ip: DW_ram_rw_a_dff
+  params: {data_width: 8, depth: 5, rst_mode: 1}
+  file: DW_ram_rw_a_dff.v
+  old: "wire we   = !cs_n && (!test_mode || !wr_n) && rw_addr < depth;"
+  new: "wire we   = !cs_n && (test_mode || !wr_n) && rw_addr < depth;"
+  what: write enable gated by wr_n in the wrong mode
+- ip: DW_ram_rw_a_dff
+  params: {data_width: 8, depth: 5, rst_mode: 1}
+  file: DW_ram_rw_a_dff.v
+  old: "assign data_out = (rw_addr < depth) ? mem[rw_addr] : {data_width{1'b0}};"
+  new: "assign data_out = mem[rw_addr];"
+  what: out-of-range read not forced to 0 (non-power-of-two depth)
+- ip: DW_ram_2r_w_a_dff
+  params: {data_width: 8, depth: 8, rst_mode: 0}
+  file: DW_ram_2r_w_a_dff.v
+  old: "assign data_rd2_out = (rd2_addr < depth) ? mem[rd2_addr] : {data_width{1'b0}};"
+  new: "assign data_rd2_out = (rd2_addr < depth) ? mem[wr_addr] : {data_width{1'b0}};"
+  what: read port 2 decodes the write address
+- ip: DW_ram_2r_w_a_dff
+  params: {data_width: 8, depth: 8, rst_mode: 0}
+  file: DW_ram_2r_w_a_dff.v
+  old: "if (rst_mode == 0) begin : g_arst"
+  new: "if (rst_mode == 1) begin : g_arst"
+  what: rst_mode 0 resets synchronously to the write clock
+- ip: DW_ram_2r_w_a_dff
+  params: {data_width: 12, depth: 6, rst_mode: 1}
+  file: DW_ram_2r_w_a_dff.v
+  old: "          for (i = 0; i < depth; i = i + 1) mem[i] <= {data_width{1'b0}};\n        else if (we)\n          mem[wr_addr] <= data_in;\n    end\n  endgenerate"
+  new: "          for (i = 0; i < depth - 1; i = i + 1) mem[i] <= {data_width{1'b0}};\n        else if (we)\n          mem[wr_addr] <= data_in;\n    end\n  endgenerate"
+  what: synchronous reset leaves the last word uncleared

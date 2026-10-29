@@ -1,0 +1,68 @@
+# Planted bugs for the fixed-point math family (flow/controls.py applies each
+# to a copy of rtl/dw and requires the spec check, flow/hooks/fxp.py, to FAIL).
+- ip: DW_exp2
+  params: {op_width: 8, arch: 2, err_range: 1}
+  file: DW_exp2.v
+  old: "wire [n+1:0] zr = {1'b0, yn[Q+1:S]} + {{(n+1){1'b0}}, yn[S-1]};"
+  new: "wire [n+1:0] zr = {1'b0, yn[Q+1:S]};"
+  what: "result truncated instead of rounded (no longer faithful)"
+- ip: DW_exp2
+  params: {op_width: 32, arch: 2, err_range: 1}
+  file: DW_exp2.v
+  old: "localparam integer N = n + 3;"
+  new: "localparam integer N = n;"
+  what: "three shift-and-add iterations short (32-bit, random vectors)"
+- ip: DW_log2
+  params: {op_width: 8, arch: 2, err_range: 1}
+  file: cip_fx_logc.v
+  old: "wire         ok = ~t[Q+1];"
+  new: "wire         ok = ~t[Q+1] & ~(t[Q] & (&t[Q-1:Q-3]));"
+  what: "normalization stops early (x * prod not driven up to 2)"
+- ip: DW_log2
+  params: {op_width: 32, arch: 2, err_range: 1}
+  file: cip_fx_logc.v
+  old: "localparam integer Q = n + 4 + $clog2(N + 1);"
+  new: "localparam integer Q = n + 1;"
+  what: "too few guard bits (32-bit, random vectors)"
+- ip: DW_ln
+  params: {op_width: 12, arch: 1, err_range: 1}
+  file: cip_fx_logc.v
+  old: "localparam integer N = n + 3;"
+  new: "localparam integer N = n - 1;"
+  what: "four normalization iterations short"
+- ip: DW_ln
+  params: {op_width: 8, arch: 1, err_range: 1}
+  file: cip_fx_logc.v
+  old: "assign x[0]   = {1'b1, a[n-2:0], {(Q-n+1){1'b0}}};"
+  new: "assign x[0]   = {1'b1, a[n-2:1], 1'b0, {(Q-n+1){1'b0}}};"
+  what: "input LSB dropped"
+- ip: DW_inv_sqrt
+  params: {a_width: 8, prec_control: 0}
+  file: DW_inv_sqrt.v
+  old: "assign t = ~(a[W-1] | a[W-2]);"
+  new: "assign t = ~a[W-1];"
+  what: "t flags [1/4, 1/2) as out of range"
+- ip: DW_inv_sqrt
+  params: {a_width: 12, prec_control: 0}
+  file: DW_inv_sqrt.v
+  old: "wire [RW-1:0] D  = (P[j] << (K + 1)) + (A << (2 * K));"
+  new: "wire [RW-1:0] D  = (P[j] << (K + 1));"
+  what: "a 2^(2k) term missing from the trial square"
+- ip: DW_inv_sqrt
+  params: {a_width: 32, prec_control: 0}
+  file: DW_inv_sqrt.v
+  old: "assign P[j+1] = ge ? (P[j] + (A << K)) : P[j];"
+  new: "assign P[j+1] = ge ? (P[j] + ((A >> 1) << (K + 1))) : P[j];"
+  what: "running product b*a drops the LSB of a (32-bit, random vectors)"
+- ip: DW_sincos
+  params: {A_width: 8, WAVE_width: 10, arch: 1, err_range: 2}
+  file: DW_sincos.v
+  old: "localparam integer N  = F + 4;"
+  new: "localparam integer N  = F;"
+  what: "four CORDIC steps short (angle residual above 1/2 ulp)"
+- ip: DW_sincos
+  params: {A_width: 6, WAVE_width: 6, arch: 0, err_range: 1}
+  file: DW_sincos.v
+  old: "wire [1:0] qs = q + {1'b0, SIN_COS};"
+  new: "wire [1:0] qs = q - {1'b0, SIN_COS};"
+  what: "cosine taken a quarter turn the wrong way (gives -sin)"

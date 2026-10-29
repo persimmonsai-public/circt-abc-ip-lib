@@ -1,0 +1,5 @@
+# Formal settings for DW_cntr_gray (flow/formal.py)
+dir: orig
+tasks: [prove, cover]
+depth: 20
+configs: [{width: 4}, {width: 8}]

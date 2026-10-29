@@ -1,0 +1,5 @@
+# Formal settings for DW03_lfsr_updn (flow/formal.py)
+dir: code
+tasks: [prove, cover]
+depth: 20
+configs: [{width: 2}, {width: 8}, {width: 16}]

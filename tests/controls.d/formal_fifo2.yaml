@@ -1,0 +1,89 @@
+# Planted bugs for the formal properties of the asymmetric FIFOs and stacks
+# (flow/formal.py phase 1, tests/formal/mem/). Each targets a property no
+# earlier planted bug touches; params are both a manifest configuration and a
+# formal configuration of the block. Like every planted bug, each must also
+# make the spec check (flow/hooks/mem.py against tests/spec/mem_ref.v) FAIL.
+- ip: DW_asymfifoctl_s1_sf
+  params: {data_in_width: 8, data_out_width: 16, depth: 8, ae_level: 4, af_level: 4, err_mode: 1, rst_mode: 1, byte_order: 0}
+  file: DW_asymfifoctl_s1_sf.v
+  old: "assign full     = PACK ? (w_full & last) : w_full;"
+  new: "assign full     = w_full;"
+  what: pack full ignores the staging register (full = ram_full)
+- ip: DW_asymfifoctl_s1_sf
+  params: {data_in_width: 16, data_out_width: 4, depth: 6, ae_level: 2, af_level: 1, err_mode: 0, rst_mode: 1, byte_order: 0}
+  file: DW_asymfifoctl_s1_sf.v
+  old: "assign w_pop_req_n  = UNPK ? ~(~pop_req_n & (last | w_empty)) : pop_req_n;"
+  new: "assign w_pop_req_n  = pop_req_n;"
+  what: unpack releases the RAM word on every subword pop
+- ip: DW_asymfifoctl_s1_sf
+  params: {data_in_width: 4, data_out_width: 16, depth: 5, ae_level: 1, af_level: 2, err_mode: 2, rst_mode: 0, byte_order: 1}
+  file: DW_asymfifoctl_s1_sf.v
+  old: "stage_d = push ? put_first : {W{1'b0}};"
+  new: "stage_d = {W{1'b0}};"
+  what: a push in the cycle of a flush loses its data
+- ip: DW_asymfifoctl_s1_df
+  params: {data_in_width: 16, data_out_width: 4, depth: 6, err_mode: 0, rst_mode: 1, byte_order: 0}
+  file: DW_asymfifoctl_s1_df.v
+  old: "wire [N-1:0] sel = (sub == j) ? rd_data[P*N +: N] : {N{1'b0}};"
+  new: "wire [N-1:0] sel = (sub == j) ? rd_data[j*N +: N] : {N{1'b0}};"
+  what: unpack ignores byte_order (first subword taken from the LSBs)
+- ip: DW_asymfifoctl_s1_df
+  params: {data_in_width: 4, data_out_width: 16, depth: 5, err_mode: 2, rst_mode: 0, byte_order: 1}
+  file: DW_asymfifoctl_s1_df.v
+  old: "assign part_wd  = PACK & (sub != 0);"
+  new: "assign part_wd  = PACK & (sub == K - 1);"
+  what: part_wd only with K-1 subwords staged
+- ip: DW_asymfifo_s1_sf
+  params: {data_in_width: 16, data_out_width: 8, depth: 6, ae_level: 2, af_level: 1, err_mode: 0, rst_mode: 1, byte_order: 0}
+  file: DW_asymfifoctl_s1_sf.v
+  old: "if (~pop_req_n & ~w_empty) sub_d = last ? 0 : sub + 1'b1;"
+  new: "if (~pop_req_n) sub_d = last ? 0 : sub + 1'b1;"
+  what: unpack subword counter advances on a pop while empty
+- ip: DW_asymfifo_s1_sf
+  params: {data_in_width: 8, data_out_width: 16, depth: 8, ae_level: 4, af_level: 4, err_mode: 1, rst_mode: 1, byte_order: 0}
+  file: DW_asymfifoctl_s1_sf.v
+  old: "assign wr_data  = PACK ? (flush ? stage : (stage | put_in)) : data_in;"
+  new: "assign wr_data  = PACK ? stage : data_in;"
+  what: the K-th pushed subword is not written with its word
+- ip: DW_asymfifo_s1_df
+  params: {data_in_width: 8, data_out_width: 16, depth: 8, err_mode: 1, rst_mode: 1, byte_order: 0}
+  file: DW_asymfifoctl_s1_df.v
+  old: "assign w_push_req_n = PACK ? ~(flush | (push & last)) : push_req_n;"
+  new: "assign w_push_req_n = PACK ? ~(push & last) : push_req_n;"
+  what: flush_n never writes the partial word
+- ip: DW_asymfifo_s1_df
+  params: {data_in_width: 4, data_out_width: 12, depth: 4, err_mode: 2, rst_mode: 0, byte_order: 1}
+  file: DW_asymfifoctl_s1_df.v
+  old: "assign put_in[P*N +: N]    = (PACK && sub == j) ? data_in[N-1:0] : {N{1'b0}};"
+  new: "assign put_in[P*N +: N]    = (PACK && sub == K - 1 - j) ? data_in[N-1:0] : {N{1'b0}};"
+  what: pack places subwords 1..K-1 in reverse order
+- ip: DW_stack
+  params: {width: 8, depth: 8, err_mode: 0, rst_mode: 0}
+  file: DW_stackctl.v
+  old: "assign rd_addr = is_empty ? {AW{1'b0}} : top[AW-1:0];"
+  new: "assign rd_addr = is_empty ? {AW{1'b0}} : cnt[AW-1:0];"
+  what: data_out read from the free slot above the top
+- ip: DW_stack
+  params: {width: 16, depth: 5, err_mode: 1, rst_mode: 1}
+  file: DW_stackctl.v
+  old: "wire          err_d = (err_mode == 1) ? err_now : (err_q | err_now);"
+  new: "wire          err_d = (err_mode == 0) ? err_now : (err_q | err_now);"
+  what: err_mode sense inverted (1 latches, 0 per cycle)
+- ip: DW_stackctl
+  params: {depth: 8, err_mode: 0, rst_mode: 0}
+  file: DW_stackctl.v
+  old: "assign wr_addr = is_full ? depth - 1 : cnt[AW-1:0];"
+  new: "assign wr_addr = cnt[AW-1:0];"
+  what: wr_addr not held at depth-1 when full (wraps to 0)
+- ip: DW_stackctl
+  params: {depth: 5, err_mode: 1, rst_mode: 1}
+  file: DW_stackctl.v
+  old: "wire err_now = (~push_req_n & is_full) | (~pop_req_n & push_req_n & is_empty);"
+  new: "wire err_now = (~push_req_n & is_full) | (~pop_req_n & is_empty);"
+  what: a pop while empty is an error even when a push wins
+- ip: DW_stackctl
+  params: {depth: 8, err_mode: 0, rst_mode: 0}
+  file: DW_stackctl.v
+  old: "wire pop  = ~pop_req_n & push_req_n & ~is_empty;"
+  new: "wire pop  = ~pop_req_n & ~is_empty;"
+  what: simultaneous push and pop both performed (push no longer wins), on the controller

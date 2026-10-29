@@ -1,0 +1,12 @@
+# Formal settings for CW_sub_seq (flow/formal.py).
+dir: dp
+tasks: [prove, cover]
+depth: 24
+timeout: 4500
+# All four manifest configurations; the 16 x 12 one (num_cyc 7, early_start 1)
+# takes 36 to 43 minutes to prove.
+configs:
+  - {a_width: 8, b_width: 8, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+  - {a_width: 9, b_width: 5, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1}
+  - {a_width: 6, b_width: 10, num_cyc: 6, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0}
+  - {a_width: 16, b_width: 12, num_cyc: 7, rst_mode: 1, input_mode: 1, output_mode: 1, early_start: 1}

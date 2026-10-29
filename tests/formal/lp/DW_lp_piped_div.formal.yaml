@@ -1,0 +1,16 @@
+# Formal settings for DW_lp_piped_div (flow/formal.py).
+# The three formal-capable manifest configurations (R = in_reg + stages - 1
+# + out_reg = 2, 2, 0) plus two narrow ones for R = 1 (synchronous reset,
+# signed modulus) and an unsigned modulus at R = 2 with an asynchronous
+# reset: every R class 0-2, rst_mode 0 and 1, tc_mode 0 and 1, rem_mode 0
+# and 1. The 16 / 8 manifest configuration is sim_only.
+dir: lp
+tasks: [prove, cover]
+depth: 20
+configs:
+  - {a_width: 8, b_width: 8, id_width: 4, in_reg: 0, stages: 3, out_reg: 0, tc_mode: 0, rst_mode: 0, rem_mode: 1, op_iso_mode: 0}
+  - {a_width: 8, b_width: 4, id_width: 2, in_reg: 1, stages: 2, out_reg: 0, tc_mode: 1, rst_mode: 1, rem_mode: 0, op_iso_mode: 0}
+  - {a_width: 4, b_width: 2, id_width: 4, in_reg: 0, stages: 1, out_reg: 0, tc_mode: 1, rst_mode: 0, rem_mode: 1, op_iso_mode: 0}
+  - {a_width: 4, b_width: 3, id_width: 2, in_reg: 0, stages: 1, out_reg: 1, tc_mode: 1, rst_mode: 1, rem_mode: 0, op_iso_mode: 0}
+  - {a_width: 5, b_width: 3, id_width: 1, in_reg: 1, stages: 1, out_reg: 1, tc_mode: 0, rst_mode: 0, rem_mode: 0, op_iso_mode: 1}
+  - {a_width: 4, b_width: 6, id_width: 2, in_reg: 0, stages: 2, out_reg: 0, tc_mode: 0, rst_mode: 0, rem_mode: 0, op_iso_mode: 0}   # b_width > a_width

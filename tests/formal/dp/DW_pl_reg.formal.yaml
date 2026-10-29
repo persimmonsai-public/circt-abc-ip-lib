@@ -1,0 +1,14 @@
+# Formal settings for DW_pl_reg (flow/formal.py): the
+# manifest configurations (N = 3, 4, 1, 1, 0; both rst_modes; in_reg and
+# out_reg each alone and together) plus N = 5 with in_reg = out_reg = 1.
+dir: dp
+tasks: [prove, cover]
+depth: 16
+timeout: 600
+configs:
+  - {width: 8, in_reg: 0, stages: 4, out_reg: 0, rst_mode: 0}
+  - {width: 5, in_reg: 1, stages: 3, out_reg: 1, rst_mode: 1}
+  - {width: 12, in_reg: 0, stages: 1, out_reg: 1, rst_mode: 0}
+  - {width: 4, in_reg: 1, stages: 1, out_reg: 0, rst_mode: 1}
+  - {width: 3, in_reg: 0, stages: 1, out_reg: 0, rst_mode: 0}
+  - {width: 3, in_reg: 1, stages: 4, out_reg: 1, rst_mode: 0}

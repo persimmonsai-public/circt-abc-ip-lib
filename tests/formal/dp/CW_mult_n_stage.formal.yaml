@@ -1,0 +1,11 @@
+# Formal settings for CW_mult_n_stage (flow/formal.py):
+# the manifest configurations (stages 1 = combinational, 2, 4) plus 6 stages.
+dir: dp
+tasks: [prove, cover]
+depth: 12
+timeout: 600
+configs:
+  - {wA: 8, wB: 8, stages: 2}
+  - {wA: 6, wB: 7, stages: 4}
+  - {wA: 4, wB: 4, stages: 1}
+  - {wA: 5, wB: 3, stages: 6}

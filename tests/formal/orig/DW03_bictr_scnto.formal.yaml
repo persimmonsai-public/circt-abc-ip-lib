@@ -1,0 +1,5 @@
+# Formal settings for DW03_bictr_scnto (flow/formal.py)
+dir: orig
+tasks: [prove, cover]
+depth: 20
+configs: [{width: 8, count_to: 200}, {width: 4, count_to: 9}]

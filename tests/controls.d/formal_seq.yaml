@@ -1,0 +1,70 @@
+# Planted bugs added with the phase-2 formal properties of the multi-cycle
+# blocks (flow/formal.py): each targets a contract row that no earlier
+# planted bug touched. Every one must make the spec check and the formal
+# properties FAIL. params are both a manifest and a formal configuration.
+- {ip: DW_mult_seq, params: {a_width: 6, b_width: 9, tc_mode: 1, num_cyc: 4, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0},
+   file: DW_mult_seq.v, old: "always @(posedge clk or negedge rst_n)", new: "always @(posedge clk)",
+   what: "rst_mode = 0 reset made synchronous"}
+- {ip: DW_mult_seq, params: {a_width: 6, b_width: 9, tc_mode: 1, num_cyc: 4, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0},
+   file: DW_mult_seq.v, old: "res_d = (adv && cnt == 1) ? step : res_q;", new: "res_d = adv ? step : res_q;",
+   what: "output_mode = 1 result register loaded at every step (does not hold the last result)"}
+- {ip: DW_mult_seq, params: {a_width: 5, b_width: 5, tc_mode: 0, num_cyc: 3, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 1},
+   file: DW_mult_seq.v, old: "wire adv  = ~start & busy & ~hold;", new: "wire adv  = ~start & busy;",
+   what: "hold ignored"}
+- {ip: DW_mult_seq, params: {a_width: 6, b_width: 9, tc_mode: 1, num_cyc: 4, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0},
+   file: DW_mult_seq.v, old: "{{(P-b_width){TC & b_st[b_width-1]}}, b_st}", new: "{{(P-b_width){1'b0}}, b_st}",
+   what: "b never sign-extended (tc_mode = 1)"}
+- {ip: DW_div_seq, params: {a_width: 8, b_width: 5, tc_mode: 1, num_cyc: 3, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0},
+   file: DW_div_seq.v, old: "(a_neg ? {1'b1, {(a_width-1){1'b0}}} : {1'b0, {(a_width-1){1'b1}}})", new: "(a_neg ? {1'b0, {(a_width-1){1'b1}}} : {1'b1, {(a_width-1){1'b0}}})",
+   what: "divide by 0 saturates toward the wrong sign"}
+- {ip: DW_div_seq, params: {a_width: 8, b_width: 8, tc_mode: 0, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0},
+   file: DW_div_seq.v, old: "always @(posedge clk or negedge rst_n)", new: "always @(posedge clk)",
+   what: "rst_mode = 0 reset made synchronous"}
+- {ip: DW_div_seq, params: {a_width: 8, b_width: 8, tc_mode: 1, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1},
+   file: DW_div_seq.v, old: "cnt_d = start ? ((early_start != 0) ? S - 1 : S)", new: "cnt_d = start ? ((early_start != 0) ? S : S)",
+   what: "early_start latency off by one"}
+- {ip: DW_sqrt_seq, params: {width: 6, tc_mode: 1, num_cyc: 3, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 0},
+   file: DW_sqrt_seq.v, old: "wire [width-1:0] ua   = (TC & a_st[width-1]) ? (~a_st + 1'b1) : a_st;", new: "wire [width-1:0] ua   = a_st;",
+   what: "tc_mode = 1 takes the root of a's bit pattern instead of its magnitude"}
+- {ip: DW_sqrt_seq, params: {width: 6, tc_mode: 1, num_cyc: 3, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 0},
+   file: DW_sqrt_seq.v, old: "wire adv  = ~start & busy & ~hold;", new: "wire adv  = ~start & busy;",
+   what: "hold ignored"}
+- {ip: DW_sqrt_seq, params: {width: 8, tc_mode: 0, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0},
+   file: DW_sqrt_seq.v, old: "res_d = (adv && cnt == 1) ? qq[K] : res_q;", new: "res_d = adv ? qq[K] : res_q;",
+   what: "output_mode = 1 result register loaded at every step (does not hold the last result)"}
+- {ip: CW_add_seq, params: {a_width: 9, b_width: 5, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1},
+   file: cip_addsub_seq.v, old: "bqz = {{a_width{1'b0}}, b_op};", new: "bqz = {{a_width{b_op[b_width-1]}}, b_op};",
+   what: "b sign-extended instead of zero-extended"}
+- {ip: CW_add_seq, params: {a_width: 8, b_width: 8, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0},
+   file: cip_addsub_seq.v, old: "always @(posedge clk or negedge rst_n)", new: "always @(posedge clk)",
+   what: "rst_mode = 0 reset made synchronous"}
+- {ip: CW_sub_seq, params: {a_width: 6, b_width: 10, num_cyc: 6, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0},
+   file: cip_addsub_seq.v, old: "wire adv  = ~start & busy & ~hold;", new: "wire adv  = ~start & busy;",
+   what: "hold ignored"}
+- {ip: CW_sub_seq, params: {a_width: 8, b_width: 8, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0},
+   file: cip_addsub_seq.v, old: "res_d = (adv && cnt == 1) ? step : res_q;", new: "res_d = adv ? step : res_q;",
+   what: "output_mode = 1 result register loaded at every step (does not hold the last result)"}
+- {ip: DW_fp_div_seq, params: {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 4, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0, internal_reg: 1},
+   file: DW_fp_div_seq.v, old: "always @(posedge clk or negedge rst_n)", new: "always @(posedge clk)",
+   what: "rst_mode = 0 reset made synchronous"}
+- {ip: DW_fp_div_seq, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, num_cyc: 5, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0, internal_reg: 1},
+   file: DW_fp_div_seq.v, old: "wire [CW-1:0] cnt_d = start ?", new: "wire [CW-1:0] cnt_d = (start & ~busy) ?",
+   what: "start does not abort an operation in progress"}
+- {ip: DW_fp_div_seq, params: {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 7, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0, internal_reg: 1},
+   file: DW_fp_div_seq.v, old: "wire [W-1:0]  z_d   = fin ? f_z : z_q;", new: "wire [W-1:0]  z_d   = adv ? f_z : z_q;",
+   what: "output_mode = 1 z register loaded at every step (does not hold the last result)"}
+- {ip: DW_fp_div_seq, params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, num_cyc: 8, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1, internal_reg: 1},
+   file: DW_fp_div_seq.v, old: "wire [2:0]    rnd_d = start ? rnd : rnd_q;", new: "wire [2:0]    rnd_d = rnd;",
+   what: "input_mode = 1 does not register rnd"}
+- {ip: DW_fir_seq, params: {data_in_width: 4, coef_width: 5, data_out_width: 9, order: 2},
+   file: DW_fir_seq.v, old: "start_q <= go;", new: "start_q <= run;",
+   what: "start pulses for a run while busy"}
+- {ip: DW_fir_seq, params: {data_in_width: 5, coef_width: 4, data_out_width: 12, order: 7},
+   file: DW_fir_seq.v, old: "c <= {c[(order-1)*CW-1:0], coef_in};", new: "c <= {coef_in, c[order*CW-1:CW]};",
+   what: "coefficient chain shifts the wrong way"}
+- {ip: DW_fir_seq, params: {data_in_width: 8, coef_width: 8, data_out_width: 18, order: 6},
+   file: DW_fir_seq.v, old: "{{(XW+1-P){tc & p[P-1]}}, p}", new: "{{(XW+1-P){1'b0}}, p}",
+   what: "products never sign-extended (tc = 1)"}
+- {ip: DW_fir_seq, params: {data_in_width: 4, coef_width: 5, data_out_width: 9, order: 2},
+   file: DW_fir_seq.v, old: "always @(posedge clk or negedge rst_n)", new: "always @(posedge clk)",
+   what: "asynchronous reset made synchronous"}

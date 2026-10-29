@@ -1,0 +1,11 @@
+# Formal settings for DW_fifoctl_s1_df (flow/formal.py).
+# The manifest configurations: every err_mode class (0, 1, 2), both rst_modes,
+# power-of-two and non-power-of-two depths; ae_level / af_thresh are free
+# inputs (every value of their width, changing every cycle).
+dir: mem
+tasks: [prove, cover]
+depth: 24
+configs:
+  - {depth: 4, err_mode: 0, rst_mode: 0}
+  - {depth: 7, err_mode: 2, rst_mode: 1}
+  - {depth: 16, err_mode: 1, rst_mode: 0}

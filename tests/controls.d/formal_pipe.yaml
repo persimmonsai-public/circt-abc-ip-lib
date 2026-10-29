@@ -1,0 +1,144 @@
+# Planted bugs aimed at the formal properties of the pipelined datapath
+# blocks DW_pl_reg, DW_mult_pipe, DW_div_pipe, DW_sqrt_pipe, DW_prod_sum_pipe,
+# DW02_mult_2..6_stage and CW_mult_n_stage (tests/formal/dp/;
+# flow/formal.py phase 2), for the important properties no other planted
+# bug touches: exact latency, stall, every reset class (none, asynchronous,
+# synchronous), the stage count, and the data path. Each `old` occurs exactly
+# once in rtl/dw/<file> (or rtl/cw/ for "cw/..."); params are both a manifest
+# and a formal configuration. The spec check and, with --formal, the formal
+# properties must FAIL.
+
+# ---- shared helper cip_pipe_reg.v, each run on a different block
+- {ip: DW_mult_pipe, params: {a_width: 8, b_width: 8, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: cip_pipe_reg.v, old: "always @(posedge clk or negedge rst_n)", new: "always @(posedge clk)",
+   what: "asynchronous reset made synchronous (rst_mode 1)"}
+- {ip: DW_div_pipe, params: {a_width: 8, b_width: 4, tc_mode: 1, rem_mode: 0, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: cip_pipe_reg.v, old: "if (rst_mode == 1) begin : g_async", new: "if (rst_mode != 0) begin : g_async",
+   what: "synchronous reset made asynchronous (rst_mode 2)"}
+- {ip: DW_prod_sum_pipe, params: {a_width: 6, b_width: 5, num_inputs: 2, sum_width: 8, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: cip_pipe_reg.v, old: "end else if (rst_mode == 2) begin : g_sync", new: "end else if (rst_mode == 3) begin : g_sync",
+   what: "synchronous reset ignored (rst_mode 2 builds no reset)"}
+- {ip: DW_mult_pipe, params: {a_width: 8, b_width: 8, num_stages: 3, stall_mode: 1, rst_mode: 0, op_iso_mode: 1},
+   file: cip_pipe_reg.v, old: "if (rst_mode == 1) begin : g_async", new: "if (rst_mode != 2) begin : g_async",
+   what: "rst_mode 0 (no reset) gets an asynchronous reset"}
+- {ip: DW_sqrt_pipe, params: {width: 9, tc_mode: 1, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: cip_pipe_reg.v, old: "wire ld = (stall_mode == 0) | en;", new: "wire ld = en;",
+   what: "stall_mode 0 stalls on en = 0"}
+- {ip: DW_mult_pipe, params: {a_width: 6, b_width: 10, num_stages: 4, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: cip_pipe_reg.v, old: "assign q = r[depth*width-1 -: width];", new: "assign q = r[width-1:0];",
+   what: "output taken from the first register (latency 1)"}
+
+# ---- DW_mult_pipe
+- {ip: DW_mult_pipe, params: {a_width: 8, b_width: 8, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: DW_mult_pipe.v, old: "cip_pipe_reg #(a_width + b_width, num_stages - 1,", new: "cip_pipe_reg #(a_width + b_width, num_stages,",
+   what: "one pipeline stage too many"}
+- {ip: DW_mult_pipe, params: {a_width: 4, b_width: 4, num_stages: 1, stall_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: DW_mult_pipe.v, old: ".TC(tc)", new: ".TC(1'b0)",
+   what: "tc ignored (always unsigned)"}
+
+# ---- DW_div_pipe
+- {ip: DW_div_pipe, params: {a_width: 8, b_width: 8, tc_mode: 0, rem_mode: 1, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: DW_div_pipe.v, old: "num_stages - 1, stall_mode, rst_mode)", new: "num_stages - 1, stall_mode, 0)",
+   what: "reset not passed to the pipeline"}
+- {ip: DW_div_pipe, params: {a_width: 8, b_width: 8, tc_mode: 1, rem_mode: 1, num_stages: 2, stall_mode: 1, rst_mode: 0, op_iso_mode: 0},
+   file: DW_div_pipe.v, old: ".d({q, r, z})", new: ".d({q, r, 1'b0})",
+   what: "divide_by_0 lost in the pipeline"}
+- {ip: DW_div_pipe, params: {a_width: 8, b_width: 4, tc_mode: 1, rem_mode: 0, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: DW_div_pipe.v, old: "DW_div #(a_width, b_width, tc_mode, rem_mode)", new: "DW_div #(a_width, b_width, tc_mode, 1)",
+   what: "rem_mode 0 gives the remainder instead of the modulus"}
+
+# ---- DW_sqrt_pipe
+- {ip: DW_sqrt_pipe, params: {width: 9, tc_mode: 1, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: DW_sqrt_pipe.v, old: "cip_pipe_reg #((width + 1) / 2, num_stages - 1,", new: "cip_pipe_reg #((width + 1) / 2, num_stages - 2,",
+   what: "one pipeline stage short"}
+- {ip: DW_sqrt_pipe, params: {width: 9, tc_mode: 1, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: DW_sqrt_pipe.v, old: "DW_sqrt #(width, tc_mode)", new: "DW_sqrt #(width, 0)",
+   what: "tc_mode ignored (negative operand taken as unsigned)"}
+- {ip: DW_sqrt_pipe, params: {width: 16, tc_mode: 0, num_stages: 4, stall_mode: 1, rst_mode: 0, op_iso_mode: 0},
+   file: DW_sqrt_pipe.v, old: "num_stages - 1, stall_mode, rst_mode)", new: "num_stages - 1, 0, rst_mode)",
+   what: "stall (en) ignored in stall_mode 1"}
+
+# ---- DW_prod_sum_pipe
+- {ip: DW_prod_sum_pipe, params: {a_width: 4, b_width: 4, num_inputs: 3, sum_width: 10, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: DW_prod_sum_pipe.v, old: "num_stages - 1, stall_mode, rst_mode)", new: "num_stages - 1, 0, rst_mode)",
+   what: "stall (en) ignored in stall_mode 1"}
+- {ip: DW_prod_sum_pipe, params: {a_width: 6, b_width: 5, num_inputs: 2, sum_width: 8, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: DW_prod_sum_pipe.v, old: "cip_pipe_reg #(sum_width, num_stages - 1,", new: "cip_pipe_reg #(sum_width, num_stages,",
+   what: "one pipeline stage too many"}
+- {ip: DW_prod_sum_pipe, params: {a_width: 6, b_width: 5, num_inputs: 2, sum_width: 8, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: DW_prod_sum_pipe.v, old: ".TC(tc)", new: ".TC(1'b1)",
+   what: "tc ignored (always two's complement)"}
+
+# ---- DW02_mult_<n>_stage: the stage count in each file, and TC
+- {ip: DW02_mult_2_stage, params: {A_width: 8, B_width: 8},
+   file: DW02_mult_2_stage.v, old: "cip_pipe_reg #(A_width + B_width, 1, 0, 0)", new: "cip_pipe_reg #(A_width + B_width, 2, 0, 0)",
+   what: "one pipeline stage too many"}
+- {ip: DW02_mult_2_stage, params: {A_width: 6, B_width: 10},
+   file: DW02_mult_2_stage.v, old: ".TC(TC)", new: ".TC(1'b0)",
+   what: "TC ignored (always unsigned)"}
+- {ip: DW02_mult_3_stage, params: {A_width: 6, B_width: 10},
+   file: DW02_mult_3_stage.v, old: "cip_pipe_reg #(A_width + B_width, 2, 0, 0)", new: "cip_pipe_reg #(A_width + B_width, 3, 0, 0)",
+   what: "one pipeline stage too many"}
+- {ip: DW02_mult_3_stage, params: {A_width: 8, B_width: 8},
+   file: DW02_mult_3_stage.v, old: ".TC(TC)", new: ".TC(1'b1)",
+   what: "TC ignored (always two's complement)"}
+- {ip: DW02_mult_4_stage, params: {A_width: 8, B_width: 8},
+   file: DW02_mult_4_stage.v, old: "cip_pipe_reg #(A_width + B_width, 3, 0, 0)", new: "cip_pipe_reg #(A_width + B_width, 2, 0, 0)",
+   what: "one pipeline stage short"}
+- {ip: DW02_mult_4_stage, params: {A_width: 8, B_width: 8},
+   file: DW02_mult_4_stage.v, old: ".TC(TC)", new: ".TC(1'b0)",
+   what: "TC ignored (always unsigned)"}
+- {ip: DW02_mult_5_stage, params: {A_width: 8, B_width: 8},
+   file: DW02_mult_5_stage.v, old: "cip_pipe_reg #(A_width + B_width, 4, 0, 0)", new: "cip_pipe_reg #(A_width + B_width, 5, 0, 0)",
+   what: "one pipeline stage too many"}
+- {ip: DW02_mult_5_stage, params: {A_width: 8, B_width: 8},
+   file: DW02_mult_5_stage.v, old: ".TC(TC)", new: ".TC(1'b1)",
+   what: "TC ignored (always two's complement)"}
+- {ip: DW02_mult_6_stage, params: {A_width: 8, B_width: 8},
+   file: DW02_mult_6_stage.v, old: "cip_pipe_reg #(A_width + B_width, 5, 0, 0)", new: "cip_pipe_reg #(A_width + B_width, 4, 0, 0)",
+   what: "one pipeline stage short"}
+- {ip: DW02_mult_6_stage, params: {A_width: 7, B_width: 5},
+   file: DW02_mult_6_stage.v, old: ".TC(TC)", new: ".TC(1'b0)",
+   what: "TC ignored (always unsigned)"}
+
+# ---- CW_mult_n_stage (native, rtl/cw)
+- {ip: CW_mult_n_stage, params: {wA: 6, wB: 7, stages: 4},
+   file: cw/CW_mult_n_stage.v, old: "cip_pipe_reg #(wA + wB, stages - 1, 0, 0)", new: "cip_pipe_reg #(wA + wB, stages, 0, 0)",
+   what: "one pipeline stage too many"}
+- {ip: CW_mult_n_stage, params: {wA: 4, wB: 4, stages: 1},
+   file: cw/CW_mult_n_stage.v, old: ".TC(TC)", new: ".TC(1'b0)",
+   what: "TC ignored (always unsigned)"}
+
+# ---- DW_pl_reg
+- {ip: DW_pl_reg, params: {width: 8, in_reg: 0, stages: 4, out_reg: 0, rst_mode: 0},
+   file: DW_pl_reg.v, old: "always @(posedge clk or negedge rst_n)", new: "always @(posedge clk)",
+   what: "asynchronous reset made synchronous (rst_mode 0)"}
+- {ip: DW_pl_reg, params: {width: 5, in_reg: 1, stages: 3, out_reg: 1, rst_mode: 1},
+   file: DW_pl_reg.v, old: "if (rst_mode == 0) begin : g_async", new: "if (rst_mode == 1) begin : g_async",
+   what: "rst_mode encoding swapped (1 asynchronous, 0 synchronous)"}
+- {ip: DW_pl_reg, params: {width: 12, in_reg: 0, stages: 1, out_reg: 1, rst_mode: 0},
+   file: DW_pl_reg.v, old: "localparam integer N = stages - 1 + in_reg + out_reg;", new: "localparam integer N = stages - 1 + in_reg;",
+   what: "out_reg register missing (wrong stage count)"}
+- {ip: DW_pl_reg, params: {width: 8, in_reg: 0, stages: 4, out_reg: 0, rst_mode: 0},
+   file: DW_pl_reg.v, old: "assign data_out = r[N*width-1 -: width];", new: "assign data_out = r[width-1:0];",
+   what: "output taken from the first register"}
+- {ip: DW_pl_reg, params: {width: 5, in_reg: 1, stages: 3, out_reg: 1, rst_mode: 1},
+   file: DW_pl_reg.v, old: ": r[i*width +: width];", new: ": cat[i*width +: width];",
+   what: "a register with a low enable loads anyway (no stall)"}
+
+# ---- the combinational cores, through the pipelined blocks (the data property)
+- {ip: DW_div_pipe, params: {a_width: 8, b_width: 4, tc_mode: 1, rem_mode: 0, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0},
+   file: DW_div.v, old: "(a_neg != b_neg)) ? (rem_s + b)", new: "(a_neg != b_neg)) ? (rem_s - b)",
+   what: "wrong modulus fix-up in DW_div"}
+- {ip: DW_div_pipe, params: {a_width: 8, b_width: 8, tc_mode: 0, rem_mode: 1, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: DW_div.v, old: "wire [a_width-1:0] q_dz = (tc_mode == 0) ? {a_width{1'b1}}", new: "wire [a_width-1:0] q_dz = (tc_mode == 0) ? {a_width{1'b0}}",
+   what: "unsigned divide by zero gives quotient 0 instead of all ones"}
+- {ip: DW_sqrt_pipe, params: {width: 16, tc_mode: 0, num_stages: 4, stall_mode: 1, rst_mode: 0, op_iso_mode: 0},
+   file: DW_sqrt.v, old: "{q[i], 2'b01}", new: "{q[i], 2'b11}",
+   what: "wrong trial subtrahend in DW_sqrt"}
+- {ip: DW_prod_sum_pipe, params: {a_width: 4, b_width: 4, num_inputs: 3, sum_width: 10, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: DW02_prod_sum.v, old: "{{(XW-P+1){TC & prod[i*P+P-1]}}", new: "{{(XW-P+1){prod[i*P+P-1]}}",
+   what: "unsigned products sign-extended in DW02_prod_sum"}
+- {ip: DW02_mult_6_stage, params: {A_width: 7, B_width: 5},
+   file: DW02_mult.v, old: "wire [P-1:0] b = {{A_width{TC & B[B_width-1]}}, B};", new: "wire [P-1:0] b = {{A_width{1'b0}}, B};",
+   what: "B not sign-extended in DW02_mult"}

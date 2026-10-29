@@ -1,0 +1,5 @@
+# Formal settings for DW03_lfsr_dcnto (flow/formal.py)
+dir: code
+tasks: [prove, cover]
+depth: 20
+configs: [{width: 3}, {width: 8}]

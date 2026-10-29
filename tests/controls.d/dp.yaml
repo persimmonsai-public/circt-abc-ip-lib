@@ -1,0 +1,84 @@
+# Planted bugs for the datapath family (doc/families/dp.md). Each `old`
+# occurs exactly once in rtl/dw/<file> (or rtl/cw/<file> for "cw/<file>");
+# the spec check must FAIL.
+- {ip: DW_mult_seq, params: {a_width: 8, b_width: 8, tc_mode: 1, num_cyc: 5, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1},
+   file: DW_mult_seq.v, old: "TC & (c_in == S) & chunk[K-1]", new: "TC & (c_in == 1) & chunk[K-1]",
+   what: "signed weight applied to the wrong chunk"}
+- {ip: DW_div_seq, params: {a_width: 8, b_width: 8, tc_mode: 0, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0},
+   file: DW_div_seq.v, old: "wire adv  = ~start & busy & ~hold;", new: "wire adv  = ~start & busy;",
+   what: "hold ignored"}
+- {ip: DW_div_seq, params: {a_width: 8, b_width: 5, tc_mode: 1, num_cyc: 3, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0},
+   file: DW_div_seq.v, old: "r_s  = a_neg ? (~fr + 1'b1) : fr;", new: "r_s  = b_neg ? (~fr + 1'b1) : fr;",
+   what: "remainder takes the divisor's sign"}
+- {ip: DW_sqrt_seq, params: {width: 9, tc_mode: 1, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1},
+   file: DW_sqrt_seq.v, old: "((early_start != 0) ? S - 1 : S)", new: "((early_start != 0) ? S : S)",
+   what: "early_start latency off by one"}
+- {ip: DW_mult_pipe, params: {a_width: 8, b_width: 8, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0},
+   file: cip_pipe_reg.v, old: "wire ld = (stall_mode == 0) | en;", new: "wire ld = 1'b1;",
+   what: "stall (en) ignored"}
+- {ip: DW02_mult_3_stage, params: {A_width: 8, B_width: 8},
+   file: DW02_mult_3_stage.v, old: "cip_pipe_reg #(A_width + B_width, 2, 0, 0)", new: "cip_pipe_reg #(A_width + B_width, 1, 0, 0)",
+   what: "one pipeline stage short"}
+- {ip: DW02_prod_sum, params: {A_width: 5, B_width: 5, num_inputs: 3, SUM_width: 12},
+   file: DW02_prod_sum.v, old: "{{(XW-P+1){TC & prod[i*P+P-1]}}", new: "{{(XW-P+1){prod[i*P+P-1]}}",
+   what: "unsigned products sign-extended"}
+- {ip: DW_addsub_dx, params: {width: 8, p1_width: 4},
+   file: cip_addsub_lane.v, old: "{E[n+1], E[n+1:1]}", new: "{1'b0, E[n+1:1]}",
+   what: "average of a negative result loses its sign"}
+- {ip: DW_cmp_dx, params: {width: 8, p1_width: 4},
+   file: DW_cmp_dx.v, old: "wire s1 = tc & dplx;", new: "wire s1 = tc;",
+   what: "part 1 signed in simplex mode"}
+- {ip: DW_shifter, params: {data_width: 8, sh_width: 4, inv_mode: 1},
+   file: DW_shifter.v, old: "? din[W-1] : PAD;", new: "? din[W-1] : 1'b0;",
+   what: "inv_mode padding ignored"}
+- {ip: DW_rbsh, params: {A_width: 12, SH_width: 4},
+   file: DW_rbsh.v, old: "wire              left = neg;", new: "wire              left = ~neg;",
+   what: "rotates the wrong way"}
+- {ip: DW_lsd, params: {a_width: 13},
+   file: DW_lsd.v, old: "e = a_width - 2 - i;", new: "e = a_width - 1 - i;",
+   what: "counts the last sign bit too"}
+- {ip: DW_lza, params: {width: 16},
+   file: DW_lza.v, old: "c = width - 1;", new: "c = 0;",
+   what: "a == b gives 0"}
+- {ip: DW_norm, params: {a_width: 16, srch_wind: 5, exp_width: 4, exp_ctr: 1},
+   file: DW_norm.v, old: "s  = srch_wind - 1;", new: "s  = srch_wind - 2;",
+   what: "no-detect shift off by one"}
+- {ip: DW_norm_rnd, params: {a_width: 16, srch_wind: 4, exp_width: 4, b_width: 10, exp_ctr: 0},
+   file: DW_norm_rnd.v, old: "default: inc = guard & (sticky | m[0]);", new: "default: inc = guard;",
+   what: "nearest-even rounds ties up"}
+- {ip: DW01_binenc, params: {A_width: 12, ADDR_width: 4},
+   file: DW01_binenc.v, old: "for (i = A_width - 1; i >= 0; i = i - 1)", new: "for (i = 0; i < A_width; i = i + 1)",
+   what: "most significant 1 instead of least"}
+- {ip: DW_pl_reg, params: {width: 5, in_reg: 1, stages: 3, out_reg: 1, rst_mode: 1},
+   file: DW_pl_reg.v, old: "assign nx[i*width +: width] = enable[i] ?", new: "assign nx[i*width +: width] = enable[0] ?",
+   what: "every stage loads on enable[0]"}
+- {ip: DW04_shad_reg, params: {width: 8, bld_shad_reg: 1},
+   file: DW04_shad_reg.v, old: "else if (SE) shad_q <= sh[width-1:0];", new: "else if (SE) shad_q <= {SI, shad_q[width-1:1]};",
+   what: "scan shifts toward the LSB"}
+- {ip: CW_add_seq, params: {a_width: 9, b_width: 5, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1},
+   file: cip_addsub_seq.v, old: ": (adv ? csum[K] : cy);", new: ": (adv ? 1'b0 : cy);",
+   what: "carry between chunks dropped"}
+- {ip: CW_sub_seq, params: {a_width: 16, b_width: 12, num_cyc: 7, rst_mode: 1, input_mode: 1, output_mode: 1, early_start: 1},
+   file: cip_addsub_seq.v, old: "wire               cy_in  = start ? SUB : cy;", new: "wire               cy_in  = start ? 1'b0 : cy;",
+   what: "subtraction misses the +1 of the two's complement (early_start only)"}
+- {ip: CW_multadd, params: {wA: 4, wB: 6, wC: 5, wZ: 12},
+   file: cw/CW_multadd.v, old: "{{(XW-wC+1){TC & C[wC-1]}}, C}", new: "{{(XW-wC+1){1'b0}}, C}",
+   what: "C never sign-extended"}
+- {ip: CW_div_sat, params: {a_width: 8, b_width: 8, q_width: 8, tc_mode: 1, rem_mode: 1},
+   file: cw/CW_div_sat.v, old: "wire wrap = TC & a[a_width-1]", new: "wire wrap = 1'b0 & a[a_width-1]",
+   what: "most-negative / -1 wraps instead of saturating"}
+- {ip: CW_div_sat, params: {a_width: 10, b_width: 5, q_width: 6, tc_mode: 0, rem_mode: 1},
+   file: cw/CW_div_sat.v, old: "assign saturation = ~divide_by_0 & (hi | lo);", new: "assign saturation = hi | lo;",
+   what: "saturation raised on divide by zero"}
+# Divide by zero with b_width > a_width: the remainder is a sign-extended to
+# b_width bits (tc_mode = 1). Zero-extending it is invisible at every
+# configuration with b_width <= a_width.
+- {ip: DW_div, params: {a_width: 4, b_width: 8, tc_mode: 1, rem_mode: 1},
+   file: DW_div.v, old: "a_ext = {{b_width{a_neg}}, a};", new: "a_ext = {{b_width{1'b0}}, a};",
+   what: "divide-by-0 remainder zero-extends a negative a (b_width > a_width)"}
+- {ip: DW_div_seq, params: {a_width: 5, b_width: 8, tc_mode: 1, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0},
+   file: DW_div_seq.v, old: "a_ext = {{b_width{a_neg}}, a_op};", new: "a_ext = {{b_width{1'b0}}, a_op};",
+   what: "divide-by-0 remainder zero-extends a negative a (b_width > a_width)"}
+- {ip: DW_div_pipe, params: {a_width: 4, b_width: 7, tc_mode: 1, rem_mode: 0, num_stages: 2, stall_mode: 1, rst_mode: 0, op_iso_mode: 0},
+   file: DW_div.v, old: "a_ext = {{b_width{a_neg}}, a};", new: "a_ext = {{b_width{1'b0}}, a};",
+   what: "divide-by-0 remainder zero-extends a negative a (b_width > a_width)"}

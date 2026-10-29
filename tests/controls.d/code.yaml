@@ -1,0 +1,73 @@
+# Planted bugs for the coding family: each must make the spec check FAIL.
+- ip: DW_crc_p
+  params: {data_width: 32, poly_size: 16, crc_cfg: 2, bit_order: 1, poly_coef0: 32773}
+  file: DW_crc_p.v
+  old: "                         : (bit_order == 1) ? j\n"
+  new: "                         : (bit_order == 1) ? (W - 1 - j)\n"
+  what: "bit_order 1 streams the word msb first"
+- ip: DW_crc_s
+  params: {data_width: 8, poly_size: 32, crc_cfg: 3, bit_order: 1, poly_coef0: 7607, poly_coef1: 1217}
+  file: DW_crc_s.v
+  old: "R <= crc_in_nat ^ XP;"
+  new: "R <= crc_in_nat;"
+  what: "ld_crc_n load ignores XOROUT"
+- ip: DW_ecc
+  params: {width: 8, chkbits: 5, synd_sel: 0}
+  file: DW_ecc.v
+  old: "wire               sp   = (^datain) ^ (^chkin);"
+  new: "wire               sp   = (^datain) ^ (^chkin[R-1:0]);"
+  what: "overall parity check leaves out the parity bit"
+- ip: DW_8b10b_enc
+  params: {bytes: 1, k28_5_only: 0, en_mode: 1, init_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  file: cip_8b10b_enc1.v
+  old: "( rd1 && (x == 5'd11 || x == 5'd13 || x == 5'd14))"
+  new: "( rd1 && (x == 5'd11 || x == 5'd13))"
+  what: "D.14.7 under RD+ uses P7 instead of A7"
+- ip: DW_8b10b_dec
+  params: {bytes: 1, k28_5_only: 0, en_mode: 0, init_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  file: cip_8b10b_dec1.v
+  old: "assign rerr = ~ok_same & ok_other;"
+  new: "assign rerr = 1'b0;"
+  what: "running disparity errors never flagged"
+- ip: DW03_lfsr_load
+  params: {width: 8}
+  file: cip_lfsr_next.v
+  old: "(width ==  8) ? 50'h00000000000e1"
+  new: "(width ==  8) ? 50'h00000000000e3"
+  what: "non-primitive 8-bit taps"
+- ip: DW03_lfsr_scnto
+  params: {width: 4, count_to: 9}
+  file: DW03_lfsr_scnto.v
+  old: "cnt <= tc ? {width{1'b0}} : nxt;"
+  new: "cnt <= nxt;"
+  what: "no wrap to 0 at count_to"
+- ip: DW_arb_rr
+  params: {n: 4, output_mode: 1, index_mode: 0}
+  file: DW_arb_rr.v
+  old: "req[j] && j > last)"
+  new: "req[j] && j >= last)"
+  what: "round robin re-grants the last winner first"
+- ip: DW_arb_fcfs
+  params: {n: 4, park_mode: 1, park_index: 0, output_mode: 1}
+  file: DW_arb_fcfs.v
+  old: "                  : (a < c);"
+  new: "                  : (a > c);"
+  what: "simultaneous arrivals ordered highest index first"
+- ip: DW_arb_2t
+  params: {n: 4, p_width: 2, park_mode: 1, park_index: 0, output_mode: 1}
+  file: DW_arb_2t.v
+  old: "wire         lk  = enable & (|(own & lock));"
+  new: "wire         lk  = |(own & lock);"
+  what: "enable = 0 does not release a lock"
+- ip: DW04_par_gen
+  params: {width: 8, par_type: 1}
+  file: DW04_par_gen.v
+  old: "(par_type != 0)"
+  new: "(par_type == 0)"
+  what: "parity type inverted"
+- ip: DW_arb_rr
+  params: {n: 5, output_mode: 0, index_mode: 1}
+  file: DW_arb_rr.v
+  old: "if (hit) last <= pos;"
+  new: "if (hit && pos != 0) last <= pos;"
+  what: "pointer never moves to requester 0 (0 is granted again before the others)"

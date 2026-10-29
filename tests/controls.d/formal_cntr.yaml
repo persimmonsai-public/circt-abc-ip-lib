@@ -1,0 +1,189 @@
+# Planted bugs for the counters, Gray and LFSR counters (formal phase 1,
+# flow/formal.py), aimed at contract rows no other planted bug touches.
+# Each `old` occurs exactly once in rtl/dw/<file>; `params` is both a
+# manifest configuration and a formal configuration of the block. The spec
+# check (and, with --formal, the formal properties) must FAIL.
+
+# ---- DW03_updn_ctr
+- ip: DW03_updn_ctr
+  params: {width: 8}
+  file: DW03_updn_ctr.v
+  old: "assign tercnt = up_dn ? (&cnt) : ~(|cnt);"
+  new: "assign tercnt = up_dn ? ~(|cnt) : (&cnt);"
+  what: tercnt terminal values swapped between up and down
+- ip: DW03_updn_ctr
+  params: {width: 16}
+  file: DW03_updn_ctr.v
+  old: "else if (cen)   cnt <= up_dn ? cnt + 1'b1 : cnt - 1'b1;"
+  new: "else if (cen)   cnt <= up_dn ? cnt + 1'b1 : (cnt == 0 ? cnt : cnt - 1'b1);"
+  what: counting down saturates at 0 instead of wrapping
+
+# ---- DW03_bictr_scnto
+- ip: DW03_bictr_scnto
+  params: {width: 4, count_to: 9}
+  file: DW03_bictr_scnto.v
+  old: "else if (cen)   cnt <= up_dn ? cnt + 1'b1 : cnt - 1'b1;"
+  new: "else if (cen && cnt != count_to[width-1:0]) cnt <= up_dn ? cnt + 1'b1 : cnt - 1'b1;"
+  what: the counter stops at count_to
+- ip: DW03_bictr_scnto
+  params: {width: 8, count_to: 200}
+  file: DW03_bictr_scnto.v
+  old: "else if (!load) cnt <= data;"
+  new: "else if (!load && !cen) cnt <= data;"
+  what: cen has priority over load
+
+# ---- DW03_bictr_dcnto
+- ip: DW03_bictr_dcnto
+  params: {width: 3}
+  file: DW03_bictr_dcnto.v
+  old: "assign tercnt = (cnt == count_to);"
+  new: "assign tercnt = (cnt >= count_to);"
+  what: tercnt on count >= count_to
+- ip: DW03_bictr_dcnto
+  params: {width: 8}
+  file: DW03_bictr_dcnto.v
+  old: "cnt <= up_dn ? cnt + 1'b1 : cnt - 1'b1;"
+  new: "cnt <= up_dn ? cnt - 1'b1 : cnt + 1'b1;"
+  what: up_dn polarity inverted
+
+# ---- DW03_bictr_decode
+- ip: DW03_bictr_decode
+  params: {width: 3}
+  file: DW03_bictr_decode.v
+  old: "assign count_dec[i] = (cnt == i);"
+  new: "assign count_dec[i] = (cnt == ((1 << width) - 1 - i));"
+  what: decoded output bit-reversed
+- ip: DW03_bictr_decode
+  params: {width: 5}
+  file: DW03_bictr_decode.v
+  old: "assign tercnt = up_dn ? (&cnt) : ~(|cnt);"
+  new: "assign tercnt = up_dn ? (&cnt) : (cnt == 1);"
+  what: tercnt counting down one count early
+
+# ---- DW_cntr_gray
+- ip: DW_cntr_gray
+  params: {width: 4}
+  file: DW_cntr_gray.v
+  old: "else if (!init_n) g <= {width{1'b0}};\n    else if (!load_n) g <= data;"
+  new: "else if (!load_n) g <= data;\n    else if (!init_n) g <= {width{1'b0}};"
+  what: load_n has priority over init_n
+- ip: DW_cntr_gray
+  params: {width: 8}
+  file: DW_cntr_gray.v
+  old: "else if (!load_n) g <= data;"
+  new: "else if (!load_n) g <= data ^ (data >> 1);"
+  what: data converted from binary instead of loaded as Gray
+- ip: DW_cntr_gray
+  params: {width: 4}
+  file: DW_inc_gray.v
+  old: "assign z = nxt ^ (nxt >> 1);"
+  new: "assign z = nxt;"
+  what: the incrementer returns binary, not Gray
+
+# ---- DW_lp_cntr_up_df
+- ip: DW_lp_cntr_up_df
+  params: {width: 12, rst_mode: 0, reg_trmcnt: 1}
+  file: DW_lp_cntr_up_df.v
+  old: "tc_q <= 1'b1; end\n        else begin count_q <= count_d; tc_q <= (count_d != term_val); end\n    end else begin : g_sync"
+  new: "tc_q <= 1'b0; end\n        else begin count_q <= count_d; tc_q <= (count_d != term_val); end\n    end else begin : g_sync"
+  what: registered flag 0 after (asynchronous) reset
+- ip: DW_lp_cntr_up_df
+  params: {width: 3, rst_mode: 0, reg_trmcnt: 0}
+  file: DW_lp_cntr_up_df.v
+  old: "(enable ? nxt : count_q)"
+  new: "(1'b1 ? nxt : count_q)"
+  what: counts without enable
+- ip: DW_lp_cntr_up_df
+  params: {width: 4, rst_mode: 1, reg_trmcnt: 1}
+  file: DW_lp_cntr_up_df.v
+  old: "always @(posedge clk)\n        if (!rst_n)"
+  new: "always @(posedge clk)\n        if (1'b0)"
+  what: synchronous reset (rst_mode 1) ignored
+
+# ---- DW_lp_cntr_updn_df
+- ip: DW_lp_cntr_updn_df
+  params: {width: 10, rst_mode: 1, reg_trmcnt: 0}
+  file: DW_lp_cntr_updn_df.v
+  old: "up_dn ? count_q + 1'b1 : count_q - 1'b1"
+  new: "up_dn ? count_q - 1'b1 : count_q + 1'b1"
+  what: up_dn polarity inverted
+- ip: DW_lp_cntr_updn_df
+  params: {width: 4, rst_mode: 0, reg_trmcnt: 1}
+  file: DW_lp_cntr_updn_df.v
+  old: "always @(posedge clk or negedge rst_n)"
+  new: "always @(posedge clk)"
+  what: rst_mode 0 reset made synchronous
+- ip: DW_lp_cntr_updn_df
+  params: {width: 4, rst_mode: 0, reg_trmcnt: 1}
+  file: DW_lp_cntr_updn_df.v
+  old: "assign term_count_n = (reg_trmcnt != 0) ? tc_q : (count_q != term_val);"
+  new: "assign term_count_n = (reg_trmcnt != 0) ? (count_q != term_val) : (count_q != term_val);"
+  what: reg_trmcnt = 1 gives the combinational flag
+
+# ---- DW03_lfsr_load (cip_lfsr_next.v is shared by every DW03_lfsr_*)
+- ip: DW03_lfsr_load
+  params: {width: 13}
+  file: cip_lfsr_next.v
+  old: "(width == 13) ? 50'h0000000001c80"
+  new: "(width == 13) ? 50'h0000000001c81"
+  what: wrong 13-bit taps
+- ip: DW03_lfsr_load
+  params: {width: 32}
+  file: cip_lfsr_next.v
+  old: "wire fb = ~^(q & T);"
+  new: "wire fb = ^(q & T);"
+  what: XOR instead of XNOR feedback (0 becomes the lock-up state)
+- ip: DW03_lfsr_load
+  params: {width: 1}
+  file: cip_lfsr_next.v
+  old: "assign up = ~q;"
+  new: "assign up = q;"
+  what: width 1 does not toggle
+
+# ---- DW03_lfsr_scnto
+- ip: DW03_lfsr_scnto
+  params: {width: 8, count_to: 100}
+  file: DW03_lfsr_scnto.v
+  old: "else if (!load) cnt <= data;"
+  new: "else if (!load && !cen) cnt <= data;"
+  what: cen has priority over load
+- ip: DW03_lfsr_scnto
+  params: {width: 4, count_to: 9}
+  file: DW03_lfsr_scnto.v
+  old: "wire tc = (cnt == count_to[width-1:0]);"
+  new: "wire tc = (cnt == count_to[width-1:0] + 1'b1);"
+  what: count_to compared one state value off
+
+# ---- DW03_lfsr_dcnto
+- ip: DW03_lfsr_dcnto
+  params: {width: 3}
+  file: DW03_lfsr_dcnto.v
+  old: "else if (cen)   cnt <= tc ? {width{1'b0}} : nxt;"
+  new: "else if (cen)   cnt <= nxt;"
+  what: no wrap to 0 at count_to
+- ip: DW03_lfsr_dcnto
+  params: {width: 8}
+  file: DW03_lfsr_dcnto.v
+  old: "else if (cen)   cnt <= tc ? {width{1'b0}} : nxt;"
+  new: "else if (cen | tc) cnt <= tc ? {width{1'b0}} : nxt;"
+  what: wraps at count_to without cen
+
+# ---- DW03_lfsr_updn
+- ip: DW03_lfsr_updn
+  params: {width: 8}
+  file: cip_lfsr_next.v
+  old: "wire top = ~q[0] ^"
+  new: "wire top = q[0] ^"
+  what: backward step is not the inverse of the forward step
+- ip: DW03_lfsr_updn
+  params: {width: 16}
+  file: DW03_lfsr_updn.v
+  old: "(cnt == {1'b1, {(width-1){1'b0}}})"
+  new: "(cnt == {{(width-1){1'b0}}, 1'b1})"
+  what: tercnt counting up on the wrong state
+- ip: DW03_lfsr_updn
+  params: {width: 2}
+  file: DW03_lfsr_updn.v
+  old: "else if (cen) cnt <= updn ? nxt : prv;"
+  new: "else if (cen) cnt <= updn ? prv : nxt;"
+  what: updn polarity inverted

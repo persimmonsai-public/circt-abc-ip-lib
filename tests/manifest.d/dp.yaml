@@ -1,0 +1,294 @@
+# Datapath family: multi-cycle and pipelined arithmetic, sums of products,
+# duplex arithmetic, shifters, leading-digit detectors and normalizers.
+# See doc/families/dp.md. Combinational checkers: tests/spec/dp_chk.v;
+# sequential/pipelined reference models: tests/spec/dp_ref.v.
+
+# ---- multi-cycle (start/hold/complete handshake; flow/hooks/dp.py adds
+# sticky operands for input_mode = 0 and a coverage floor)
+DW_mult_seq:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {start: 0.12, hold: 0.25}
+  spec_files: [dp_ref.v]
+  spec_hook: "dp:seq_spec"
+  configs:
+    - {a_width: 8, b_width: 8, tc_mode: 0, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+    - {a_width: 8, b_width: 8, tc_mode: 1, num_cyc: 5, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1}
+    - {a_width: 6, b_width: 9, tc_mode: 1, num_cyc: 4, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0}
+    - {a_width: 5, b_width: 5, tc_mode: 0, num_cyc: 3, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 1}
+    - {a_width: 16, b_width: 16, tc_mode: 1, num_cyc: 9, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+  sim_only:
+    - {a_width: 16, b_width: 16, tc_mode: 1, num_cyc: 9, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+
+DW_div_seq:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {start: 0.12, hold: 0.25}
+  spec_files: [dp_ref.v]
+  spec_hook: "dp:seq_spec"
+  configs:
+    - {a_width: 8, b_width: 8, tc_mode: 0, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+    - {a_width: 8, b_width: 8, tc_mode: 1, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1}
+    - {a_width: 8, b_width: 5, tc_mode: 1, num_cyc: 3, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0}
+    - {a_width: 6, b_width: 6, tc_mode: 1, num_cyc: 6, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 0}
+    - {a_width: 16, b_width: 8, tc_mode: 0, num_cyc: 6, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+    # b_width > a_width: divide by 0 leaves a sign-extended in the remainder
+    - {a_width: 5, b_width: 8, tc_mode: 1, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+  sim_only:
+    - {a_width: 16, b_width: 8, tc_mode: 0, num_cyc: 6, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+
+DW_sqrt_seq:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {start: 0.12, hold: 0.25}
+  spec_files: [dp_ref.v]
+  spec_hook: "dp:seq_spec"
+  configs:
+    - {width: 8, tc_mode: 0, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+    - {width: 9, tc_mode: 1, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1}
+    - {width: 6, tc_mode: 1, num_cyc: 3, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 0}
+    - {width: 16, tc_mode: 0, num_cyc: 5, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0}
+
+# ChipWare-only sequential adder/subtractor (native rtl/cw, cip_addsub_seq)
+CW_add_seq:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {start: 0.12, hold: 0.25}
+  spec_files: [dp_ref.v]
+  spec_hook: "dp:seq_spec"
+  configs:
+    - {a_width: 8, b_width: 8, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+    - {a_width: 9, b_width: 5, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1}
+    - {a_width: 6, b_width: 10, num_cyc: 6, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0}
+    - {a_width: 7, b_width: 7, num_cyc: 5, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 1}
+    - {a_width: 32, b_width: 32, num_cyc: 5, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+
+CW_sub_seq:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {start: 0.12, hold: 0.25}
+  spec_files: [dp_ref.v]
+  spec_hook: "dp:seq_spec"
+  configs:
+    - {a_width: 8, b_width: 8, num_cyc: 3, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0}
+    - {a_width: 9, b_width: 5, num_cyc: 4, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1}
+    - {a_width: 6, b_width: 10, num_cyc: 6, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0}
+    - {a_width: 16, b_width: 12, num_cyc: 7, rst_mode: 1, input_mode: 1, output_mode: 1, early_start: 1}
+
+# ---- pipelined (num_stages - 1 output registers, en stalls when stall_mode = 1)
+DW_mult_pipe:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {en: 0.7}
+  spec_files: [dp_ref.v]
+  configs:
+    - {a_width: 8, b_width: 8, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+    - {a_width: 6, b_width: 10, num_stages: 4, stall_mode: 0, rst_mode: 2, op_iso_mode: 0}
+    - {a_width: 8, b_width: 8, num_stages: 3, stall_mode: 1, rst_mode: 0, op_iso_mode: 1}
+    - {a_width: 4, b_width: 4, num_stages: 1, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+    - {a_width: 16, b_width: 16, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+  sim_only:
+    - {a_width: 16, b_width: 16, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+
+DW_div_pipe:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {en: 0.7}
+  spec_files: [dp_ref.v]
+  configs:
+    - {a_width: 8, b_width: 8, tc_mode: 0, rem_mode: 1, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+    - {a_width: 8, b_width: 4, tc_mode: 1, rem_mode: 0, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0}
+    - {a_width: 8, b_width: 8, tc_mode: 1, rem_mode: 1, num_stages: 2, stall_mode: 1, rst_mode: 0, op_iso_mode: 0}
+    - {a_width: 16, b_width: 8, tc_mode: 1, rem_mode: 1, num_stages: 4, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+    # b_width > a_width: divide by 0 leaves a sign-extended in the remainder
+    - {a_width: 4, b_width: 7, tc_mode: 1, rem_mode: 0, num_stages: 2, stall_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  sim_only:
+    - {a_width: 16, b_width: 8, tc_mode: 1, rem_mode: 1, num_stages: 4, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+
+DW_sqrt_pipe:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {en: 0.7}
+  spec_files: [dp_ref.v]
+  configs:
+    - {width: 8, tc_mode: 0, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+    - {width: 9, tc_mode: 1, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0}
+    - {width: 16, tc_mode: 0, num_stages: 4, stall_mode: 1, rst_mode: 0, op_iso_mode: 0}
+
+DW_prod_sum_pipe:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {en: 0.7}
+  spec_files: [dp_ref.v]
+  configs:
+    - {a_width: 4, b_width: 4, num_inputs: 3, sum_width: 10, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+    - {a_width: 6, b_width: 5, num_inputs: 2, sum_width: 8, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0}
+    - {a_width: 8, b_width: 8, num_inputs: 4, sum_width: 18, num_stages: 2, stall_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  sim_only:
+    - {a_width: 8, b_width: 8, num_inputs: 4, sum_width: 18, num_stages: 2, stall_mode: 1, rst_mode: 0, op_iso_mode: 0}
+
+DW02_mult_2_stage: {category: seq, kind: seq, clock: CLK, spec_files: [dp_ref.v], configs: [{A_width: 8, B_width: 8}, {A_width: 6, B_width: 10}]}
+DW02_mult_3_stage: {category: seq, kind: seq, clock: CLK, spec_files: [dp_ref.v], configs: [{A_width: 8, B_width: 8}, {A_width: 6, B_width: 10}]}
+DW02_mult_4_stage: {category: seq, kind: seq, clock: CLK, spec_files: [dp_ref.v], configs: [{A_width: 8, B_width: 8}]}
+DW02_mult_5_stage: {category: seq, kind: seq, clock: CLK, spec_files: [dp_ref.v], configs: [{A_width: 8, B_width: 8}]}
+DW02_mult_6_stage: {category: seq, kind: seq, clock: CLK, spec_files: [dp_ref.v], configs: [{A_width: 8, B_width: 8}, {A_width: 7, B_width: 5}]}
+CW_mult_n_stage:   {category: seq, kind: seq, clock: CLK, spec_files: [dp_ref.v], configs: [{wA: 8, wB: 8, stages: 2}, {wA: 6, wB: 7, stages: 4}, {wA: 4, wB: 4, stages: 1}]}
+
+# ---- pipeline register (one enable bit per register; no hook needed)
+DW_pl_reg:
+  category: seq
+  kind: seq
+  clock: clk
+  reset: rst_n
+  spec_files: [dp_ref.v]
+  configs:
+    - {width: 8, in_reg: 0, stages: 4, out_reg: 0, rst_mode: 0}
+    - {width: 5, in_reg: 1, stages: 3, out_reg: 1, rst_mode: 1}
+    - {width: 12, in_reg: 0, stages: 1, out_reg: 1, rst_mode: 0}
+    - {width: 4, in_reg: 1, stages: 1, out_reg: 0, rst_mode: 1}
+    - {width: 3, in_reg: 0, stages: 1, out_reg: 0, rst_mode: 0}
+
+# ---- shadow register (two clocks: generic multi-clock testbench)
+DW04_shad_reg:
+  category: seq
+  kind: seq
+  clocks: {sys_clk: 5, shad_clk: 7}
+  reset: reset
+  bias: {SE: 0.5}
+  spec_files: [dp_ref.v]
+  configs:
+    - {width: 8, bld_shad_reg: 1}
+    - {width: 1, bld_shad_reg: 1}
+    - {width: 13, bld_shad_reg: 0}
+
+# ---- combinational arithmetic
+DW02_prod_sum:
+  category: arith
+  kind: comb
+  spec_files: [dp_chk.v]
+  configs:
+    - {A_width: 5, B_width: 5, num_inputs: 3, SUM_width: 12}
+    - {A_width: 4, B_width: 6, num_inputs: 2, SUM_width: 8}
+    - {A_width: 8, B_width: 8, num_inputs: 4, SUM_width: 18}
+  sim_only:
+    - {A_width: 8, B_width: 8, num_inputs: 4, SUM_width: 18}
+CW_multadd:
+  category: arith
+  kind: comb
+  spec_files: [dp_chk.v]
+  configs:
+    - {wA: 8, wB: 8, wC: 16, wZ: 16}
+    - {wA: 4, wB: 6, wC: 5, wZ: 12}
+    - {wA: 6, wB: 5, wC: 14, wZ: 9}
+    - {wA: 3, wB: 3, wC: 3, wZ: 3}
+    - {wA: 12, wB: 12, wC: 24, wZ: 24}
+  sim_only:
+    - {wA: 12, wB: 12, wC: 24, wZ: 24}
+
+CW_div_sat:
+  category: arith
+  kind: comb
+  spec_files: [dp_chk.v]
+  configs:
+    - {a_width: 8, b_width: 8, q_width: 8, tc_mode: 0, rem_mode: 1}
+    - {a_width: 8, b_width: 8, q_width: 8, tc_mode: 1, rem_mode: 1}
+    - {a_width: 8, b_width: 4, q_width: 5, tc_mode: 1, rem_mode: 0}
+    - {a_width: 10, b_width: 5, q_width: 6, tc_mode: 0, rem_mode: 1}
+    - {a_width: 6, b_width: 6, q_width: 9, tc_mode: 1, rem_mode: 1}
+    - {a_width: 16, b_width: 8, q_width: 10, tc_mode: 1, rem_mode: 0}
+  sim_only:
+    - {a_width: 16, b_width: 8, q_width: 10, tc_mode: 1, rem_mode: 0}
+
+DW02_prod_sum1:
+  category: arith
+  kind: comb
+  spec_files: [dp_chk.v]
+  configs:
+    - {A_width: 5, B_width: 5, SUM_width: 11}
+    - {A_width: 4, B_width: 6, SUM_width: 14}
+    - {A_width: 8, B_width: 8, SUM_width: 12}
+    - {A_width: 12, B_width: 12, SUM_width: 26}
+  sim_only:
+    - {A_width: 12, B_width: 12, SUM_width: 26}
+DW_squarep:
+  category: arith
+  kind: comb
+  spec_files: [dp_chk.v]
+  configs: [{width: 5}, {width: 8}, {width: 12}]
+  sim_only: [{width: 12}]
+DW_addsub_dx: {category: arith, kind: comb, spec_files: [dp_chk.v], configs: [{width: 8, p1_width: 4}, {width: 12, p1_width: 5}, {width: 24, p1_width: 8}]}
+DW_cmp_dx:    {category: arith, kind: comb, spec_files: [dp_chk.v], configs: [{width: 8, p1_width: 4}, {width: 12, p1_width: 5}, {width: 24, p1_width: 16}]}
+DW_mult_dx:
+  category: arith
+  kind: comb
+  spec_files: [dp_chk.v]
+  configs: [{width: 8, p1_width: 4}, {width: 10, p1_width: 4}, {width: 16, p1_width: 8}]
+  sim_only: [{width: 16, p1_width: 8}]
+
+# ---- shifters
+DW_shifter:
+  category: shift
+  kind: comb
+  spec_files: [dp_chk.v]
+  configs:
+    - {data_width: 8, sh_width: 3, inv_mode: 0}
+    - {data_width: 8, sh_width: 4, inv_mode: 1}
+    - {data_width: 12, sh_width: 4, inv_mode: 2}
+    - {data_width: 5, sh_width: 3, inv_mode: 3}
+    - {data_width: 32, sh_width: 6, inv_mode: 0}
+DW_sla:      {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{A_width: 8, SH_width: 3}, {A_width: 8, SH_width: 5}, {A_width: 12, SH_width: 4}, {A_width: 32, SH_width: 6}]}
+DW_sra:      {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{A_width: 8, SH_width: 3}, {A_width: 8, SH_width: 5}, {A_width: 12, SH_width: 4}, {A_width: 32, SH_width: 6}]}
+DW_lbsh:     {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{A_width: 8, SH_width: 3}, {A_width: 12, SH_width: 4}, {A_width: 32, SH_width: 5}]}
+DW_rbsh:     {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{A_width: 8, SH_width: 3}, {A_width: 12, SH_width: 4}, {A_width: 32, SH_width: 5}]}
+CW_lshiftl:  {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{wA: 8, wSH: 3}, {wA: 12, wSH: 5}]}
+CW_lshiftr:  {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{wA: 8, wSH: 3}, {wA: 12, wSH: 5}]}
+CW_ashiftr:  {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{wA: 8, wSH: 3}, {wA: 12, wSH: 4}]}
+CW_rotatel:  {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{wA: 8, wSH: 3}, {wA: 12, wSH: 5}]}
+CW_rotater:  {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{wA: 8, wSH: 3}, {wA: 12, wSH: 5}]}
+CW_shiftdir: {category: shift, kind: comb, spec_files: [dp_chk.v], configs: [{wA: 8, wSH: 3}, {wA: 12, wSH: 5}]}
+
+# ---- leading digits, encoders, normalization
+DW_lod:       {category: logic, kind: comb, spec_files: [dp_chk.v], configs: [{a_width: 8}, {a_width: 12}, {a_width: 32}]}
+DW_lsd:       {category: logic, kind: comb, spec_files: [dp_chk.v], configs: [{a_width: 8}, {a_width: 13}, {a_width: 32}]}
+DW_lza:       {category: logic, kind: comb, spec_files: [dp_chk.v], configs: [{width: 7}, {width: 16}, {width: 28}]}
+DW_pricod:    {category: logic, kind: comb, spec_files: [dp_chk.v], configs: [{a_width: 8}, {a_width: 13}, {a_width: 32}]}
+DW01_binenc:  {category: logic, kind: comb, spec_files: [dp_chk.v], configs: [{A_width: 8, ADDR_width: 4}, {A_width: 12, ADDR_width: 4}, {A_width: 32, ADDR_width: 6}]}
+CW_binenc:    {category: logic, kind: comb, spec_files: [dp_chk.v], configs: [{wA: 8, wZ: 3}, {wA: 12, wZ: 4}]}
+CW_lzcount:   {category: logic, kind: comb, spec_files: [dp_chk.v], configs: [{wA: 8, wZ: 4}, {wA: 12, wZ: 3}, {wA: 32, wZ: 6}]}
+DW_decode_en: {category: logic, kind: comb, spec_files: [dp_chk.v], configs: [{width: 3}, {width: 6}]}
+DW_norm:
+  category: arith
+  kind: comb
+  spec_files: [dp_chk.v]
+  configs:
+    - {a_width: 8, srch_wind: 8, exp_width: 4, exp_ctr: 0}
+    - {a_width: 16, srch_wind: 5, exp_width: 4, exp_ctr: 1}
+    - {a_width: 12, srch_wind: 12, exp_width: 3, exp_ctr: 0}
+    - {a_width: 32, srch_wind: 16, exp_width: 6, exp_ctr: 1}
+DW_norm_rnd:
+  category: arith
+  kind: comb
+  spec_files: [dp_chk.v]
+  configs:
+    - {a_width: 16, srch_wind: 4, exp_width: 4, b_width: 10, exp_ctr: 0}
+    - {a_width: 12, srch_wind: 12, exp_width: 5, b_width: 12, exp_ctr: 1}
+    - {a_width: 10, srch_wind: 6, exp_width: 3, b_width: 4, exp_ctr: 1}
+    - {a_width: 24, srch_wind: 8, exp_width: 5, b_width: 16, exp_ctr: 0}

@@ -1,0 +1,13 @@
+# Formal settings for DW_fifo_s1_df (flow/formal.py).
+# The manifest configurations with the data width narrowed where it is wide
+# (the tracked-word proof does not depend on it): every err_mode class
+# (0, 1, 2), every rst_mode (0..3), depths 4, 5, 7, 16. ae_level / af_thresh
+# are free inputs.
+dir: mem
+tasks: [prove, cover]
+depth: 24
+configs:
+  - {width: 8, depth: 4, err_mode: 0, rst_mode: 0}
+  - {width: 2, depth: 7, err_mode: 2, rst_mode: 1}
+  - {width: 2, depth: 16, err_mode: 1, rst_mode: 2}
+  - {width: 4, depth: 5, err_mode: 0, rst_mode: 3}

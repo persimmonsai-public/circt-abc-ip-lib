@@ -1,0 +1,116 @@
+# Planted bugs for the memory / FIFO / stack / CDC family (flow/controls.py).
+# Each must make the spec check (flow/hooks/mem.py against tests/spec/mem_ref.v) FAIL.
+- ip: DW_fifo_s2_sf
+  params: {width: 16, depth: 5, push_ae_lvl: 1, push_af_lvl: 1, pop_ae_lvl: 2, pop_af_lvl: 1, err_mode: 1, push_sync: 1, pop_sync: 3, rst_mode: 1}
+  file: DW_fifoctl_s2_sf.v
+  old: "wire [PW-1:0] rp_s = re - OFF;"
+  new: "wire [PW-1:0] rp_s = re;"
+  what: Gray-window offset not removed from the synchronized pop pointer (non-power-of-2 depth)
+- ip: DW_fifoctl_s2_sf
+  params: {depth: 8, push_ae_lvl: 2, push_af_lvl: 2, pop_ae_lvl: 2, pop_af_lvl: 2, err_mode: 0, push_sync: 2, pop_sync: 2, rst_mode: 0, tst_mode: 0}
+  file: DW_fifoctl_s2_sf.v
+  old: "wire [PW-1:0] wg = wsync[NPO*PW-1 -: PW] ^ GOFF;"
+  new: "wire [PW-1:0] wg = wsync[PW-1:0] ^ GOFF;"
+  what: push pointer taken from the first synchronizer stage instead of the last
+- ip: DW_fifo_s1_df
+  params: {width: 8, depth: 4, err_mode: 0, rst_mode: 0}
+  file: DW_fifoctl_s1_df.v
+  old: "(cnt >= af_thresh)"
+  new: "(cnt > af_thresh)"
+  what: almost_full threshold off by one
+- ip: DW_stack
+  params: {width: 8, depth: 8, err_mode: 0, rst_mode: 0}
+  file: DW_stackctl.v
+  old: "wire pop  = ~pop_req_n & push_req_n & ~is_empty;"
+  new: "wire pop  = ~pop_req_n & ~is_empty;"
+  what: simultaneous push and pop both performed (push no longer wins)
+- ip: DW_ram_r_w_a_dff
+  params: {data_width: 8, depth: 8, rst_mode: 0}
+  file: DW_ram_r_w_a_dff.v
+  old: "!cs_n && (!test_mode || !wr_n) &&"
+  new: "!cs_n &&"
+  what: test-mode write ignores wr_n
+- ip: DW_sync
+  params: {width: 4, f_sync_type: 1, tst_mode: 1, verif_en: 1}
+  file: DW_sync.v
+  old: "assign first = neg_q;"
+  new: "assign first = din;"
+  what: falling-edge first stage of f_sync_type 1 bypassed
+- ip: DW_pulse_sync
+  params: {reg_event: 1, f_sync_type: 1, tst_mode: 1, verif_en: 1, pulse_mode: 2}
+  file: DW_pulse_sync.v
+  old: "(~event_s & ev_q)"
+  new: "(event_s & ~ev_q)"
+  what: pulse_mode 2 detects the rising instead of the falling edge
+- ip: DW_gray_sync
+  params: {width: 6, offset: 5, reg_count_d: 0, f_sync_type: 3, tst_mode: 1, verif_en: 2, pipe_delay: 2, reg_count_s: 0, reg_offset_count_s: 0}
+  file: DW_gray_sync.v
+  old: "{width{1'b1}} - 2 * OFS;"
+  new: "{width{1'b1}} - OFS;"
+  what: counter wraps at the wrong value when offset > 0
+- ip: DW_reset_sync
+  params: {f_sync_type: 2, r_sync_type: 2, clk_d_faster: 1, reg_in_prog: 1, tst_mode: 0, verif_en: 1}
+  file: DW_reset_sync.v
+  old: "dreq <= ~rise & ("
+  new: "dreq <= ("
+  what: destination clear request never withdrawn
+- ip: DW_data_sync
+  params: {width: 8, pend_mode: 1, ack_delay: 1, f_sync_type: 3, r_sync_type: 2, tst_mode: 0, verif_en: 1, send_mode: 1}
+  file: DW_data_sync.v
+  old: "(~pend_v | launch_pend)"
+  new: "1'b1"
+  what: a pending word is overwritten by a later send
+- ip: DW_asymfifo_s1_sf
+  params: {data_in_width: 4, data_out_width: 12, depth: 5, ae_level: 1, af_level: 2, err_mode: 2, rst_mode: 0, byte_order: 1}
+  file: DW_asymfifoctl_s1_sf.v
+  old: "wire flush = PACK & ~flush_n & (sub != 0);"
+  new: "wire flush = PACK & ~flush_n;"
+  what: flush with an empty staging register writes an all-zero word
+- ip: DW_ram_2r_2w_s_dff
+  params: {width: 8, addr_width: 3, rst_mode: 0}
+  file: DW_ram_2r_2w_s_dff.v
+  old: "wire [width-1:0] d = (!en_w1_n && addr_w1 == i) ? data_w1 : data_w2;"
+  new: "wire [width-1:0] d = (!en_w2_n && addr_w2 == i) ? data_w2 : data_w1;"
+  what: port 2 wins a same-address write
+- ip: DW_asymdata_inbuf
+  params: {in_width: 4, out_width: 16, err_mode: 0, byte_order: 1, flush_value: 1}
+  file: DW_asymdata_inbuf.v
+  old: "assign fill[P*N +: N]      = (j >= sub) ? {N{flush_value != 0}} : {N{1'b0}};"
+  new: "assign fill[P*N +: N]      = {N{1'b0}};"
+  what: flush_value ignored (flushed subwords always 0)
+- ip: DW_asymdata_outbuf
+  params: {in_width: 16, out_width: 4, err_mode: 0, byte_order: 1}
+  file: DW_asymdata_outbuf.v
+  old: "localparam integer P = (byte_order == 0) ? (K - 1 - j) : j;"
+  new: "localparam integer P = K - 1 - j;"
+  what: byte_order ignored (always MSB first)
+- ip: DW_asymfifo_s1_df
+  params: {data_in_width: 8, data_out_width: 16, depth: 8, err_mode: 1, rst_mode: 1, byte_order: 0}
+  file: DW_asymfifoctl_s1_df.v
+  old: ".diag_n(diag_n), .ae_level(ae_level), .af_thresh(af_thresh),"
+  new: ".diag_n(diag_n), .ae_level(af_thresh), .af_thresh(ae_level),"
+  what: level ports swapped
+- ip: DW_data_sync_1c
+  params: {width: 4, f_sync_type: 1, filt_size: 3, tst_mode: 1, verif_en: 1}
+  file: DW_data_sync_1c.v
+  old: "wire              done  = open_ & (st >= {1'b0, filt_d});"
+  new: "wire              done  = open_ & (st > {1'b0, filt_d});"
+  what: filter one edge too long
+- ip: DW_data_sync_1c
+  params: {width: 8, f_sync_type: 2, filt_size: 1, tst_mode: 0, verif_en: 1}
+  file: DW_data_sync_1c.v
+  old: "wire [SW-1:0]     lst   = chg ? sin : last;"
+  new: "wire [SW-1:0]     lst   = sin;"
+  what: skew measured to the end of the filter time, not to the last change
+- ip: DW_data_qsync_lh
+  params: {width: 4, clk_ratio: 2, reg_data_s: 1, reg_data_d: 0, tst_mode: 1}
+  file: cip_qsync.v
+  old: "assign data_d       = (reg_d != 0) ? dq : src;"
+  new: "assign data_d       = dq;"
+  what: reg_data_d = 0 still registers data_d
+- ip: DW_data_qsync_hl
+  params: {width: 8, clk_ratio: 2, tst_mode: 0}
+  file: cip_qsync.v
+  old: "else if (send_s)    begin tog <= ~tog; hold <= data_s; end"
+  new: "else if (send_s)    begin tog <= 1'b1; hold <= data_s; end"
+  what: send sets the toggle instead of flipping it (only the first send is delivered)

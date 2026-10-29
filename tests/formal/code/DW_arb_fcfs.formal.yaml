@@ -1,0 +1,6 @@
+# Formal settings for DW_arb_fcfs (flow/formal.py); configs = the manifest's.
+tasks: [prove, cover]
+depth: 20
+timeout: 900               # n = 8 proves in about 7 minutes
+configs: [{n: 4, park_mode: 1, park_index: 0, output_mode: 1}, {n: 5, park_mode: 0, park_index: 0, output_mode: 0},
+          {n: 8, park_mode: 1, park_index: 2, output_mode: 0}]

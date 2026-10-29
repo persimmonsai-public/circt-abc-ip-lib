@@ -1,0 +1,542 @@
+# Memories, FIFOs, stacks and clock-domain-crossing blocks (doc/families/mem.md).
+#
+# Spec check: flow/hooks/mem.py (`spec_hook: "mem:spec"`) against
+# tests/spec/mem_ref.v <name>_ref. Keys starting with x_ are read only by
+# that hook:
+#   x_variants  list of overrides (clocks / bias / sticky / tie_high / tie_low /
+#               vectors); every config is checked under each one
+#   x_late      inputs that change 0.5 ns after the others (write strobes)
+#   x_sticky    {input: p}: the input takes a new random value with
+#               probability p per 1 ns step, else holds (filtered buses)
+#   x_cover     gold outputs that must be seen both 1 and 0 (over all variants);
+#               {output: "<condition on the params>"} = only where it holds
+#   x_settle    steps of reset at the start (default 40)
+#   x_reset_p   probability of a reset pulse per 1 ns step afterwards
+#   x_reset_len length of each such pulse in steps (default 1)
+# The plain keys (clock/clocks, resets, bias, tie_*, dont_care) also drive
+# the generic gate-level simulation of the netlist check.
+
+# ---- RAMs ------------------------------------------------------------------
+DW_ram_rw_s_dff:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  configs:
+    - {data_width: 8, depth: 8, rst_mode: 0}
+    - {data_width: 16, depth: 6, rst_mode: 1}
+
+DW_ram_2r_w_s_dff:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  configs:
+    - {data_width: 8, depth: 8, rst_mode: 0}
+    - {data_width: 12, depth: 5, rst_mode: 1}
+
+# Strobed write: the spec check runs in normal mode (write on the rising edge
+# of wr_n, which moves 0.5 ns after data/address/cs_n) and in test mode
+# (test_clk). The generic gate-level simulation can only run test mode, where
+# test_clk is a real clock (see doc/families/mem.md).
+DW_ram_r_w_a_dff:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: test_clk
+  reset: rst_n
+  tie_high: [test_mode]
+  x_late: [wr_n]
+  x_variants:
+    - {tie_high: [], tie_low: [test_mode]}
+    - {tie_high: [test_mode], tie_low: []}
+  configs:
+    - {data_width: 8, depth: 8, rst_mode: 0}
+    - {data_width: 16, depth: 6, rst_mode: 1}
+
+DW_ram_rw_a_dff:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: test_clk
+  reset: rst_n
+  tie_high: [test_mode]
+  x_late: [wr_n]
+  x_variants:
+    - {tie_high: [], tie_low: [test_mode]}
+    - {tie_high: [test_mode], tie_low: []}
+  configs:
+    - {data_width: 8, depth: 8, rst_mode: 0}
+    - {data_width: 8, depth: 5, rst_mode: 1}
+
+DW_ram_2r_w_a_dff:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: test_clk
+  reset: rst_n
+  tie_high: [test_mode]
+  x_late: [wr_n]
+  x_variants:
+    - {tie_high: [], tie_low: [test_mode]}
+    - {tie_high: [test_mode], tie_low: []}
+  configs:
+    - {data_width: 8, depth: 8, rst_mode: 0}
+    - {data_width: 12, depth: 6, rst_mode: 1}
+
+DW_ram_2r_2w_s_dff:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  bias: {en_w1_n: 0.5, en_w2_n: 0.5, en_r1_n: 0.3, en_r2_n: 0.3}
+  configs:
+    - {width: 8, addr_width: 3, rst_mode: 0}
+    - {width: 5, addr_width: 1, rst_mode: 1}
+    - {width: 16, addr_width: 4, rst_mode: 0}
+
+# ---- single-clock FIFOs ------------------------------------------------------
+DW_fifoctl_s1_sf:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  tie_high: [diag_n]
+  x_cover: [empty, full, almost_empty, almost_full, half_full, error, we_n]
+  x_reset_p: 0.0005
+  configs:
+    - {depth: 4, ae_level: 1, af_level: 1, err_mode: 0, rst_mode: 0}
+    - {depth: 7, ae_level: 2, af_level: 2, err_mode: 2, rst_mode: 1}
+    - {depth: 16, ae_level: 3, af_level: 5, err_mode: 1, rst_mode: 0}
+
+DW_fifoctl_s1_df:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  tie_high: [diag_n]
+  x_cover: [empty, full, almost_empty, almost_full, half_full, error, we_n]
+  x_reset_p: 0.0005
+  configs:
+    - {depth: 4, err_mode: 0, rst_mode: 0}
+    - {depth: 7, err_mode: 2, rst_mode: 1}
+    - {depth: 16, err_mode: 1, rst_mode: 0}
+
+DW_fifo_s1_df:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  tie_high: [diag_n]
+  dont_care: {data_out: empty}
+  x_cover: [empty, full, almost_empty, almost_full, half_full, error]
+  x_reset_p: 0.0005
+  configs:
+    - {width: 8, depth: 4, err_mode: 0, rst_mode: 0}
+    - {width: 16, depth: 7, err_mode: 2, rst_mode: 1}
+    - {width: 8, depth: 16, err_mode: 1, rst_mode: 2}
+    - {width: 4, depth: 5, err_mode: 0, rst_mode: 3}
+
+# ---- asymmetric data buffers (the pack/unpack stages on their own)
+DW_asymdata_inbuf:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk_push
+  reset: rst_push_n
+  bias: {init_push_n: 0.995, push_req_n: 0.4, flush_n: 0.9, fifo_full: 0.2}
+  dont_care: {data_out: push_wd_n}
+  x_cover: [push_wd_n, {inbuf_full: "out_width > in_width"}, {part_wd: "out_width > in_width"}, push_error]
+  configs:
+    - {in_width: 8, out_width: 16, err_mode: 0, byte_order: 0, flush_value: 0}
+    - {in_width: 4, out_width: 16, err_mode: 0, byte_order: 1, flush_value: 1}
+    - {in_width: 3, out_width: 9, err_mode: 0, byte_order: 0, flush_value: 1}
+    - {in_width: 5, out_width: 5, err_mode: 0, byte_order: 0, flush_value: 0}
+
+DW_asymdata_outbuf:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk_pop
+  reset: rst_pop_n
+  bias: {init_pop_n: 0.995, pop_req_n: 0.4, fifo_empty: 0.2}
+  x_cover: [pop_wd_n, {part_wd: "in_width > out_width"}, pop_error]
+  configs:
+    - {in_width: 16, out_width: 8, err_mode: 0, byte_order: 0}
+    - {in_width: 16, out_width: 4, err_mode: 0, byte_order: 1}
+    - {in_width: 9, out_width: 3, err_mode: 0, byte_order: 0}
+    - {in_width: 6, out_width: 6, err_mode: 0, byte_order: 1}
+
+# ---- stacks -------------------------------------------------------------------
+DW_stackctl:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  x_cover: [empty, full, error, we_n]
+  x_reset_p: 0.0005
+  configs:
+    - {depth: 8, err_mode: 0, rst_mode: 0}
+    - {depth: 5, err_mode: 1, rst_mode: 1}
+
+DW_stack:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  dont_care: {data_out: empty}
+  x_cover: [empty, full, error]
+  x_reset_p: 0.0005
+  configs:
+    - {width: 8, depth: 8, err_mode: 0, rst_mode: 0}
+    - {width: 16, depth: 5, err_mode: 1, rst_mode: 1}
+    - {width: 8, depth: 4, err_mode: 0, rst_mode: 2}
+
+# ---- dual-clock FIFOs ---------------------------------------------------------
+# v0: push side faster (5 / 7 ns half periods), v1: pop side faster (7 / 3).
+# Biases (probability of *no* request) keep the two rates close so that the
+# random walk reaches both full and empty.
+DW_fifoctl_s2_sf:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_push: 5, clk_pop: 7}
+  reset: rst_n
+  bias: {push_req_n: 0.6, pop_req_n: 0.45}
+  x_variants:
+    - {clocks: {clk_push: 5, clk_pop: 7}, bias: {push_req_n: 0.6, pop_req_n: 0.45}}
+    - {clocks: {clk_push: 7, clk_pop: 3}, bias: {push_req_n: 0.4, pop_req_n: 0.75}}
+  x_cover: [push_empty, push_full, push_ae, push_af, push_hf, push_error,
+            pop_empty, pop_full, pop_ae, pop_af, pop_hf, pop_error]
+  x_reset_p: 0.0002
+  x_reset_len: 16
+  vectors: 40000
+  configs:
+    - {depth: 8, push_ae_lvl: 2, push_af_lvl: 2, pop_ae_lvl: 2, pop_af_lvl: 2, err_mode: 0, push_sync: 2, pop_sync: 2, rst_mode: 0, tst_mode: 0}
+    - {depth: 6, push_ae_lvl: 1, push_af_lvl: 2, pop_ae_lvl: 2, pop_af_lvl: 1, err_mode: 1, push_sync: 1, pop_sync: 3, rst_mode: 1, tst_mode: 0}
+    - {depth: 13, push_ae_lvl: 3, push_af_lvl: 4, pop_ae_lvl: 4, pop_af_lvl: 3, err_mode: 0, push_sync: 3, pop_sync: 2, rst_mode: 0, tst_mode: 0}
+
+DW_fifo_s2_sf:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_push: 5, clk_pop: 7}
+  reset: rst_n
+  bias: {push_req_n: 0.6, pop_req_n: 0.45}
+  dont_care: {data_out: pop_empty}
+  x_variants:
+    - {clocks: {clk_push: 5, clk_pop: 7}, bias: {push_req_n: 0.6, pop_req_n: 0.45}}
+    - {clocks: {clk_push: 7, clk_pop: 3}, bias: {push_req_n: 0.4, pop_req_n: 0.75}}
+  x_cover: [push_empty, push_full, push_error, pop_empty, pop_full, pop_error, pop_ae, push_af]
+  x_reset_p: 0.0002
+  x_reset_len: 16
+  vectors: 40000
+  configs:
+    - {width: 8, depth: 8, push_ae_lvl: 2, push_af_lvl: 2, pop_ae_lvl: 2, pop_af_lvl: 2, err_mode: 0, push_sync: 2, pop_sync: 2, rst_mode: 0}
+    - {width: 16, depth: 5, push_ae_lvl: 1, push_af_lvl: 1, pop_ae_lvl: 2, pop_af_lvl: 1, err_mode: 1, push_sync: 1, pop_sync: 3, rst_mode: 1}
+    - {width: 8, depth: 16, push_ae_lvl: 3, push_af_lvl: 4, pop_ae_lvl: 4, pop_af_lvl: 3, err_mode: 0, push_sync: 3, pop_sync: 2, rst_mode: 2}
+    - {width: 4, depth: 4, push_ae_lvl: 1, push_af_lvl: 1, pop_ae_lvl: 1, pop_af_lvl: 1, err_mode: 1, push_sync: 2, pop_sync: 1, rst_mode: 3}
+
+# ---- clock-domain crossing -----------------------------------------------------
+# Filtered bus synchronizer: data_s is sticky so the bus can settle; the
+# variants change it rarely (clean transitions) and often (skewed ones).
+DW_data_sync_1c:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk_d
+  reset: rst_d_n
+  bias: {init_d_n: 0.995}
+  tie_low: [test]
+  edge_offset: 2     # f_sync_type 1 samples data_s on the falling edge
+  x_sticky: {data_s: 0.01, filt_d: 0.005}
+  x_variants:
+    - {sticky: {data_s: 0.01, filt_d: 0.005}}
+    - {sticky: {data_s: 0.06, filt_d: 0.005}}
+  x_cover: [data_avail_d]
+  configs:
+    - {width: 8, f_sync_type: 2, filt_size: 1, tst_mode: 0, verif_en: 1}
+    - {width: 4, f_sync_type: 1, filt_size: 3, tst_mode: 1, verif_en: 1}
+    - {width: 6, f_sync_type: 0, filt_size: 2, tst_mode: 0, verif_en: 1}
+    - {width: 3, f_sync_type: 3, filt_size: 4, tst_mode: 0, verif_en: 1}
+
+# Quasi-synchronous transfers: clocks of ratio clk_ratio. data_s is held
+# (sticky) so reg_data_s = 0 sees stable data; sends are rare enough to be
+# one destination period apart most of the time.
+DW_data_qsync_hl:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_s: 2, clk_d: 4}
+  resets: [rst_s_n, rst_d_n]
+  bias: {init_s_n: 0.995, init_d_n: 0.995, send_s: 0.08}
+  tie_low: [test]
+  x_cover: [data_avail_d]
+  x_variants:
+    - {clocks: {clk_s: 2, clk_d: 4}}
+    - {clocks: {clk_s: 1, clk_d: 3}}
+  configs:
+    - {width: 8, clk_ratio: 2, tst_mode: 0}
+    - {width: 3, clk_ratio: 3, tst_mode: 1}
+
+DW_data_qsync_lh:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_s: 4, clk_d: 2}
+  resets: [rst_s_n, rst_d_n]
+  bias: {init_s_n: 0.995, init_d_n: 0.995, send_s: 0.1}
+  tie_low: [test]
+  x_sticky: {data_s: 0.02}
+  x_cover: [data_avail_d]
+  x_variants:
+    - {clocks: {clk_s: 4, clk_d: 2}}
+    - {clocks: {clk_s: 3, clk_d: 1}}
+  configs:
+    - {width: 8, clk_ratio: 2, reg_data_s: 1, reg_data_d: 1, tst_mode: 0}
+    - {width: 5, clk_ratio: 3, reg_data_s: 0, reg_data_d: 1, tst_mode: 0}
+    - {width: 4, clk_ratio: 2, reg_data_s: 1, reg_data_d: 0, tst_mode: 1}
+    - {width: 6, clk_ratio: 3, reg_data_s: 0, reg_data_d: 0, tst_mode: 0}
+
+DW_sync:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk_d
+  reset: rst_d_n
+  bias: {init_d_n: 0.98, test: 0.5}
+  # The generic gate-level testbench changes inputs on the falling clock edge,
+  # where the tst_mode=1 scan register samples data_s (a race in zero-delay
+  # simulation), so it runs with test = 0; the spec check (phased stimulus)
+  # drives test randomly.
+  tie_low: [test]
+  x_variants:
+    - {tie_low: []}
+  configs:
+    - {width: 8, f_sync_type: 2, tst_mode: 0, verif_en: 1}
+    - {width: 4, f_sync_type: 1, tst_mode: 1, verif_en: 1}
+    - {width: 8, f_sync_type: 3, tst_mode: 0, verif_en: 1}
+    - {width: 4, f_sync_type: 4, tst_mode: 1, verif_en: 1}
+    - {width: 4, f_sync_type: 0, tst_mode: 0, verif_en: 1}
+
+# v0: destination slower (5 / 7), v1: destination faster (7 / 3).
+DW_pulse_sync:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_s: 5, clk_d: 7}
+  resets: [rst_s_n, rst_d_n]
+  bias: {init_s_n: 0.995, init_d_n: 0.995, event_s: 0.2, test: 0.5}
+  x_variants:
+    - {clocks: {clk_s: 5, clk_d: 7}}
+    - {clocks: {clk_s: 7, clk_d: 3}}
+  x_cover: [event_d]
+  configs:
+    - {reg_event: 1, f_sync_type: 2, tst_mode: 0, verif_en: 1, pulse_mode: 0}
+    - {reg_event: 0, f_sync_type: 3, tst_mode: 0, verif_en: 1, pulse_mode: 1}
+    - {reg_event: 1, f_sync_type: 1, tst_mode: 1, verif_en: 1, pulse_mode: 2}
+    - {reg_event: 0, f_sync_type: 2, tst_mode: 0, verif_en: 1, pulse_mode: 3}
+
+DW_gray_sync:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_s: 5, clk_d: 7}
+  resets: [rst_s_n, rst_d_n]
+  bias: {init_s_n: 0.998, init_d_n: 0.998, en_s: 0.7, test: 0.5}
+  x_variants:
+    - {clocks: {clk_s: 5, clk_d: 7}}
+    - {clocks: {clk_s: 7, clk_d: 3}}
+  x_reset_p: 0.0005
+  configs:
+    - {width: 8, offset: 0, reg_count_d: 1, f_sync_type: 2, tst_mode: 0, verif_en: 2, pipe_delay: 0, reg_count_s: 1, reg_offset_count_s: 1}
+    - {width: 6, offset: 5, reg_count_d: 0, f_sync_type: 3, tst_mode: 1, verif_en: 2, pipe_delay: 2, reg_count_s: 0, reg_offset_count_s: 0}
+    - {width: 4, offset: 3, reg_count_d: 1, f_sync_type: 1, tst_mode: 0, verif_en: 2, pipe_delay: 1, reg_count_s: 1, reg_offset_count_s: 0}
+
+DW_reset_sync:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_s: 5, clk_d: 7}
+  resets: [rst_s_n, rst_d_n]
+  bias: {init_s_n: 0.998, init_d_n: 0.998, clr_s: 0.03, clr_d: 0.03, test: 0.5}
+  x_variants:
+    - {clocks: {clk_s: 5, clk_d: 7}}
+    - {clocks: {clk_s: 7, clk_d: 3}}
+  x_cover: [clr_sync_s, clr_in_prog_s, clr_cmplt_s, clr_sync_d, clr_in_prog_d, clr_cmplt_d]
+  x_reset_p: 0.0005
+  configs:
+    - {f_sync_type: 2, r_sync_type: 2, clk_d_faster: 1, reg_in_prog: 1, tst_mode: 0, verif_en: 1}
+    - {f_sync_type: 3, r_sync_type: 1, clk_d_faster: 1, reg_in_prog: 0, tst_mode: 1, verif_en: 1}
+
+DW_data_sync_na:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_s: 5, clk_d: 7}
+  resets: [rst_s_n, rst_d_n]
+  bias: {init_s_n: 0.998, init_d_n: 0.998, send_s: 0.1, test: 0.5}
+  x_variants:
+    - {clocks: {clk_s: 5, clk_d: 7}}
+    - {clocks: {clk_s: 7, clk_d: 3}}
+  x_cover: [data_avail_d]
+  configs:
+    - {width: 8, f_sync_type: 2, tst_mode: 0, verif_en: 2}
+    - {width: 16, f_sync_type: 3, tst_mode: 1, verif_en: 2}
+
+DW_data_sync:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_s: 5, clk_d: 7}
+  resets: [rst_s_n, rst_d_n]
+  bias: {init_s_n: 0.998, init_d_n: 0.998, send_s: 0.3, test: 0.5}
+  x_variants:
+    - {clocks: {clk_s: 5, clk_d: 7}}
+    - {clocks: {clk_s: 7, clk_d: 3}}
+  x_cover: [empty_s, full_s, done_s, data_avail_d]
+  x_reset_p: 0.0005
+  configs:
+    - {width: 8, pend_mode: 0, ack_delay: 1, f_sync_type: 2, r_sync_type: 2, tst_mode: 0, verif_en: 1, send_mode: 0}
+    - {width: 8, pend_mode: 1, ack_delay: 1, f_sync_type: 3, r_sync_type: 2, tst_mode: 0, verif_en: 1, send_mode: 1}
+    - {width: 12, pend_mode: 1, ack_delay: 0, f_sync_type: 2, r_sync_type: 1, tst_mode: 1, verif_en: 1, send_mode: 3}
+
+DW_pulseack_sync:
+  category: cdc
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clocks: {clk_s: 5, clk_d: 7}
+  resets: [rst_s_n, rst_d_n]
+  bias: {init_s_n: 0.998, init_d_n: 0.998, event_s: 0.3, test: 0.5}
+  x_variants:
+    - {clocks: {clk_s: 5, clk_d: 7}}
+    - {clocks: {clk_s: 7, clk_d: 3}}
+  x_cover: [busy_s, ack_s, event_d]
+  x_reset_p: 0.0005
+  configs:
+    - {reg_event: 1, reg_ack: 1, ack_delay: 0, f_sync_type: 2, r_sync_type: 2, tst_mode: 0, verif_en: 1, pulse_mode: 0}
+    - {reg_event: 0, reg_ack: 0, ack_delay: 1, f_sync_type: 3, r_sync_type: 1, tst_mode: 1, verif_en: 1, pulse_mode: 1}
+    - {reg_event: 1, reg_ack: 0, ack_delay: 1, f_sync_type: 1, r_sync_type: 2, tst_mode: 0, verif_en: 1, pulse_mode: 3}
+
+# ---- asymmetric single-clock FIFOs -----------------------------------------------
+# Pack (in < out), unpack (in > out) and equal widths, both byte orders.
+DW_asymfifoctl_s1_sf:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  tie_high: [diag_n]
+  bias: {flush_n: 0.9}
+  dont_care: {wr_data: we_n}
+  x_variants:
+    - {bias: {flush_n: 0.9}}
+    - {bias: {flush_n: 0.97, pop_req_n: 0.85}}
+  x_cover: [empty, full, ram_full, almost_empty, almost_full, error, we_n,
+            {part_wd: "data_in_width < data_out_width"}]
+  x_reset_p: 0.0005
+  configs:
+    - {data_in_width: 8, data_out_width: 16, depth: 8, ae_level: 4, af_level: 4, err_mode: 1, rst_mode: 1, byte_order: 0}
+    - {data_in_width: 4, data_out_width: 16, depth: 5, ae_level: 1, af_level: 2, err_mode: 2, rst_mode: 0, byte_order: 1}
+    - {data_in_width: 16, data_out_width: 4, depth: 6, ae_level: 2, af_level: 1, err_mode: 0, rst_mode: 1, byte_order: 0}
+    - {data_in_width: 12, data_out_width: 4, depth: 4, ae_level: 1, af_level: 1, err_mode: 1, rst_mode: 0, byte_order: 1}
+
+DW_asymfifo_s1_sf:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  tie_high: [diag_n]
+  bias: {flush_n: 0.9}
+  dont_care: {data_out: empty}
+  x_variants:
+    - {bias: {flush_n: 0.9}}
+    - {bias: {flush_n: 0.97, pop_req_n: 0.85}}
+  x_cover: [empty, full, ram_full, almost_empty, almost_full, half_full, error,
+            {part_wd: "data_in_width < data_out_width"}]
+  x_reset_p: 0.0005
+  configs:
+    - {data_in_width: 8, data_out_width: 16, depth: 8, ae_level: 4, af_level: 4, err_mode: 1, rst_mode: 1, byte_order: 0}
+    - {data_in_width: 4, data_out_width: 12, depth: 5, ae_level: 1, af_level: 2, err_mode: 2, rst_mode: 0, byte_order: 1}
+    - {data_in_width: 16, data_out_width: 8, depth: 6, ae_level: 2, af_level: 1, err_mode: 0, rst_mode: 1, byte_order: 0}
+    - {data_in_width: 16, data_out_width: 4, depth: 4, ae_level: 1, af_level: 1, err_mode: 1, rst_mode: 0, byte_order: 1}
+    - {data_in_width: 8, data_out_width: 8, depth: 4, ae_level: 1, af_level: 1, err_mode: 2, rst_mode: 1, byte_order: 0}
+
+# _df: the _sf pair with ae_level / af_thresh from ports (random each step).
+DW_asymfifoctl_s1_df:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  tie_high: [diag_n]
+  bias: {flush_n: 0.9}
+  dont_care: {wr_data: we_n}
+  x_variants:
+    - {bias: {flush_n: 0.9}}
+    - {bias: {flush_n: 0.97, pop_req_n: 0.85}}
+  x_cover: [empty, full, ram_full, almost_empty, almost_full, error, we_n,
+            {part_wd: "data_in_width < data_out_width"}]
+  x_reset_p: 0.0005
+  configs:
+    - {data_in_width: 8, data_out_width: 16, depth: 8, err_mode: 1, rst_mode: 1, byte_order: 0}
+    - {data_in_width: 4, data_out_width: 16, depth: 5, err_mode: 2, rst_mode: 0, byte_order: 1}
+    - {data_in_width: 16, data_out_width: 4, depth: 6, err_mode: 0, rst_mode: 1, byte_order: 0}
+
+DW_asymfifo_s1_df:
+  category: mem
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [mem_ref.v]
+  clock: clk
+  reset: rst_n
+  tie_high: [diag_n]
+  bias: {flush_n: 0.9}
+  dont_care: {data_out: empty}
+  x_variants:
+    - {bias: {flush_n: 0.9}}
+    - {bias: {flush_n: 0.97, pop_req_n: 0.85}}
+  x_cover: [empty, full, ram_full, almost_empty, almost_full, half_full, error,
+            {part_wd: "data_in_width < data_out_width"}]
+  x_reset_p: 0.0005
+  configs:
+    - {data_in_width: 8, data_out_width: 16, depth: 8, err_mode: 1, rst_mode: 1, byte_order: 0}
+    - {data_in_width: 16, data_out_width: 8, depth: 6, err_mode: 0, rst_mode: 1, byte_order: 0}
+    - {data_in_width: 4, data_out_width: 12, depth: 4, err_mode: 2, rst_mode: 0, byte_order: 1}

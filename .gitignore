@@ -1,0 +1,8 @@
+# Fetched/normalized public liberties: fetch, don't vendor (tech/fetch_libs.sh).
+tech/*/*.lib
+# Regression output.
+results/
+__pycache__/
+third_party/
+# SymbiYosys work directories (<sby name>_<task>/)
+tests/formal/**/*_*/

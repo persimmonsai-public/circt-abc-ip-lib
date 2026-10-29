@@ -1,0 +1,6 @@
+# Formal settings for DW_arb_2t (flow/formal.py); configs = the manifest's.
+tasks: [prove, cover]
+depth: 20
+timeout: 900               # n = 8 proves in about 5 minutes
+configs: [{n: 4, p_width: 2, park_mode: 1, park_index: 0, output_mode: 1}, {n: 5, p_width: 1, park_mode: 0, park_index: 0, output_mode: 0},
+          {n: 8, p_width: 3, park_mode: 1, park_index: 6, output_mode: 1}]

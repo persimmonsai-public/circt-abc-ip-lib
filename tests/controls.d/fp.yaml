@@ -1,0 +1,188 @@
+# Planted bugs for the DW_fp_* family (flow/controls.py applies each to a
+# copy of rtl/dw and requires the spec check, flow/hooks/fp.py, to FAIL).
+- ip: DW_fp_add
+  params: {sig_width: 2, exp_width: 3, ieee_compliance: 1}
+  file: cip_fp_rnd.v
+  old: "wire inc = rne ? (g & (sk | kept[0]))"
+  new: "wire inc = rne ? (g & sk)"
+  what: "RNE ties round down instead of to even"
+- ip: DW_fp_mult
+  params: {sig_width: 2, exp_width: 3, ieee_compliance: 1}
+  file: cip_fp_rnd.v
+  old: "assign tiny = ~mz & den & ~((E == {EW{1'b0}}) & carry_u);"
+  new: "assign tiny = ~mz & den;"
+  what: "tininess detected before rounding"
+- ip: DW_fp_sub
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1}
+  file: cip_fp_add.v
+  old: "wire zsign = esub ? (rnd == 3'd3) : sa;"
+  new: "wire zsign = esub ? 1'b0 : sa;"
+  what: "exact-zero difference is +0 even when rounding toward -inf"
+- ip: DW_fp_div
+  params: {sig_width: 2, exp_width: 3, ieee_compliance: 1}
+  file: DW_fp_div.v
+  old: ".M(qn), .st(qst)"
+  new: ".M(qn), .st(1'b0)"
+  what: "division remainder dropped from the sticky bit"
+- ip: DW_fp_mac
+  params: {sig_width: 2, exp_width: 3, ieee_compliance: 1}
+  file: DW_fp_mac.v
+  old: "wire [AW-1:0] Y = {cal[AW-1:1], cal[0] | cst};"
+  new: "wire [AW-1:0] Y = cal;"
+  what: "addend bits shifted out of the window not jammed into sticky"
+- ip: DW_fp_sqrt
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1}
+  file: DW_fp_sqrt.v
+  old: "wire [P:0]    madj = odd ? {mn, 1'b0} : {1'b0, mn};"
+  new: "wire [P:0]    madj = {1'b0, mn};"
+  what: "odd exponent not compensated"
+- ip: DW_fp_cmp
+  params: {sig_width: 2, exp_width: 3, ieee_compliance: 1}
+  file: DW_fp_cmp.v
+  old: "assign aeqb = ~un & (bz | (a == b));"
+  new: "assign aeqb = ~un & (a == b);"
+  what: "+0 and -0 compare unequal"
+- ip: DW_fp_flt2i
+  params: {sig_width: 3, exp_width: 4, isize: 8, ieee_compliance: 1}
+  file: DW_fp_flt2i.v
+  old: "(s ? (mag > lim) : (mag >= lim))"
+  new: "(s ? (mag > lim) : (mag > lim))"
+  what: "positive overflow off by one (2^(isize-1) not saturated)"
+- ip: DW_fp_i2flt
+  params: {sig_width: 3, exp_width: 4, isize: 8, isign: 0}
+  file: DW_fp_i2flt.v
+  old: "wire neg = (isign != 0) & a[isize-1];"
+  new: "wire neg = a[isize-1];"
+  what: "isign ignored (unsigned input treated as signed)"
+- ip: DW_fp_add
+  params: {sig_width: 10, exp_width: 5, ieee_compliance: 1}
+  file: cip_fp_rnd.v
+  old: ": (rnd == 3'd4) ? g\n"
+  new: ": (rnd == 3'd4) ? (g & (sk | kept[0]))\n"
+  what: "rnd=4 (ties away) behaves like nearest-even (fp16, random vectors)"
+- ip: DW_fp_dp2
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1}
+  file: DW_fp_dp2.v
+  old: "wire zsign = esub ? (rnd == 3'd3) : s1;"
+  new: "wire zsign = esub ? 1'b0 : s1;"
+  what: "exact-zero dot product is +0 even when rounding toward -inf"
+- ip: DW_fp_sum3
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1}
+  file: DW_fp_sum3.v
+  old: "wire jam_far = (|gy) & ~(((wv[W-2:0]) == gy) & (sw != sy));"
+  new: "wire jam_far = 1'b0;"
+  what: "far operands y + w dropped instead of jammed into sticky"
+- ip: DW_fp_exp2
+  params: {sig_width: 10, exp_width: 5, ieee_compliance: 1}
+  file: cip_fp_exp2c.v
+  old: "localparam integer N = sig_width + 4;"
+  new: "localparam integer N = sig_width + 1;"
+  what: "too few shift-and-add steps: error exceeds the faithful-rounding budget"
+- ip: DW_fp_exp
+  params: {sig_width: 7, exp_width: 8, ieee_compliance: 1}
+  file: DW_fp_exp.v
+  old: "wire st = nz;"
+  new: "wire st = 1'b0;"
+  what: "inexact lost when the approximation happens to round exactly"
+- ip: DW_fp_sum4
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1}
+  file: DW_fp_sum4.v
+  old: "wire same = (sa == sb) & (sb == sc) & (sc == sd);"
+  new: "wire same = (sa == sb) & (sb == sc);"
+  what: "exact-zero sum sign ignores the fourth operand"
+- ip: DW_fp_sum4
+  params: {sig_width: 10, exp_width: 5, ieee_compliance: 1}
+  file: cip_fp_fxr.v
+  old: "wire [MW-1:0] M  = {Rn[AW-1 -: MW-1], |Rn[AW-MW:0]};"
+  new: "wire [MW-1:0] M  = {Rn[AW-1 -: MW-1], Rn[AW-MW]};"
+  what: "accumulator bits below the round bit not jammed into sticky"
+- ip: DW_fp_dp3
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1}
+  file: DW_fp_dp3.v
+  old: "wire nan_o = anan | zi | (pinf & ninf);"
+  new: "wire nan_o = anan | zi;"
+  what: "+inf and -inf products do not give NaN"
+- ip: DW_fp_dp4
+  params: {sig_width: 2, exp_width: 3, ieee_compliance: 1}
+  file: DW_fp_dp4.v
+  old: "wire zi3 = (i_g & z_h) | (z_g & i_h);"
+  new: "wire zi3 = (i_g & z_h);"
+  what: "0 * inf in the fourth product not detected when the zero is g"
+- ip: DW_fp_dp4
+  params: {sig_width: 10, exp_width: 5, ieee_compliance: 1}
+  file: DW_fp_dp4.v
+  old: "localparam integer AW = TW + 2;"
+  new: "localparam integer AW = TW + 1;"
+  what: "accumulator one carry bit short for four products"
+- ip: DW_fp_square
+  params: {sig_width: 10, exp_width: 5, ieee_compliance: 1}
+  file: DW_fp_square.v
+  old: "wire [2*P-1:0] sn  = top ? sq : {sq[2*P-2:0], 1'b0};"
+  new: "wire [2*P-1:0] sn  = top ? sq : {sq[2*P-2:0], 1'b1};"
+  what: "spurious sticky bit when the square needs a normalizing shift"
+- ip: DW_fp_invsqrt
+  params: {sig_width: 10, exp_width: 5, ieee_compliance: 1}
+  file: DW_fp_invsqrt.v
+  old: "wire st = qst | rst;"
+  new: "wire st = rst;"
+  what: "division remainder dropped from the sticky bit"
+- ip: DW_fp_invsqrt
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1}
+  file: DW_fp_invsqrt.v
+  old: "wire [K:0]    rad = odd ? T : {1'b0, T[K:1]};"
+  new: "wire [K:0]    rad = odd ? {1'b0, T[K:1]} : T;"
+  what: "odd/even exponent compensation swapped"
+- ip: DW_fp_div_seq
+  params: {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 3, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 1, internal_reg: 0}
+  file: DW_fp_div_seq.v
+  old: "wire [CW-1:0] cnt_d = start ? ((early_start != 0) ? SC - 1'b1 : SC)"
+  new: "wire [CW-1:0] cnt_d = start ? ((early_start != 0) ? SC : SC)"
+  what: "early_start latency off by one"
+- ip: DW_fp_div_seq
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, num_cyc: 8, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1, internal_reg: 1}
+  file: DW_fp_div_seq.v
+  old: "    end else begin : g_sync\n      always @(posedge clk)\n"
+  new: "    end else begin : g_sync\n      always @(posedge clk or negedge rst_n)\n"
+  what: "rst_mode = 1 reset acts asynchronously"
+- ip: DW_fp_div_seq
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, num_cyc: 5, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0, internal_reg: 1}
+  file: DW_fp_div_seq.v
+  old: ".s(s), .E(E), .M(qn), .st(|fr), .rnd(rnd_op),"
+  new: ".s(s), .E(E), .M(qn), .st(1'b0), .rnd(rnd_op),"
+  what: "division remainder dropped from the sticky bit"
+- ip: DW_fp_div_seq
+  params: {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 4, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0, internal_reg: 1}
+  file: DW_fp_div_seq.v
+  old: "wire [W-1:0]  a_d   = start ? a : a_q;"
+  new: "wire [W-1:0]  a_d   = a;"
+  what: "input_mode = 1 operand register reloads every cycle"
+- ip: DW_fp_log2
+  params: {sig_width: 10, exp_width: 5, ieee_compliance: 1, extra_prec: 0, arch: 2}
+  file: cip_fp_log.v
+  old: "localparam integer N0   = P + 7;"
+  new: "localparam integer N0   = P - 3;"
+  what: "ten normalization steps short (near-1 results lose relative accuracy)"
+- ip: DW_fp_log2
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, extra_prec: 0, arch: 2}
+  file: cip_fp_log.v
+  old: "wire [Q+1:0] lgu  = (f0 | lgv[Q+1]) ?"
+  new: "wire [Q+1:0] lgu  = (lgv[Q+1]) ?"
+  what: "u = 1 not forced to log(u) = 0 (log2 of a power of two inexact)"
+- ip: DW_fp_sincos
+  params: {sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}
+  file: DW_fp_sincos.v
+  old: "localparam integer T    = (P + 6) / 2;"
+  new: "localparam integer T    = (P + 6) / 4;"
+  what: "pi*w used far beyond its range (the cubic term exceeds an ulp)"
+- ip: DW_fp_sincos
+  params: {sig_width: 3, exp_width: 4, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}
+  file: DW_fp_sincos.v
+  old: "wire sg    = sin_cos ? nodd : (sa ^ nodd ^ tneg);"
+  new: "wire sg    = sin_cos ? nodd : (sa ^ nodd);"
+  what: "sine sign ignores which side of the nearest integer r lies"
+- ip: DW_fp_sincos
+  params: {sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}
+  file: DW_fp_sincos.v
+  old: "localparam integer FRX  = RAD ? 2 * P + 18 : T + sig_width + 1;"
+  new: "localparam integer FRX  = RAD ? P + 8 : T + sig_width + 1;"
+  what: "radian reduction without the guard bits (arguments near multiples of pi/2 lose accuracy)"

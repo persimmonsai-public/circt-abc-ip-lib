@@ -1,0 +1,11 @@
+# Formal settings for DW_lp_pipe_mgr (flow/formal.py).
+# The four manifest configurations (1, 2, 4 and 7 stages; id widths 1-4).
+# There is no rst_mode: rst_n is always asynchronous. init_n is a free input.
+dir: lp
+tasks: [prove, cover]
+depth: 20
+configs:
+  - {stages: 4, id_width: 3}
+  - {stages: 1, id_width: 2}
+  - {stages: 2, id_width: 1}
+  - {stages: 7, id_width: 4}

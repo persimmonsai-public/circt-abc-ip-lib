@@ -1,0 +1,16 @@
+# Formal settings for DW_prod_sum_pipe (flow/formal.py).
+# The manifest's 8x8, 4-input configuration (sim_only there) did not prove
+# within 600 s (four 8x8 product equivalences in every PDR query); it is
+# replaced by a narrow one with the same class (4 inputs, stall_mode 1,
+# rst_mode 0, 2 stages). BMC of the 8x8 one did not get past step 2 in
+# 30 min with yices, bitwuzla or abc bmc3, so it stays with simulation.
+# num_stages = 1 is added (not in the manifest).
+dir: dp
+tasks: [prove, cover]
+depth: 12
+timeout: 600
+configs:
+  - {a_width: 4, b_width: 4, num_inputs: 3, sum_width: 10, num_stages: 2, stall_mode: 1, rst_mode: 1, op_iso_mode: 0}
+  - {a_width: 6, b_width: 5, num_inputs: 2, sum_width: 8, num_stages: 3, stall_mode: 0, rst_mode: 2, op_iso_mode: 0}
+  - {a_width: 3, b_width: 3, num_inputs: 4, sum_width: 8, num_stages: 2, stall_mode: 1, rst_mode: 0, op_iso_mode: 0}
+  - {a_width: 3, b_width: 4, num_inputs: 2, sum_width: 6, num_stages: 1, stall_mode: 0, rst_mode: 1, op_iso_mode: 1}

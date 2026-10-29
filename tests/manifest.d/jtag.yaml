@@ -1,0 +1,134 @@
+# JTAG family (IEEE 1149.1): TAP controllers and boundary-scan cells. See
+# doc/families/jtag.md. Reference models: tests/spec/jtag_ref.v, run by the
+# memory family's phased-stimulus hook (flow/hooks/mem.py), so tck edges
+# never coincide with input changes (the TAP has falling-edge registers).
+
+DW_tap:
+  category: jtag
+  kind: seq
+  formal: {dir: jtag, tasks: [prove, cover], depth: 40, multiclock: true}
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clock: tck
+  reset: trst_n
+  bias: {tms: 0.3, bypass_sel: 0.15, test: 0.0}
+  # variants: long scans (tms mostly 0, so Shift-DR runs past the 32 bits of
+  # the identification register; with tms 0.3 a 28-cycle run is ~5e-5) and
+  # IR scans (tms 0.45 reaches Update-IR more often: at width 4, tms 0.3
+  # updates the instruction ~27 times in 20000 cycles and never loads 0 or 2)
+  x_variants:
+    - {}
+    - {bias: {tms: 0.05, bypass_sel: 0.15, test: 0.0}}
+    - {bias: {tms: 0.45, bypass_sel: 0.15, test: 0.0}}
+  dont_care: {tdo: "!tdo_en"}
+  x_cover: [tdo_en, shift_dr, update_dr, sync_capture_en, extest, samp_load]
+  configs:
+    - {width: 2, id: 0, version: 0, part: 0, man_num: 0, sync_mode: 0, tst_mode: 1}
+    - {width: 3, id: 1, version: 5, part: 41394, man_num: 1094, sync_mode: 1, tst_mode: 0}
+    - {width: 4, id: 1, version: 15, part: 1, man_num: 0, sync_mode: 0, tst_mode: 1}
+
+DW_tap_uc:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clock: tck
+  reset: trst_n
+  bias: {tms: 0.3, bypass_sel: 0.15, device_id_sel: 0.2, user_code_sel: 0.3, ver_sel: 0.5,
+         part_num_sel: 0.5, mnfr_id_sel: 0.5, test: 0.0}
+  x_variants:   # as DW_tap: default, long scans, IR scans
+    - {}
+    - {bias: {tms: 0.05, bypass_sel: 0.15, device_id_sel: 0.2, user_code_sel: 0.3, ver_sel: 0.5,
+              part_num_sel: 0.5, mnfr_id_sel: 0.5, test: 0.0}}
+    - {bias: {tms: 0.45, bypass_sel: 0.15, device_id_sel: 0.2, user_code_sel: 0.3, ver_sel: 0.5,
+              part_num_sel: 0.5, mnfr_id_sel: 0.5, test: 0.0}}
+  x_sticky: {user_code_val: 0.01, ver: 0.01, part_num: 0.01, mnfr_id: 0.01, sentinel_val: 0.01}
+  dont_care: {tdo: "!tdo_en"}
+  x_cover: [tdo_en, shift_dr, update_dr, sync_update_dr]
+  configs:
+    - {width: 2, id: 1, idcode_opcode: 1, version: 3, part: 4660, man_num: 291, sync_mode: 0, tst_mode: 1}
+    - {width: 3, id: 1, idcode_opcode: 6, version: 0, part: 0, man_num: 0, sync_mode: 1, tst_mode: 0}
+    - {width: 4, id: 0, idcode_opcode: 2, version: 0, part: 0, man_num: 0, sync_mode: 0, tst_mode: 1}
+
+# ---- boundary-scan cells (IEEE 1149.1 BC_n); two clocks, no reset
+
+DW_bc_1:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clocks: {capture_clk: 5, update_clk: 7}
+  bias: {capture_en: 0.3, shift_dr: 0.5, update_en: 0.5}
+  configs: [{}]
+
+DW_bc_2:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clocks: {capture_clk: 5, update_clk: 7}
+  bias: {capture_en: 0.3, shift_dr: 0.5, update_en: 0.5}
+  configs: [{}]
+
+DW_bc_3:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clock: capture_clk
+  bias: {capture_en: 0.3, shift_dr: 0.5}
+  configs: [{}]
+
+DW_bc_4:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clock: capture_clk
+  bias: {capture_en: 0.3, shift_dr: 0.5}
+  configs: [{}]
+
+DW_bc_5:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clocks: {capture_clk: 5, update_clk: 7}
+  bias: {capture_en: 0.3, shift_dr: 0.5, update_en: 0.5}
+  configs: [{}]
+
+DW_bc_7:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clocks: {capture_clk: 5, update_clk: 7}
+  bias: {capture_en: 0.3, shift_dr: 0.5, update_en: 0.5}
+  configs: [{}]
+
+DW_bc_8:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clocks: {capture_clk: 5, update_clk: 7}
+  bias: {capture_en: 0.3, shift_dr: 0.5, update_en: 0.5}
+  configs: [{}]
+
+DW_bc_9:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clocks: {capture_clk: 5, update_clk: 7}
+  bias: {capture_en: 0.3, shift_dr: 0.5, update_en: 0.5}
+  configs: [{}]
+
+DW_bc_10:
+  category: jtag
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [jtag_ref.v]
+  clocks: {capture_clk: 5, update_clk: 7}
+  bias: {capture_en: 0.3, shift_dr: 0.5, update_en: 0.5}
+  configs: [{}]

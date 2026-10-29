@@ -1,0 +1,225 @@
+# DW_fp_* (floating point). Spec check: flow/hooks/fp.py (exhaustive
+# simulation against tests/fp/fpref.py on the tiny formats, >= 60k directed +
+# random vectors on fp16 / bfloat16 / fp32). Formats: sig 2/exp 3, sig 3/exp 4,
+# fp16 (10, 5), bfloat16 (7, 8), fp32 (23, 8). sim_only: the netlist check
+# uses gate-level simulation (SAT does not finish on these datapaths).
+
+DW_fp_add:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 20000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 0}]
+  sim_only: [{sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_sub:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 20000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_addsub:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 20000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_mult:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 0}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_div:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_recip:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_sqrt:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_mac:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_cmp:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 20000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_flt2i:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 20000
+  configs: [{sig_width: 2, exp_width: 3, isize: 5, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, isize: 8, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, isize: 16, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, isize: 16, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, isize: 32, ieee_compliance: 1}]
+  sim_only: [{sig_width: 23, exp_width: 8, isize: 32, ieee_compliance: 1}]
+
+DW_fp_i2flt:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 20000
+  configs: [{sig_width: 2, exp_width: 3, isize: 8, isign: 1}, {sig_width: 3, exp_width: 4, isize: 8, isign: 0}, {sig_width: 10, exp_width: 5, isize: 16, isign: 1}, {sig_width: 7, exp_width: 8, isize: 16, isign: 0}, {sig_width: 23, exp_width: 8, isize: 32, isign: 1}]
+  sim_only: [{sig_width: 23, exp_width: 8, isize: 32, isign: 1}]
+
+DW_fp_dp2:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_sum3:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_exp2:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 3000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+# Logarithms: faithful contract (fpref.log_check); random vectors are
+# concentrated within a few ulps of 1 and of powers of two.
+DW_fp_log2:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 3000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1, extra_prec: 0, arch: 2}, {sig_width: 3, exp_width: 4, ieee_compliance: 1, extra_prec: 0, arch: 2}, {sig_width: 10, exp_width: 5, ieee_compliance: 1, extra_prec: 0, arch: 2}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, extra_prec: 0, arch: 2}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, extra_prec: 0, arch: 2}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1, extra_prec: 0, arch: 2}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, extra_prec: 0, arch: 2}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, extra_prec: 0, arch: 2}]
+
+DW_fp_ln:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 3000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1, extra_prec: 0, arch: 0}, {sig_width: 3, exp_width: 4, ieee_compliance: 1, extra_prec: 0, arch: 0}, {sig_width: 10, exp_width: 5, ieee_compliance: 1, extra_prec: 0, arch: 0}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, extra_prec: 0, arch: 0}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, extra_prec: 0, arch: 0}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1, extra_prec: 0, arch: 0}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, extra_prec: 0, arch: 0}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, extra_prec: 0, arch: 0}]
+
+# sin/cos(pi a): faithful contract (fpref.sincos_pi_check); random vectors
+# concentrated near multiples of 1/2 and at tiny a; for pi_multiple = 0
+# (radians, fpref.sincos_rad_check) also at the inputs closest to multiples
+# of pi/2 (fp.hard_radians, from continued fractions).
+DW_fp_sincos:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 3000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1},
+            {sig_width: 2, exp_width: 3, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1},
+             {sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}]
+
+DW_fp_exp:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 3000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+# Fused multi-term sums / dot products: exact full-range fixed-point
+# accumulation (doc/families/fp.md). Directed vectors are sampled from the
+# special-value cross product; a sixth of all vectors are structured exact
+# and near cancellations (flow/hooks/fp.py cancel_vectors).
+DW_fp_sum4:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_dp3:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_dp4:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 3000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_square:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+DW_fp_invsqrt:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 5000
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1}]
+
+# Multi-cycle divider. Spec: flow/hooks/fp.py seq_check drives the clocked
+# protocol (aborts, idle gaps, pin changes, reset pulses) and compares every
+# completed result with fpref.div; every (a, b, rnd) on (2, 3) and (3, 4).
+# Netlist: the standard sequential path (equiv_induct / BOUNDED + gate sim).
+# Every register is reset, so no output needs masking in the gate sim.
+DW_fp_div_seq:
+  category: fp
+  kind: seq
+  clock: clk
+  reset: rst_n
+  bias: {start: 0.15}
+  spec_hook: "fp:seq_check"
+  configs:
+    - {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 4, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0, internal_reg: 1}
+    - {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 3, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 1, internal_reg: 0}
+    - {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 7, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0, internal_reg: 1}
+    - {sig_width: 3, exp_width: 4, ieee_compliance: 1, num_cyc: 5, rst_mode: 0, input_mode: 0, output_mode: 1, early_start: 0, internal_reg: 1}
+    - {sig_width: 3, exp_width: 4, ieee_compliance: 1, num_cyc: 8, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1, internal_reg: 1}
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, num_cyc: 6, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1, internal_reg: 1}
+    - {sig_width: 23, exp_width: 8, ieee_compliance: 1, num_cyc: 9, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0, internal_reg: 1}
+  sim_only:
+    - {sig_width: 10, exp_width: 5, ieee_compliance: 1, num_cyc: 6, rst_mode: 1, input_mode: 1, output_mode: 0, early_start: 1, internal_reg: 1}
+    - {sig_width: 23, exp_width: 8, ieee_compliance: 1, num_cyc: 9, rst_mode: 0, input_mode: 1, output_mode: 1, early_start: 0, internal_reg: 1}

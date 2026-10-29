@@ -1,0 +1,22 @@
+# Formal settings for DW_piped_mac (flow/formal.py).
+# Three manifest configurations (pipe_reg popcount 2, 3, 1; no_pm 0 and 1;
+# tc 0 and 1) plus three narrow ones: popcount 0 with no_pm = 0 (in place of
+# the 8 x 8 / 16 manifest configuration: there abc pdr did not close the
+# accumulation check, a multiplier equivalence, within 600 s), popcount 0
+# with no_pm = 1 (op_iso_mode = 1), and popcount 1 with no_pm = 0 and an
+# accumulator narrower than the product. The 16 x 16 / 40 manifest
+# configuration is sim_only. rst_n is always asynchronous; init_n is free.
+# The 8 x 8 / 16 manifest configuration itself is proven by k-induction
+# (smtbmc yices, k = 4), which closes at pipe_reg = 0 where no stall can
+# last arbitrarily long.
+dir: lp
+tasks: [prove, cover]
+depth: 20
+configs:
+  - {a_width: 8, b_width: 8, acc_width: 16, tc: 0, pipe_reg: 0, id_width: 1, no_pm: 0, op_iso_mode: 0, formal: {engine: smtbmc yices, k: 4}}
+  - {a_width: 6, b_width: 6, acc_width: 13, tc: 0, pipe_reg: 0, id_width: 1, no_pm: 0, op_iso_mode: 0}
+  - {a_width: 6, b_width: 5, acc_width: 14, tc: 1, pipe_reg: 3, id_width: 2, no_pm: 0, op_iso_mode: 0}
+  - {a_width: 4, b_width: 7, acc_width: 11, tc: 1, pipe_reg: 7, id_width: 3, no_pm: 0, op_iso_mode: 0}
+  - {a_width: 5, b_width: 5, acc_width: 12, tc: 0, pipe_reg: 4, id_width: 2, no_pm: 1, op_iso_mode: 0}
+  - {a_width: 3, b_width: 3, acc_width: 6, tc: 1, pipe_reg: 0, id_width: 1, no_pm: 1, op_iso_mode: 1}
+  - {a_width: 3, b_width: 4, acc_width: 6, tc: 1, pipe_reg: 2, id_width: 2, no_pm: 0, op_iso_mode: 0}

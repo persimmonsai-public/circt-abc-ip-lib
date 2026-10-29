@@ -1,0 +1,8 @@
+# Formal settings for DW02_mult_4_stage (flow/formal.py): the manifest
+# configurations (no reset, no enable, so the only class is the stage count).
+dir: dp
+tasks: [prove, cover]
+depth: 12
+timeout: 900
+configs:
+  - {A_width: 8, B_width: 8}

@@ -1,0 +1,67 @@
+# Filter family: FIR and IIR filters. See doc/families/filt.md. Reference
+# models: tests/spec/filt_ref.v, run by the memory family's phased hook
+# (flow/hooks/mem.py) for its sticky inputs: tc and the coefficients hold
+# for random stretches, as they would in use.
+
+DW_fir:
+  category: filt
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [filt_ref.v]
+  clock: clk
+  reset: rst_n
+  bias: {coef_shift_en: 0.2}
+  x_sticky: {tc: 0.01, init_acc_val: 0.05}
+  configs:
+    - {data_in_width: 8, coef_width: 8, data_out_width: 18, order: 6}
+    - {data_in_width: 4, coef_width: 5, data_out_width: 9, order: 2}
+    - {data_in_width: 6, coef_width: 3, data_out_width: 14, order: 9}
+  sim_only:
+    - {data_in_width: 8, coef_width: 8, data_out_width: 18, order: 6}
+    - {data_in_width: 6, coef_width: 3, data_out_width: 14, order: 9}
+
+DW_fir_seq:
+  category: filt
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [filt_ref.v]
+  clock: clk
+  reset: rst_n
+  bias: {coef_shift_en: 0.05, run: 0.3}
+  x_sticky: {tc: 0.003, init_acc_val: 0.05}
+  x_cover: [hold, start]
+  configs:
+    - {data_in_width: 8, coef_width: 8, data_out_width: 18, order: 6}
+    - {data_in_width: 4, coef_width: 5, data_out_width: 9, order: 2}
+    - {data_in_width: 5, coef_width: 4, data_out_width: 12, order: 7}
+
+# Biquads: coefficients sticky (DW_iir_dc), small widths so the clamps act.
+DW_iir_dc:
+  category: filt
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [filt_ref.v]
+  clock: clk
+  reset: rst_n
+  bias: {init_n: 0.995, enable: 0.8}
+  x_sticky: {A1_coef: 0.003, A2_coef: 0.003, B0_coef: 0.003, B1_coef: 0.003, B2_coef: 0.003}
+  x_cover: [saturation]
+  configs:
+    - {data_in_width: 8, data_out_width: 16, frac_data_out_width: 4, feedback_width: 12, max_coef_width: 8, frac_coef_width: 4, saturation_mode: 0, out_reg: 1}
+    - {data_in_width: 4, data_out_width: 6, frac_data_out_width: 2, feedback_width: 6, max_coef_width: 5, frac_coef_width: 3, saturation_mode: 1, out_reg: 0}
+    - {data_in_width: 6, data_out_width: 8, frac_data_out_width: 0, feedback_width: 9, max_coef_width: 4, frac_coef_width: 2, saturation_mode: 0, out_reg: 0}
+  sim_only:
+    - {data_in_width: 8, data_out_width: 16, frac_data_out_width: 4, feedback_width: 12, max_coef_width: 8, frac_coef_width: 4, saturation_mode: 0, out_reg: 1}
+
+DW_iir_sc:
+  category: filt
+  kind: seq
+  spec_hook: "mem:spec"
+  spec_files: [filt_ref.v]
+  clock: clk
+  reset: rst_n
+  bias: {init_n: 0.995, enable: 0.8}
+  x_cover: [saturation]
+  configs:
+    - {data_in_width: 4, data_out_width: 6, frac_data_out_width: 0, feedback_width: 8, max_coef_width: 4, frac_coef_width: 0, saturation_mode: 1, out_reg: 1, A1_coef: -2, A2_coef: 3, B0_coef: 5, B1_coef: -6, B2_coef: -2}
+    - {data_in_width: 6, data_out_width: 10, frac_data_out_width: 3, feedback_width: 10, max_coef_width: 6, frac_coef_width: 4, saturation_mode: 0, out_reg: 0, A1_coef: 20, A2_coef: -9, B0_coef: 4, B1_coef: 8, B2_coef: 4}
