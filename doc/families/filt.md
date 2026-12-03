@@ -52,7 +52,7 @@ this library's.
 
 ## Verification
 
-Not yet regressed. `filt_ref.v` keeps samples and coefficients in arrays
+Regressed 2026-10-28 (results on each block's page). `filt_ref.v` keeps samples and coefficients in arrays
 and sums in wide signed integers; DW_fir_seq's model computes its whole
 sum when its cycle count runs out (and marks the result undefined if tc or
 the coefficients moved meanwhile); the biquad model works in 128-bit

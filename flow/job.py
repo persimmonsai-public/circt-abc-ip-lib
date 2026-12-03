@@ -25,7 +25,7 @@ sys.path.insert(0, str(HERE))
 import equiv  # noqa: E402
 import tb  # noqa: E402
 from manifest import (clocks, entry, is_sim_only, resets, rtl_files,  # noqa: E402
-                      spec_files)
+                      sim_timeout, spec_files)
 from run_ip import LIBROOT, YOSYS, is_public_lib, resolve_lib, synthesize  # noqa: E402
 
 # regress.py --out sets CIP_CELL_CACHE so the cell models follow the results.
@@ -70,12 +70,12 @@ def spec_job(ip: str, params: dict, out: Path) -> dict:
                 pass
         pl = tb.ports(chk, files, params)
         ok, txt = tb.run(tb.check_ok_tb(pl, chk, params, vectors=m.get("vectors", 4000)),
-                         files, out, "spec_tb")
+                         files, out, "spec_tb", timeout=sim_timeout(ip, 3600))
         return {"spec": "SIM_PASS" if ok else "FAIL", **({} if ok else {"detail": txt})}
     # sequential: implementation vs reference model
     pl = tb.ports(ip, rtl_files(ip), params)
     text = tb.compare_tb(pl, f"{ip}_ref", params, ip, params, **sim_kw(m))
-    ok, txt = tb.run(text, files, out, "spec_tb")
+    ok, txt = tb.run(text, files, out, "spec_tb", timeout=sim_timeout(ip, 3600))
     return {"spec": "SIM_PASS" if ok else "FAIL", **({} if ok else {"detail": txt})}
 
 
@@ -106,7 +106,7 @@ def synth_job(ip: str, params: dict, libname: str, out: Path) -> dict:
         gate = tb.renamed_netlist(netlist, ip, f"{ip}__gate", out / "gate.v")
         pl = tb.ports(ip, files, params)
         text = tb.compare_tb(pl, ip, params, f"{ip}__gate", {}, **sim_kw(m))
-        ok, txt = tb.run(text, [*files, cells, gate], out, "gate_tb")
+        ok, txt = tb.run(text, [*files, cells, gate], out, "gate_tb", timeout=sim_timeout(ip, 3600))
         res["gate_sim"] = "SIM_PASS" if ok else "FAIL"
         if not ok:
             res["detail"] = txt

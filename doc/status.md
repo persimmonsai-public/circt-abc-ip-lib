@@ -1,4 +1,4 @@
-# Status (2026-10-27)
+# Status (2026-12-03)
 
 ## Contents
 
@@ -8,14 +8,10 @@
   and 16 native implementations for ChipWare-only interfaces. (The
   earlier "107 generated + 10 native" was a miscount of the same 117
   files: `gen_cw.py` wrote 105 wrappers, and 12 were native.)
-- **Not yet regressed:** 43 DesignWare blocks and 29 ChipWare blocks (25
-  wrappers, 4 native) added after the run below. Each has RTL, a
-  reference model or checker, manifest configurations, planted-bug
-  controls and a family-page entry, and elaborates cleanly in Icarus,
-  Verilator and circt-verilog at every manifest configuration; none has
-  been through `flow/regress.py` or `flow/controls.py`. They are listed
-  under "Added since that run" (or "Not yet regressed") on each family
-  page.
+- **Every block is regressed** (the 2026-10-28 run below), including
+  the 43 DesignWare and 29 ChipWare blocks added on 2026-10-27. The
+  planted-bug controls of those additions have not all been run through
+  `flow/controls.py` yet; each block's page says which.
 
 | family | blocks | page |
 |---|---|---|
@@ -43,7 +39,44 @@
 See `flow/formal.py` and each block's IP page. Run with the formal container:
 `tools/formal/run.sh python3 flow/formal.py <NAME>`.
 
-## Regression (before the additions above)
+## Regression (2026-10-28)
+
+`flow/regress.py` over every manifest entry and ChipWare wrapper: 2,058
+jobs, all passing. 642 configurations each get a spec check, and
+synthesis plus a netlist check on SKY130 HD and on Nangate45.
+
+| check | count | meaning |
+|---|---|---|
+| spec PROVEN | 286 | SAT proof over all inputs, or exhaustive enumeration |
+| spec SIM_PASS | 356 | simulation against an independent reference model or vector set |
+| netlist PASS | 790 | complete formal equivalence of the netlist with the RTL |
+| netlist BOUNDED(8) + sim | 358 | sequential: 8-cycle bounded proof from reset, plus gate-level simulation |
+| netlist SKIPPED + sim | 201 | `sim_only` configurations: gate-level simulation |
+| netlist TIMEOUT + sim | 58 | the SAT check did not finish; gate-level simulation passes |
+| gate-level simulation in Verilator | 9 | over Icarus's 1 h limit (fp32 `DW_fp_sincos`, `DW_fp_log2`, `DW_fp_dp3`, fp16 `DW_fp_sincos` in radians, the default `CW_sincos` and `CW_fp_sincos`); the same testbench passes in Verilator in seconds |
+
+The run also covered `DW_ram_r_w_2c_dff`, removed the next day (its
+`mem_mode` encoding is not public); its jobs are not counted here.
+
+## CW_fp_sincos at binary32 (2026-12-03)
+
+Until now `CW_fp_sincos` was run only as a ChipWare wrapper smoke job, at
+its table default (sig_width 33, exp_width 6). It now has its own
+manifest entry, checked with `DW_fp_sincos`'s accuracy contract, at eight
+configurations: (2, 3) and (3, 4) and fp16 with the argument in half
+turns, (2, 3) in radians, binary32 in both argument modes and with
+`ieee_compliance` 0, and the default (33, 6).
+
+- Spec check: passes at all eight (exhaustive, PROVEN, up to fp16;
+  60,000 directed and random vectors at binary32 and (33, 6), now
+  simulated in Verilator in seconds each).
+- Netlist check: passes on both libraries at (2, 3) in both argument
+  modes, (3, 4) and fp16. The binary32 and (33, 6) netlist checks were
+  still running at this release. The wrapper only passes its parameters
+  to `DW_fp_sincos`, whose binary32 netlists passed on both libraries in
+  the 2026-10-28 run.
+
+## Regression (2026-10-27, before the blocks added that day)
 
 `flow/regress.py -j 28` passed all 1559 jobs. The jobs cover 141
 manifest entries at 484 configurations, each on SKY130 HD and Nangate45,

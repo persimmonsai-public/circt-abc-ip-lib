@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_ram_2r_2w_s_dff.v` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_ram_2r_2w_s_dff_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 A flip-flop register file of 2^`addr_width` words of `width` bits with two
@@ -59,9 +59,9 @@ chisel-chipware tables, so it has no ChipWare wrapper.
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| width=8, addr_width=3, rst_mode=0 | not yet regressed | not yet regressed | — |
-| width=5, addr_width=1, rst_mode=1 | not yet regressed | not yet regressed | — |
-| width=16, addr_width=4, rst_mode=0 | not yet regressed | not yet regressed | — |
+| width=8, addr_width=3, rst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 337 / 3748.6 um² |
+| width=5, addr_width=1, rst_mode=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 63 / 553.0 um² |
+| width=16, addr_width=4, rst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 1469 / 13800.7 um² |
 
 - Planted bugs (`tests/controls.d/mem.yaml`, not yet run through `flow/controls.py`): in `DW_ram_2r_2w_s_dff.v`, the collision mux is changed so port 2 wins a same-address write (config width=8, addr_width=3, rst_mode=0).
 

@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_bc_9.v` (self-contained; no internal helpers) |
 | ChipWare | [CW_bc_9](CW_bc_9.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_bc_9_inst.v (port descriptions from the chisel-chipware table `chipware/src/CW_bc_9.scala`) |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -55,7 +55,7 @@ None. The module has no parameters.
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| default (no parameters) | not yet regressed | not yet regressed | not yet regressed |
+| default (no parameters) | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 9 / 92.6 um² |
 
 - Planted bug (`tests/controls.d/jtag.yaml`), file `DW_bc_9.v`: `assign data_out = mode2 ? upd : output_data;` → `mode1 ? ...` — "output mux on mode1 instead of mode2". The spec check must fail.
 

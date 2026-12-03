@@ -207,7 +207,7 @@ quadrant points exact.
 
 ## Verification
 
-`DW_sincos` (added after the run below, not yet regressed): the same hook
+`DW_sincos` (added after the run below, regressed 2026-10-28): the same hook
 with the input vector {SIN_COS, A}; the exact reference
 `fxpref.sincos_floor` computes sin/cos by Taylor series in `decimal` (π
 by Machin's formula) and certifies floor(E) like the other functions.

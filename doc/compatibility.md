@@ -103,6 +103,12 @@ Each family page gives the reasons in detail.
   `DW_mult_n_stage`.
 - **Floating point:** `DW_lp_fp_multifunc` (see fixed point); a flush-to-zero
   `ieee_compliance = 0` mode (accepted, behaves like 1).
+- **ChipWare names with no chisel-chipware table:** `CW_fp_invsqrt`,
+  `CW_fp_square`, `CW_fp_sum3`, `CW_fp_sum4`, `CW_fp_dp2/3/4`. Checked
+  2026-12-03 at chisel-chipware `d22243ff4` (2023-10-19, its latest
+  commit). Use the DesignWare block: `DW_fp_invsqrt` has the same ports
+  (`a`, `rnd`, `z`, `status`); see its page for the NaN and `status`
+  behaviour, which is this library's own.
 - **Fixed point:** `DW_lp_multifunc` (needs the function-select encoding
   from a public source).
 - **Memories / CDC:**

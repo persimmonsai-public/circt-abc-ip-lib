@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_fp_ln.v` plus `cip_fp_log`, `cip_fp_dec`, `cip_fp_norm`, `cip_fp_lzc`, `cip_fx_ctab`, `cip_fx_l2e`, `cip_fp_fxr`, `cip_fp_rnd`, `cip_fp_rsh` |
 | ChipWare | [CW_fp_ln](CW_fp_ln.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_ln_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -79,15 +79,15 @@ The datapath is shared with `DW_fp_log2` in `cip_fp_log` (KIND = 1).
   (every input; the input space is at most 2.2 M vectors); fp32 gets
   60,000 directed + random vectors.
 - Manifest configurations (manifest `vectors: 3000` is the gate-level
-  simulation count), not yet regressed:
+  simulation count), regressed 2026-10-28:
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| sig_width=2, exp_width=3, ieee_compliance=1, extra_prec=0, arch=0 | not yet regressed | not yet regressed | — |
-| sig_width=3, exp_width=4, ieee_compliance=1, extra_prec=0, arch=0 | not yet regressed | not yet regressed | — |
-| sig_width=10, exp_width=5, ieee_compliance=1, extra_prec=0, arch=0 | not yet regressed | not yet regressed (sim_only) | — |
-| sig_width=7, exp_width=8, ieee_compliance=1, extra_prec=0, arch=0 | not yet regressed | not yet regressed (sim_only) | — |
-| sig_width=23, exp_width=8, ieee_compliance=1, extra_prec=0, arch=0 | not yet regressed | not yet regressed (sim_only) | — |
+| sig_width=2, exp_width=3, ieee_compliance=1, extra_prec=0, arch=0 | PROVEN | PASS / PASS | 1840 / 13265.2 um² |
+| sig_width=3, exp_width=4, ieee_compliance=1, extra_prec=0, arch=0 | PROVEN | PASS / PASS | 2634 / 17543.1 um² |
+| sig_width=10, exp_width=5, ieee_compliance=1, extra_prec=0, arch=0 | PROVEN | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 8206 / 53219.8 um² |
+| sig_width=7, exp_width=8, ieee_compliance=1, extra_prec=0, arch=0 | PROVEN | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 6036 / 38479.4 um² |
+| sig_width=23, exp_width=8, ieee_compliance=1, extra_prec=0, arch=0 | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 26093 / 164963.2 um² |
 
 - Planted bugs (`tests/controls.d/fp.yaml`): none name `DW_fp_ln`. The two
   `cip_fp_log.v` bugs (ten normalization steps short; u = 1 not forced to

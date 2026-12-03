@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_lp_pipe_mgr.v`, `rtl/dw/cip_lp_pipe.v` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_lp_pipe_mgr_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -59,16 +59,16 @@ Tracks which of `stages` datapath pipeline registers hold valid data and generat
 - Spec: random simulation, cycle by cycle, against the reference model `DW_lp_pipe_mgr_ref` in `tests/spec/lp_ref.v` (the default sequential check: no `spec_hook`; procedural backward scans over per-stage arrays, written differently from the RTL).
 - Manifest stimulus bias: `init_n` 0.98, `launch` 0.6, `accept_n` 0.35.
 - Netlist: sequential equivalence (`equiv_make`/`equiv_simple`/`equiv_induct`) of the sky130hd and nangate45 netlists with the RTL; `sim_only` configurations skip the SAT proof (doc/flow.md).
-- Results: not yet regressed; the family page states all lp blocks elaborate cleanly in Icarus, Verilator and circt-verilog.
+- Results, 2026-10-28 run: the spec check passes (SIM_PASS) at all four configurations. The netlist check is PASS at stages=1, id_width=2, and BOUNDED(8) plus gate-level SIM_PASS at stages=2/4/7 (id_width 1/3/4), on both libraries. sky130hd cells: 11, 18, 57, 106 at stages 1, 2, 4, 7.
 
 Manifest configurations (none has been through the regression yet; results/summary.md has no rows for this block):
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| stages=4, id_width=3 | not yet regressed | not yet regressed | — |
-| stages=1, id_width=2 | not yet regressed | not yet regressed | — |
-| stages=2, id_width=1 | not yet regressed | not yet regressed | — |
-| stages=7, id_width=4 | not yet regressed | not yet regressed | — |
+| stages=4, id_width=3 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 57 / 688.2 um² |
+| stages=1, id_width=2 | SIM_PASS | PASS / PASS | 11 / 131.4 um² |
+| stages=2, id_width=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 18 / 187.7 um² |
+| stages=7, id_width=4 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 106 / 1490.2 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses:
 

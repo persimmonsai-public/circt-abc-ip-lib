@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_lp_piped_div.v`, `rtl/dw/DW_div.v`, `rtl/dw/cip_lp_piped.v`, `rtl/dw/cip_lp_pipe.v`, `rtl/dw/DW_pl_reg.v` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_lp_piped_div_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -73,10 +73,10 @@ Manifest configurations (none has been through the regression yet; results/summa
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| a_width=8, b_width=8, id_width=4, in_reg=0, stages=3, out_reg=0, tc_mode=0, rst_mode=0, rem_mode=1, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=8, b_width=4, id_width=2, in_reg=1, stages=2, out_reg=0, tc_mode=1, rst_mode=1, rem_mode=0, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=4, b_width=2, id_width=4, in_reg=0, stages=1, out_reg=0, tc_mode=1, rst_mode=0, rem_mode=1, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=16, b_width=8, id_width=3, in_reg=0, stages=2, out_reg=1, tc_mode=1, rst_mode=0, rem_mode=1, op_iso_mode=0 (`sim_only`) | not yet regressed | not yet regressed | — |
+| a_width=8, b_width=8, id_width=4, in_reg=0, stages=3, out_reg=0, tc_mode=0, rst_mode=0, rem_mode=1, op_iso_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 266 / 2723.9 um² |
+| a_width=8, b_width=4, id_width=2, in_reg=1, stages=2, out_reg=0, tc_mode=1, rst_mode=1, rem_mode=0, op_iso_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 254 / 2044.5 um² |
+| a_width=4, b_width=2, id_width=4, in_reg=0, stages=1, out_reg=0, tc_mode=1, rst_mode=0, rem_mode=1, op_iso_mode=0 | SIM_PASS | PASS / PASS | 31 / 180.2 um² |
+| a_width=16, b_width=8, id_width=3, in_reg=0, stages=2, out_reg=1, tc_mode=1, rst_mode=0, rem_mode=1, op_iso_mode=0 (`sim_only`) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 717 / 6063.3 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses (rows naming another block run on that block, not on this one):
 

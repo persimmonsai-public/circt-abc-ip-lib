@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_lp_piped_prod_sum.v`, `rtl/dw/DW02_prod_sum.v`, `rtl/dw/cip_lp_piped.v`, `rtl/dw/cip_lp_pipe.v`, `rtl/dw/DW_pl_reg.v`, `rtl/dw/DW02_mult.v` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_lp_piped_prod_sum_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -72,10 +72,10 @@ Manifest configurations (none has been through the regression yet; results/summa
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| a_width=4, b_width=4, num_inputs=3, sum_width=10, id_width=4, in_reg=0, stages=3, out_reg=0, tc_mode=0, rst_mode=0, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=5, b_width=6, num_inputs=2, sum_width=9, id_width=2, in_reg=1, stages=2, out_reg=1, tc_mode=1, rst_mode=1, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=3, b_width=3, num_inputs=4, sum_width=8, id_width=1, in_reg=0, stages=1, out_reg=0, tc_mode=1, rst_mode=0, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=8, b_width=8, num_inputs=2, sum_width=17, id_width=8, in_reg=0, stages=3, out_reg=0, tc_mode=1, rst_mode=0, op_iso_mode=0 (`sim_only`) | not yet regressed | not yet regressed | — |
+| a_width=4, b_width=4, num_inputs=3, sum_width=10, id_width=4, in_reg=0, stages=3, out_reg=0, tc_mode=0, rst_mode=0, op_iso_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 359 / 2880.3 um² |
+| a_width=5, b_width=6, num_inputs=2, sum_width=9, id_width=2, in_reg=1, stages=2, out_reg=1, tc_mode=1, rst_mode=1, op_iso_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 402 / 3254.4 um² |
+| a_width=3, b_width=3, num_inputs=4, sum_width=8, id_width=1, in_reg=0, stages=1, out_reg=0, tc_mode=1, rst_mode=0, op_iso_mode=0 | SIM_PASS | PASS / PASS | 201 / 1226.2 um² |
+| a_width=8, b_width=8, num_inputs=2, sum_width=17, id_width=8, in_reg=0, stages=3, out_reg=0, tc_mode=1, rst_mode=0, op_iso_mode=0 (`sim_only`) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 990 / 8386.8 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses (rows naming another block run on that block, not on this one):
 

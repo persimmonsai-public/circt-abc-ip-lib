@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_asymdata_inbuf.v` |
 | ChipWare | [CW_asymdata_inbuf](CW_asymdata_inbuf.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_asymdata_inbuf_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -72,10 +72,10 @@ All of the following is library-defined (no datasheet was used; `tests/spec/mem_
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| in_width=8, out_width=16, err_mode=0, byte_order=0, flush_value=0 | not yet regressed | not yet regressed | — |
-| in_width=4, out_width=16, err_mode=0, byte_order=1, flush_value=1 | not yet regressed | not yet regressed | — |
-| in_width=3, out_width=9, err_mode=0, byte_order=0, flush_value=1 | not yet regressed | not yet regressed | — |
-| in_width=5, out_width=5, err_mode=0, byte_order=0, flush_value=0 | not yet regressed | not yet regressed | — |
+| in_width=8, out_width=16, err_mode=0, byte_order=0, flush_value=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 60 / 744.5 um² |
+| in_width=4, out_width=16, err_mode=0, byte_order=1, flush_value=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 84 / 878.3 um² |
+| in_width=3, out_width=9, err_mode=0, byte_order=0, flush_value=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 49 / 561.8 um² |
+| in_width=5, out_width=5, err_mode=0, byte_order=0, flush_value=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 4 / 38.8 um² |
 
 - Planted bugs (`tests/controls.d/mem.yaml`): "flush_value ignored (flushed subwords always 0)" in `DW_asymdata_inbuf.v`, run on in_width=4, out_width=16, byte_order=1, flush_value=1. Not yet run through `flow/controls.py`.
 

@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_data_qsync_lh.v` plus `cip_qsync` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_data_qsync_lh_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -67,10 +67,10 @@ All of the following is library-defined (no datasheet was used; `tests/spec/mem_
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| width=8, clk_ratio=2, reg_data_s=1, reg_data_d=1, tst_mode=0 | not yet regressed | not yet regressed | — |
-| width=5, clk_ratio=3, reg_data_s=0, reg_data_d=1, tst_mode=0 | not yet regressed | not yet regressed | — |
-| width=4, clk_ratio=2, reg_data_s=1, reg_data_d=0, tst_mode=1 | not yet regressed | not yet regressed | — |
-| width=6, clk_ratio=3, reg_data_s=0, reg_data_d=0, tst_mode=0 | not yet regressed | not yet regressed | — |
+| width=8, clk_ratio=2, reg_data_s=1, reg_data_d=1, tst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 44 / 668.1 um² |
+| width=5, clk_ratio=3, reg_data_s=0, reg_data_d=1, tst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 21 / 287.8 um² |
+| width=4, clk_ratio=2, reg_data_s=1, reg_data_d=0, tst_mode=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 18 / 255.2 um² |
+| width=6, clk_ratio=3, reg_data_s=0, reg_data_d=0, tst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 9 / 111.4 um² |
 
 - Planted bugs (`tests/controls.d/mem.yaml`), both in `cip_qsync.v`: "reg_data_d = 0 still registers data_d", run on this block (width=4, reg_data_s=1, reg_data_d=0); "send sets the toggle instead of flipping it", run on `DW_data_qsync_hl`. Not yet run through `flow/controls.py`.
 

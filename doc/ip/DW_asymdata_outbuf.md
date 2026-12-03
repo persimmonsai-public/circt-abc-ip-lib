@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_asymdata_outbuf.v` |
 | ChipWare | [CW_asymdata_outbuf](CW_asymdata_outbuf.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_asymdata_outbuf_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -67,10 +67,10 @@ All of the following is library-defined (no datasheet was used; `tests/spec/mem_
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| in_width=16, out_width=8, err_mode=0, byte_order=0 | not yet regressed | not yet regressed | — |
-| in_width=16, out_width=4, err_mode=0, byte_order=1 | not yet regressed | not yet regressed | — |
-| in_width=9, out_width=3, err_mode=0, byte_order=0 | not yet regressed | not yet regressed | — |
-| in_width=6, out_width=6, err_mode=0, byte_order=1 | not yet regressed | not yet regressed | — |
+| in_width=16, out_width=8, err_mode=0, byte_order=0 | SIM_PASS | PASS / PASS | 16 / 176.4 um² |
+| in_width=16, out_width=4, err_mode=0, byte_order=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 16 / 230.2 um² |
+| in_width=9, out_width=3, err_mode=0, byte_order=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 21 / 202.7 um² |
+| in_width=6, out_width=6, err_mode=0, byte_order=1 | SIM_PASS | PASS / PASS | 5 / 45.0 um² |
 
 - Planted bugs (`tests/controls.d/mem.yaml`): "byte_order ignored (always MSB first)" in `DW_asymdata_outbuf.v`, run on in_width=16, out_width=4, byte_order=1. Not yet run through `flow/controls.py`.
 

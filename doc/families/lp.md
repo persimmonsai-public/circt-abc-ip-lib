@@ -78,7 +78,7 @@ by `lp_ref.v`.
 
 ## Verification
 
-Not yet regressed. Every block has a reference model in `lp_ref.v`
+Regressed 2026-10-28 (results on each block's page). Every block has a reference model in `lp_ref.v`
 (procedural backward scans over per-stage arrays). The MAC and
 DW_lp_piped_\* models carry the *operands* through the stages and compute
 at the output (the RTL computes first and registers the result): with

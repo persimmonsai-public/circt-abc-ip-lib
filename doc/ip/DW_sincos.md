@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_sincos.v` plus `cip_fx_sctab` |
 | ChipWare | [CW_sincos](CW_sincos.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_sincos_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -57,12 +57,12 @@ are exact.
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| A_width=2, WAVE_width=4, arch=0, err_range=1 | not yet regressed | not yet regressed | not yet regressed |
-| A_width=6, WAVE_width=6, arch=0, err_range=1 | not yet regressed | not yet regressed | not yet regressed |
-| A_width=8, WAVE_width=10, arch=1, err_range=2 | not yet regressed | not yet regressed | not yet regressed |
-| A_width=10, WAVE_width=8, arch=0, err_range=1 | not yet regressed | not yet regressed | not yet regressed |
-| A_width=16, WAVE_width=18, arch=0, err_range=1 (sim_only) | not yet regressed | not yet regressed | not yet regressed |
-| A_width=24, WAVE_width=25, arch=0, err_range=1 (sim_only) | not yet regressed | not yet regressed | not yet regressed |
+| A_width=2, WAVE_width=4, arch=0, err_range=1 | PROVEN | PASS / PASS | 1319 / 8559.5 um² |
+| A_width=6, WAVE_width=6, arch=0, err_range=1 | PROVEN | PASS / PASS | 2394 / 15835.2 um² |
+| A_width=8, WAVE_width=10, arch=1, err_range=2 | PROVEN | PASS / PASS | 5657 / 37063.0 um² |
+| A_width=10, WAVE_width=8, arch=0, err_range=1 | PROVEN | PASS / PASS | 3922 / 25852.3 um² |
+| A_width=16, WAVE_width=18, arch=0, err_range=1 (sim_only) | PROVEN | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 14375 / 94906.0 um² |
+| A_width=24, WAVE_width=25, arch=0, err_range=1 (sim_only) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 24572 / 162492.1 um² |
 
 Planted bugs (`tests/controls.d/fxp.yaml`), file `DW_sincos.v`; the spec check must fail:
 

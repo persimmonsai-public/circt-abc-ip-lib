@@ -143,10 +143,23 @@ DW_fp_sincos:
   kind: comb
   spec_hook: fp:check
   vectors: 3000
+  sim_timeout: 21600   # binary32: the spec simulation alone takes over 2 h (60,000 vectors)
   configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1},
             {sig_width: 2, exp_width: 3, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}]
   sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 1, arch: 0, err_range: 1},
              {sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 7, exp_width: 8, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 0, arch: 0, err_range: 1}]
+
+# CW_fp_sincos: the ChipWare interface (rtl/cw/tables/fp.py) over DW_fp_sincos, checked with DW_fp_sincos's
+# accuracy contract (flow/hooks/fp.py). binary32 at both argument modes and both ieee_compliance values (ignored by the
+# core), and the table's own default (sig 33, exp 6).
+CW_fp_sincos:
+  category: fp
+  kind: comb
+  spec_hook: fp:check
+  vectors: 3000
+  sim_timeout: 21600   # binary32: the spec simulation alone takes over 2 h (60,000 vectors)
+  configs: [{sig_width: 2, exp_width: 3, ieee_compliance: 1, pi_multiple: 1}, {sig_width: 3, exp_width: 4, ieee_compliance: 1, pi_multiple: 1}, {sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 0}, {sig_width: 23, exp_width: 8, ieee_compliance: 0, pi_multiple: 1}, {sig_width: 33, exp_width: 6, ieee_compliance: 1, pi_multiple: 1}, {sig_width: 2, exp_width: 3, ieee_compliance: 1, pi_multiple: 0}]
+  sim_only: [{sig_width: 10, exp_width: 5, ieee_compliance: 1, pi_multiple: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 1}, {sig_width: 23, exp_width: 8, ieee_compliance: 1, pi_multiple: 0}, {sig_width: 23, exp_width: 8, ieee_compliance: 0, pi_multiple: 1}, {sig_width: 33, exp_width: 6, ieee_compliance: 1, pi_multiple: 1}]
 
 DW_fp_exp:
   category: fp

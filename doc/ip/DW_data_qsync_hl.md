@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_data_qsync_hl.v` plus `cip_qsync` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_data_qsync_hl_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -66,8 +66,8 @@ All of the following is library-defined (no datasheet was used; `tests/spec/mem_
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| width=8, clk_ratio=2, tst_mode=0 | not yet regressed | not yet regressed | — |
-| width=3, clk_ratio=3, tst_mode=1 | not yet regressed | not yet regressed | — |
+| width=8, clk_ratio=2, tst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 44 / 668.1 um² |
+| width=3, clk_ratio=3, tst_mode=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 24 / 330.3 um² |
 
 - Planted bugs (`tests/controls.d/mem.yaml`), both in `cip_qsync.v`: "send sets the toggle instead of flipping it (only the first send is delivered)", run on this block (width=8, clk_ratio=2); "reg_data_d = 0 still registers data_d", run on `DW_data_qsync_lh`. Not yet run through `flow/controls.py`.
 

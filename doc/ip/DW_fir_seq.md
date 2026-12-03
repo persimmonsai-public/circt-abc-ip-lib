@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_fir_seq.v`, `rtl/dw/DW02_mult.v` |
 | ChipWare | [CW_fir_seq](CW_fir_seq.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fir_seq_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -62,9 +62,9 @@ Manifest configurations (none has been through the regression yet; results/summa
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| data_in_width=8, coef_width=8, data_out_width=18, order=6 | not yet regressed | not yet regressed | — |
-| data_in_width=4, coef_width=5, data_out_width=9, order=2 | not yet regressed | not yet regressed | — |
-| data_in_width=5, coef_width=4, data_out_width=12, order=7 | not yet regressed | not yet regressed | — |
+| data_in_width=8, coef_width=8, data_out_width=18, order=6 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 892 / 8951.1 um² |
+| data_in_width=4, coef_width=5, data_out_width=9, order=2 | SIM_PASS | TIMEOUT/SIM_PASS / BOUNDED(8)/SIM_PASS | 275 / 2497.4 um² |
+| data_in_width=5, coef_width=4, data_out_width=12, order=7 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 478 / 4545.6 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses:
 

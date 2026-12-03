@@ -26,9 +26,9 @@ verified with the [`circt-abc`](https://github.com/persimmonsai-public/circt-abc
   (`gen_cw.py` plus `tables/`) that carry ChipWare's own parameter and
   port names, and 16 native implementations where ChipWare's interface
   has no DesignWare equivalent.
-- **43 DesignWare and 29 ChipWare blocks were added after the last
-  regression run** and have only been elaboration-checked (Icarus,
-  Verilator, circt-verilog); see [doc/status.md](doc/status.md).
+- **Every block is regressed**: the 2026-10-28 run passed all 2,073 jobs
+  (spec check, synthesis and netlist check of every configuration on both
+  libraries); see [doc/status.md](doc/status.md).
 - **Verification at every configuration**, on two public standard-cell
   libraries (SKY130 HD and Nangate45):
   1. **Spec.** The RTL is checked against an independent specification.
@@ -126,6 +126,7 @@ Icarus all accept.
 | `flow/run_ip.py` | one block through circt-abc (front end + `circt_flow.stages`) |
 | `flow/equiv.py` | RTL vs. netlist formal check (Yosys SAT / equiv_induct) |
 | `flow/tb.py` | generated random-simulation testbenches (Icarus) |
+| `flow/vecsim.py` | the spec hooks' vector-file simulation: Verilator by default, Icarus per block (`spec_sim`) |
 | `flow/regress.py`, `flow/job.py` | the regression |
 | `flow/controls.py` | planted-bug negative controls |
 | `tech/` | liberty fetch + normalization (the libraries are not committed) |
@@ -144,7 +145,10 @@ See `results/summary.md` after a run; the latest run, and the circt-abc issues i
   CIRCT build, `circt-abc-opt`, Yosys and `yosys-abc`. The binaries can
   also be named one by one: `CIRCT_VERILOG`, `CIRCT_OPT`, `CIRCT_ABC_OPT`,
   `YOSYS`, `ABC_BIN`.
-- Icarus Verilog for simulation (on `PATH`, or `IVERILOG_BIN`).
+- Icarus Verilog for simulation (on `PATH`, or `IVERILOG_BIN`), and
+  Verilator for the spec checks' vector-file simulations (on `PATH`, or
+  `VERILATOR`; `flow/vecsim.py`). Without Verilator they run in Icarus,
+  much more slowly on large blocks.
 - Python 3.9+ with PyYAML. The floating-point and fixed-point spec checks also
   need NumPy.
 - The spec checks alone (`flow/regress.py --spec-only`) need no circt-abc:

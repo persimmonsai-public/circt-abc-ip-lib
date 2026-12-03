@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_asymfifo_s1_df.v` plus `DW_asymfifoctl_s1_df`, `DW_fifoctl_s1_df`, `DW_ram_r_w_s_dff` |
 | ChipWare | [CW_asymfifo_s1_df](CW_asymfifo_s1_df.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_asymfifo_s1_df_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -75,9 +75,9 @@ All of the following is library-defined (no datasheet was used; `tests/spec/mem_
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| data_in_width=8, data_out_width=16, depth=8, err_mode=1, rst_mode=1, byte_order=0 | not yet regressed | not yet regressed | — |
-| data_in_width=16, data_out_width=8, depth=6, err_mode=0, rst_mode=1, byte_order=0 | not yet regressed | not yet regressed | — |
-| data_in_width=4, data_out_width=12, depth=4, err_mode=2, rst_mode=0, byte_order=1 | not yet regressed | not yet regressed | — |
+| data_in_width=8, data_out_width=16, depth=8, err_mode=1, rst_mode=1, byte_order=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 479 / 5594.1 um² |
+| data_in_width=16, data_out_width=8, depth=6, err_mode=0, rst_mode=1, byte_order=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 335 / 3952.5 um² |
+| data_in_width=4, data_out_width=12, depth=4, err_mode=2, rst_mode=0, byte_order=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 240 / 3080.5 um² |
 
 - Planted bugs (`tests/controls.d/mem.yaml`): "level ports swapped" in `DW_asymfifoctl_s1_df.v`, run on data_in_width=8, data_out_width=16, depth=8 (not yet run through `flow/controls.py`). The `DW_fifoctl_s1_df.v` bug "almost_full threshold off by one" (run on `DW_fifo_s1_df`) also touches a file this block uses.
 

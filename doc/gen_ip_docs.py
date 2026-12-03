@@ -111,9 +111,8 @@ def index(wrappers):
         "library-defined behaviour, the implementation and the verification evidence; the "
         "family pages hold the shared rules and the sources.",
         "",
-        f"**Not yet regressed** ({n_new} blocks, marked ◇): added after the 2026-10-27 "
-        "regression run; elaboration-checked only. See [status](../status.md).",
-        "",
+        *([f"**Not yet regressed** ({n_new} blocks, marked ◇): elaboration-checked only. "
+           "See [status](../status.md).", ""] if n_new else []),
         "Adding a block: [rules](../adding-blocks.md). Generated parts of this directory "
         "(wrapper pages, this index): `python3 doc/gen_ip_docs.py`.",
         "",

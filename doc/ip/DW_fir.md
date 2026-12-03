@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_fir.v`, `rtl/dw/DW02_mult.v` |
 | ChipWare | [CW_fir](CW_fir.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fir_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -59,9 +59,9 @@ Manifest configurations (none has been through the regression yet; results/summa
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| data_in_width=8, coef_width=8, data_out_width=18, order=6 (`sim_only`) | not yet regressed | not yet regressed | — |
-| data_in_width=4, coef_width=5, data_out_width=9, order=2 | not yet regressed | not yet regressed | — |
-| data_in_width=6, coef_width=3, data_out_width=14, order=9 (`sim_only`) | not yet regressed | not yet regressed | — |
+| data_in_width=8, coef_width=8, data_out_width=18, order=6 (`sim_only`) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 3042 / 23431.2 um² |
+| data_in_width=4, coef_width=5, data_out_width=9, order=2 | SIM_PASS | TIMEOUT/SIM_PASS / TIMEOUT/SIM_PASS | 298 / 2487.4 um² |
+| data_in_width=6, coef_width=3, data_out_width=14, order=9 (`sim_only`) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 1453 / 11285.8 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses:
 

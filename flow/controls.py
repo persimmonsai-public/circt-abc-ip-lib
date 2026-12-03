@@ -89,7 +89,7 @@ def run_job(args, out, env=None):
 def formal_controls(only) -> int:
     """--formal: every planted bug of a block with a `formal:` manifest key,
     whose params are one of its formal configurations, must make
-    flow/formal.py fail at that configuration (doc/formal-plan.md). Runs in
+    flow/formal.py fail at that configuration. Runs in
     the formal container. Report: results/formal_controls/<blocks>/report.md."""
     sys.path.insert(0, str(HERE))
     import formal

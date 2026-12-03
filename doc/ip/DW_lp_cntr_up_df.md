@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_lp_cntr_up_df.v` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_lp_cntr_up_df_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -56,9 +56,9 @@ Manifest configurations (none has been through the regression yet; results/summa
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| width=3, rst_mode=0, reg_trmcnt=0 | not yet regressed | not yet regressed | — |
-| width=4, rst_mode=1, reg_trmcnt=1 | not yet regressed | not yet regressed | — |
-| width=12, rst_mode=0, reg_trmcnt=1 | not yet regressed | not yet regressed | — |
+| width=3, rst_mode=0, reg_trmcnt=0 | SIM_PASS | PASS / PASS | 20 / 181.4 um² |
+| width=4, rst_mode=1, reg_trmcnt=1 | SIM_PASS | PASS / PASS | 35 / 287.8 um² |
+| width=12, rst_mode=0, reg_trmcnt=1 | SIM_PASS | PASS / PASS | 78 / 758.2 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses:
 

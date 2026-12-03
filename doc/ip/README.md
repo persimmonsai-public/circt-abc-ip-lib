@@ -2,8 +2,6 @@
 
 One page per block: 173 DesignWare-compatible blocks, 16 native ChipWare blocks and 130 generated ChipWare wrappers. Each page gives the function, every parameter and port, the library-defined behaviour, the implementation and the verification evidence; the family pages hold the shared rules and the sources.
 
-**Not yet regressed** (46 blocks, marked ◇): added after the 2026-10-27 regression run; elaboration-checked only. See [status](../status.md).
-
 Adding a block: [rules](../adding-blocks.md). Generated parts of this directory (wrapper pages, this index): `python3 doc/gen_ip_docs.py`.
 
 ## By family
@@ -58,19 +56,19 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 
 | Block | Function | ChipWare |
 |---|---|---|
-| [CW_add_seq](CW_add_seq.md) ◇ | multi-cycle (sequential) unsigned adder with start/hold/complete handshake | none |
+| [CW_add_seq](CW_add_seq.md) | multi-cycle (sequential) unsigned adder with start/hold/complete handshake | none |
 | [CW_ashiftr](CW_ashiftr.md) | arithmetic shift right, sign fill | none |
 | [CW_binenc](CW_binenc.md) | binary encoder with error flag | none |
-| [CW_div_sat](CW_div_sat.md) ◇ | integer divider with saturated quotient | none |
+| [CW_div_sat](CW_div_sat.md) | integer divider with saturated quotient | none |
 | [CW_lshiftl](CW_lshiftl.md) | logical shift left, zero fill | none |
 | [CW_lshiftr](CW_lshiftr.md) | logical shift right, zero fill | none |
 | [CW_lzcount](CW_lzcount.md) | leading-zero counter with all-zero flag | none |
 | [CW_mult_n_stage](CW_mult_n_stage.md) | pipelined multiplier with a stage-count parameter | none |
-| [CW_multadd](CW_multadd.md) ◇ | multiply-add with separate operand and result widths | none |
+| [CW_multadd](CW_multadd.md) | multiply-add with separate operand and result widths | none |
 | [CW_rotatel](CW_rotatel.md) | rotate left | none |
 | [CW_rotater](CW_rotater.md) | rotate right | none |
 | [CW_shiftdir](CW_shiftdir.md) | three-function shifter: logical left, logical right, arithmetic right | none |
-| [CW_sub_seq](CW_sub_seq.md) ◇ | multi-cycle (sequential) unsigned subtractor with start/hold/complete handshake | none |
+| [CW_sub_seq](CW_sub_seq.md) | multi-cycle (sequential) unsigned subtractor with start/hold/complete handshake | none |
 | [DW01_binenc](DW01_binenc.md) | binary encoder: position of the least significant 1 | [CW_binenc](CW_binenc.md) (native, adds `ERR`; not a generated wrapper) |
 | [DW02_mult_2_stage](DW02_mult_2_stage.md) | 2-stage pipelined multiplier (combinational multiplier plus 1 output register) | none |
 | [DW02_mult_3_stage](DW02_mult_3_stage.md) | 3-stage pipelined multiplier (combinational multiplier plus 2 output registers) | none |
@@ -79,7 +77,7 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 | [DW02_mult_6_stage](DW02_mult_6_stage.md) | 6-stage pipelined multiplier (combinational multiplier plus 5 output registers) | none |
 | [DW02_prod_sum](DW02_prod_sum.md) | sum of products | [CW_prod_sum](CW_prod_sum.md) |
 | [DW02_prod_sum1](DW02_prod_sum1.md) | multiply and add | none |
-| [DW04_shad_reg](DW04_shad_reg.md) ◇ | system register with optional scannable shadow register | [CW_shad_reg](CW_shad_reg.md) |
+| [DW04_shad_reg](DW04_shad_reg.md) | system register with optional scannable shadow register | [CW_shad_reg](CW_shad_reg.md) |
 | [DW_addsub_dx](DW_addsub_dx.md) | duplex adder/subtractor with saturation and averaging | [CW_addsub_dx](CW_addsub_dx.md) |
 | [DW_cmp_dx](DW_cmp_dx.md) | duplex comparator | [CW_cmp_dx](CW_cmp_dx.md) |
 | [DW_decode_en](DW_decode_en.md) | binary decoder with enable | [CW_decode_en](CW_decode_en.md) |
@@ -94,7 +92,7 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 | [DW_mult_seq](DW_mult_seq.md) | sequential (multi-cycle) multiplier | [CW_mult_seq](CW_mult_seq.md) |
 | [DW_norm](DW_norm.md) | normalization of a fractional input | [CW_norm](CW_norm.md) |
 | [DW_norm_rnd](DW_norm_rnd.md) | normalization and rounding | none (no CW_norm_rnd is listed in the ChipWare tables) |
-| [DW_pl_reg](DW_pl_reg.md) ◇ | pipeline register with a per-stage enable | [CW_pl_reg](CW_pl_reg.md) |
+| [DW_pl_reg](DW_pl_reg.md) | pipeline register with a per-stage enable | [CW_pl_reg](CW_pl_reg.md) |
 | [DW_pricod](DW_pricod.md) | priority coder | [CW_pricod](CW_pricod.md) |
 | [DW_prod_sum_pipe](DW_prod_sum_pipe.md) | stallable pipelined sum of products | [CW_prod_sum_pipe](CW_prod_sum_pipe.md) |
 | [DW_rbsh](DW_rbsh.md) | barrel shifter (rotator), preferred direction right | [CW_rbsh](CW_rbsh.md) |
@@ -124,12 +122,12 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 | [DW_fp_flt2i](DW_fp_flt2i.md) | IEEE 754 float to two's complement integer converter | [CW_fp_flt2i](CW_fp_flt2i.md) |
 | [DW_fp_i2flt](DW_fp_i2flt.md) | integer to IEEE 754 float converter | [CW_fp_i2flt](CW_fp_i2flt.md) |
 | [DW_fp_invsqrt](DW_fp_invsqrt.md) | IEEE 754 reciprocal square root, z = 1 / sqrt(a) | none |
-| [DW_fp_ln](DW_fp_ln.md) ◇ | IEEE 754 natural logarithm, z = ln(a), faithfully rounded | [CW_fp_ln](CW_fp_ln.md) |
-| [DW_fp_log2](DW_fp_log2.md) ◇ | IEEE 754 base-2 logarithm, z = log2(a), faithfully rounded | [CW_fp_log2](CW_fp_log2.md) |
+| [DW_fp_ln](DW_fp_ln.md) | IEEE 754 natural logarithm, z = ln(a), faithfully rounded | [CW_fp_ln](CW_fp_ln.md) |
+| [DW_fp_log2](DW_fp_log2.md) | IEEE 754 base-2 logarithm, z = log2(a), faithfully rounded | [CW_fp_log2](CW_fp_log2.md) |
 | [DW_fp_mac](DW_fp_mac.md) | IEEE 754 fused multiply-add, z = a * b + c | [CW_fp_mac](CW_fp_mac.md) |
 | [DW_fp_mult](DW_fp_mult.md) | IEEE 754 floating-point multiplier, z = a * b | [CW_fp_mult](CW_fp_mult.md) |
 | [DW_fp_recip](DW_fp_recip.md) | IEEE 754 floating-point reciprocal, z = 1 / a | [CW_fp_recip](CW_fp_recip.md) |
-| [DW_fp_sincos](DW_fp_sincos.md) ◇ | IEEE 754 sine / cosine, faithfully rounded | [CW_fp_sincos](CW_fp_sincos.md) |
+| [DW_fp_sincos](DW_fp_sincos.md) | IEEE 754 sine / cosine, faithfully rounded | [CW_fp_sincos](CW_fp_sincos.md) |
 | [DW_fp_sqrt](DW_fp_sqrt.md) | IEEE 754 floating-point square root, z = sqrt(a) | [CW_fp_sqrt](CW_fp_sqrt.md) |
 | [DW_fp_square](DW_fp_square.md) | IEEE 754 floating-point square, z = a * a | none |
 | [DW_fp_sub](DW_fp_sub.md) | IEEE 754 floating-point subtractor, z = a - b | [CW_fp_sub](CW_fp_sub.md) |
@@ -146,7 +144,7 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 | [DW_inv_sqrt](DW_inv_sqrt.md) | fixed-point reciprocal square root b = 1/sqrt(a) with range flag | none (chisel-chipware lists no fixed-point inverse square root) |
 | [DW_ln](DW_ln.md) | fixed-point ln of a normalized input | none (chisel-chipware lists no fixed-point log2, ln or inverse square root) |
 | [DW_log2](DW_log2.md) | fixed-point log2 of a normalized input | none (chisel-chipware lists no fixed-point log2, ln or inverse square root) |
-| [DW_sincos](DW_sincos.md) ◇ | fixed-point sine / cosine | [CW_sincos](CW_sincos.md) |
+| [DW_sincos](DW_sincos.md) | fixed-point sine / cosine | [CW_sincos](CW_sincos.md) |
 
 ### Memories, FIFOs, stacks, clock-domain crossing
 
@@ -154,16 +152,16 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 
 | Block | Function | ChipWare |
 |---|---|---|
-| [DW_asymdata_inbuf](DW_asymdata_inbuf.md) ◇ | asymmetric FIFO input buffer (packs narrow pushes into one word) | [CW_asymdata_inbuf](CW_asymdata_inbuf.md) |
-| [DW_asymdata_outbuf](DW_asymdata_outbuf.md) ◇ | asymmetric FIFO output buffer (unpacks one word into narrow pops) | [CW_asymdata_outbuf](CW_asymdata_outbuf.md) |
-| [DW_asymfifo_s1_df](DW_asymfifo_s1_df.md) ◇ | single-clock asymmetric-width FIFO with dynamic flags and FF memory | [CW_asymfifo_s1_df](CW_asymfifo_s1_df.md) |
+| [DW_asymdata_inbuf](DW_asymdata_inbuf.md) | asymmetric FIFO input buffer (packs narrow pushes into one word) | [CW_asymdata_inbuf](CW_asymdata_inbuf.md) |
+| [DW_asymdata_outbuf](DW_asymdata_outbuf.md) | asymmetric FIFO output buffer (unpacks one word into narrow pops) | [CW_asymdata_outbuf](CW_asymdata_outbuf.md) |
+| [DW_asymfifo_s1_df](DW_asymfifo_s1_df.md) | single-clock asymmetric-width FIFO with dynamic flags and FF memory | [CW_asymfifo_s1_df](CW_asymfifo_s1_df.md) |
 | [DW_asymfifo_s1_sf](DW_asymfifo_s1_sf.md) | single-clock asymmetric-width FIFO with static flags and FF memory | [CW_asymfifo_s1_sf](CW_asymfifo_s1_sf.md) |
-| [DW_asymfifoctl_s1_df](DW_asymfifoctl_s1_df.md) ◇ | single-clock asymmetric-width FIFO controller, dynamic flags | [CW_asymfifoctl_s1_df](CW_asymfifoctl_s1_df.md) |
+| [DW_asymfifoctl_s1_df](DW_asymfifoctl_s1_df.md) | single-clock asymmetric-width FIFO controller, dynamic flags | [CW_asymfifoctl_s1_df](CW_asymfifoctl_s1_df.md) |
 | [DW_asymfifoctl_s1_sf](DW_asymfifoctl_s1_sf.md) | single-clock asymmetric-width FIFO controller, static flags | [CW_asymfifoctl_s1_sf](CW_asymfifoctl_s1_sf.md) |
-| [DW_data_qsync_hl](DW_data_qsync_hl.md) ◇ | quasi-synchronous data-bus transfer, fast source to slow destination | none |
-| [DW_data_qsync_lh](DW_data_qsync_lh.md) ◇ | quasi-synchronous data-bus transfer, slow source to fast destination | none |
+| [DW_data_qsync_hl](DW_data_qsync_hl.md) | quasi-synchronous data-bus transfer, fast source to slow destination | none |
+| [DW_data_qsync_lh](DW_data_qsync_lh.md) | quasi-synchronous data-bus transfer, slow source to fast destination | none |
 | [DW_data_sync](DW_data_sync.md) | data-bus synchronizer with acknowledge and optional pending word | none |
-| [DW_data_sync_1c](DW_data_sync_1c.md) ◇ | filtered single-clock data-bus synchronizer with skew measurement | [CW_data_sync_1c](CW_data_sync_1c.md) |
+| [DW_data_sync_1c](DW_data_sync_1c.md) | filtered single-clock data-bus synchronizer with skew measurement | [CW_data_sync_1c](CW_data_sync_1c.md) |
 | [DW_data_sync_na](DW_data_sync_na.md) | data-bus synchronizer without acknowledge | none |
 | [DW_fifo_s1_df](DW_fifo_s1_df.md) | single-clock FIFO with dynamic flags and FF memory | [CW_fifo_s1_df](CW_fifo_s1_df.md) |
 | [DW_fifo_s2_sf](DW_fifo_s2_sf.md) | dual-clock FIFO with static flags and FF memory | [CW_fifo_s2_sf](CW_fifo_s2_sf.md) |
@@ -173,7 +171,7 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 | [DW_gray_sync](DW_gray_sync.md) | counter carried across clock domains as a Gray code | [CW_gray_sync](CW_gray_sync.md) |
 | [DW_pulse_sync](DW_pulse_sync.md) | toggle-based event (pulse) synchronizer | [CW_pulse_sync](CW_pulse_sync.md) |
 | [DW_pulseack_sync](DW_pulseack_sync.md) | event synchronizer with acknowledge | none |
-| [DW_ram_2r_2w_s_dff](DW_ram_2r_2w_s_dff.md) ◇ | flip-flop register file, two synchronous write ports, two asynchronous read ports | none |
+| [DW_ram_2r_2w_s_dff](DW_ram_2r_2w_s_dff.md) | flip-flop register file, two synchronous write ports, two asynchronous read ports | none |
 | [DW_ram_2r_w_a_dff](DW_ram_2r_w_a_dff.md) | flip-flop RAM, strobed (asynchronous) write, two asynchronous read ports | [CW_ram_2r_w_a_dff](CW_ram_2r_w_a_dff.md) |
 | [DW_ram_2r_w_s_dff](DW_ram_2r_w_s_dff.md) | flip-flop RAM, synchronous write port, two asynchronous read ports | [CW_ram_2r_w_s_dff](CW_ram_2r_w_s_dff.md) |
 | [DW_ram_r_w_a_dff](DW_ram_r_w_a_dff.md) | flip-flop RAM, strobed (asynchronous) write, separate read and write addresses | [CW_ram_r_w_a_dff](CW_ram_r_w_a_dff.md) |
@@ -217,19 +215,19 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 
 | Block | Function | ChipWare |
 |---|---|---|
-| [DW_lp_cntr_up_df](DW_lp_cntr_up_df.md) ◇ | loadable up counter with dynamic terminal-count flag | none |
-| [DW_lp_cntr_updn_df](DW_lp_cntr_updn_df.md) ◇ | loadable up/down counter with dynamic terminal-count flag | none |
-| [DW_lp_fifo_1c_df](DW_lp_fifo_1c_df.md) ◇ | single-clock FIFO with dynamic, event-driven flags | none |
-| [DW_lp_pipe_mgr](DW_lp_pipe_mgr.md) ◇ | pipeline manager with bubble collapsing and per-stage enables | none |
-| [DW_lp_piped_div](DW_lp_piped_div.md) ◇ | managed pipelined divider | none |
-| [DW_lp_piped_fp_add](DW_lp_piped_fp_add.md) ◇ | managed pipelined floating-point adder | none |
-| [DW_lp_piped_fp_div](DW_lp_piped_fp_div.md) ◇ | managed pipelined floating-point divider | none |
-| [DW_lp_piped_fp_mult](DW_lp_piped_fp_mult.md) ◇ | managed pipelined floating-point multiplier | none |
-| [DW_lp_piped_fp_sum3](DW_lp_piped_fp_sum3.md) ◇ | managed pipelined three-operand floating-point adder | none |
-| [DW_lp_piped_mult](DW_lp_piped_mult.md) ◇ | managed pipelined multiplier | none |
-| [DW_lp_piped_prod_sum](DW_lp_piped_prod_sum.md) ◇ | managed pipelined sum of products | none |
-| [DW_lp_piped_sqrt](DW_lp_piped_sqrt.md) ◇ | managed pipelined integer square root | none |
-| [DW_piped_mac](DW_piped_mac.md) ◇ | pipelined multiply-accumulate with pipeline management | none |
+| [DW_lp_cntr_up_df](DW_lp_cntr_up_df.md) | loadable up counter with dynamic terminal-count flag | none |
+| [DW_lp_cntr_updn_df](DW_lp_cntr_updn_df.md) | loadable up/down counter with dynamic terminal-count flag | none |
+| [DW_lp_fifo_1c_df](DW_lp_fifo_1c_df.md) | single-clock FIFO with dynamic, event-driven flags | none |
+| [DW_lp_pipe_mgr](DW_lp_pipe_mgr.md) | pipeline manager with bubble collapsing and per-stage enables | none |
+| [DW_lp_piped_div](DW_lp_piped_div.md) | managed pipelined divider | none |
+| [DW_lp_piped_fp_add](DW_lp_piped_fp_add.md) | managed pipelined floating-point adder | none |
+| [DW_lp_piped_fp_div](DW_lp_piped_fp_div.md) | managed pipelined floating-point divider | none |
+| [DW_lp_piped_fp_mult](DW_lp_piped_fp_mult.md) | managed pipelined floating-point multiplier | none |
+| [DW_lp_piped_fp_sum3](DW_lp_piped_fp_sum3.md) | managed pipelined three-operand floating-point adder | none |
+| [DW_lp_piped_mult](DW_lp_piped_mult.md) | managed pipelined multiplier | none |
+| [DW_lp_piped_prod_sum](DW_lp_piped_prod_sum.md) | managed pipelined sum of products | none |
+| [DW_lp_piped_sqrt](DW_lp_piped_sqrt.md) | managed pipelined integer square root | none |
+| [DW_piped_mac](DW_piped_mac.md) | pipelined multiply-accumulate with pipeline management | none |
 
 ### JTAG: TAP controllers, boundary-scan cells
 
@@ -237,17 +235,17 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 
 | Block | Function | ChipWare |
 |---|---|---|
-| [DW_bc_1](DW_bc_1.md) ◇ | IEEE 1149.1 BC_1 general boundary-scan cell | [CW_bc_1](CW_bc_1.md) |
-| [DW_bc_10](DW_bc_10.md) ◇ | IEEE 1149.1 BC_10 output cell observing the pin | [CW_bc_10](CW_bc_10.md) |
-| [DW_bc_2](DW_bc_2.md) ◇ | IEEE 1149.1 BC_2 output/control cell capturing its own output | [CW_bc_2](CW_bc_2.md) |
-| [DW_bc_3](DW_bc_3.md) ◇ | IEEE 1149.1 BC_3 input cell without update stage | [CW_bc_3](CW_bc_3.md) |
-| [DW_bc_4](DW_bc_4.md) ◇ | IEEE 1149.1 BC_4 observe-only input cell | [CW_bc_4](CW_bc_4.md) |
-| [DW_bc_5](DW_bc_5.md) ◇ | IEEE 1149.1 BC_5 combined input/control cell | [CW_bc_5](CW_bc_5.md) |
-| [DW_bc_7](DW_bc_7.md) ◇ | IEEE 1149.1 BC_7 bidirectional cell | [CW_bc_7](CW_bc_7.md) |
-| [DW_bc_8](DW_bc_8.md) ◇ | IEEE 1149.1 BC_8 bidirectional cell observing the pin | [CW_bc_8](CW_bc_8.md) |
-| [DW_bc_9](DW_bc_9.md) ◇ | IEEE 1149.1 BC_9 output cell with capture choice | [CW_bc_9](CW_bc_9.md) |
-| [DW_tap](DW_tap.md) ◇ | IEEE 1149.1 TAP controller with instruction, bypass and optional identification registers | [CW_tap](CW_tap.md) (wrapper; no `tst_mode` parameter) |
-| [DW_tap_uc](DW_tap_uc.md) ◇ | IEEE 1149.1 TAP controller with user-programmable identification register | none (CW_tap_uc is not provided: the ChipWare table gives `sentinel_val` as width−2 bits, the DW template width−1, which has no bits at the legal width 2) |
+| [DW_bc_1](DW_bc_1.md) | IEEE 1149.1 BC_1 general boundary-scan cell | [CW_bc_1](CW_bc_1.md) |
+| [DW_bc_10](DW_bc_10.md) | IEEE 1149.1 BC_10 output cell observing the pin | [CW_bc_10](CW_bc_10.md) |
+| [DW_bc_2](DW_bc_2.md) | IEEE 1149.1 BC_2 output/control cell capturing its own output | [CW_bc_2](CW_bc_2.md) |
+| [DW_bc_3](DW_bc_3.md) | IEEE 1149.1 BC_3 input cell without update stage | [CW_bc_3](CW_bc_3.md) |
+| [DW_bc_4](DW_bc_4.md) | IEEE 1149.1 BC_4 observe-only input cell | [CW_bc_4](CW_bc_4.md) |
+| [DW_bc_5](DW_bc_5.md) | IEEE 1149.1 BC_5 combined input/control cell | [CW_bc_5](CW_bc_5.md) |
+| [DW_bc_7](DW_bc_7.md) | IEEE 1149.1 BC_7 bidirectional cell | [CW_bc_7](CW_bc_7.md) |
+| [DW_bc_8](DW_bc_8.md) | IEEE 1149.1 BC_8 bidirectional cell observing the pin | [CW_bc_8](CW_bc_8.md) |
+| [DW_bc_9](DW_bc_9.md) | IEEE 1149.1 BC_9 output cell with capture choice | [CW_bc_9](CW_bc_9.md) |
+| [DW_tap](DW_tap.md) | IEEE 1149.1 TAP controller with instruction, bypass and optional identification registers | [CW_tap](CW_tap.md) (wrapper; no `tst_mode` parameter) |
+| [DW_tap_uc](DW_tap_uc.md) | IEEE 1149.1 TAP controller with user-programmable identification register | none (CW_tap_uc is not provided: the ChipWare table gives `sentinel_val` as width−2 bits, the DW template width−1, which has no bits at the legal width 2) |
 
 ### FIR and IIR filters
 
@@ -255,10 +253,10 @@ Adding a block: [rules](../adding-blocks.md). Generated parts of this directory 
 
 | Block | Function | ChipWare |
 |---|---|---|
-| [DW_fir](DW_fir.md) ◇ | direct-form FIR filter with serially loaded coefficients | [CW_fir](CW_fir.md) |
-| [DW_fir_seq](DW_fir_seq.md) ◇ | sequential FIR filter, one multiply-accumulate per cycle | [CW_fir_seq](CW_fir_seq.md) |
-| [DW_iir_dc](DW_iir_dc.md) ◇ | second-order IIR filter with dynamic (port) coefficients | [CW_iir_dc](CW_iir_dc.md) |
-| [DW_iir_sc](DW_iir_sc.md) ◇ | second-order IIR filter with constant (parameter) coefficients | [CW_iir_sc](CW_iir_sc.md) |
+| [DW_fir](DW_fir.md) | direct-form FIR filter with serially loaded coefficients | [CW_fir](CW_fir.md) |
+| [DW_fir_seq](DW_fir_seq.md) | sequential FIR filter, one multiply-accumulate per cycle | [CW_fir_seq](CW_fir_seq.md) |
+| [DW_iir_dc](DW_iir_dc.md) | second-order IIR filter with dynamic (port) coefficients | [CW_iir_dc](CW_iir_dc.md) |
+| [DW_iir_sc](DW_iir_sc.md) | second-order IIR filter with constant (parameter) coefficients | [CW_iir_sc](CW_iir_sc.md) |
 
 ## ChipWare names
 

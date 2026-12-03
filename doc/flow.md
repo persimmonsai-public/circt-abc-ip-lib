@@ -34,7 +34,7 @@ same; the rewrites are:
 
 These rewrites are workarounds for limitations in circt-abc. Each one is
 a small generalization of `mapper/lib/StructuralMapper/LibertyLibrary.cpp`
-or `scripts/gen_sf4x_blackbox_stubs.py`. Once circt-abc reads public
+or of circt-abc's cell-stub generation. Once circt-abc reads public
 libraries directly, the matching rewrite can go.
 
 ## Front-end limitations found

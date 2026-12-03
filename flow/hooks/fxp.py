@@ -24,7 +24,6 @@ from __future__ import annotations
 
 import os
 import random
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -35,10 +34,9 @@ sys.path.insert(0, str(LIBROOT / "tests" / "fxp"))
 sys.path.insert(0, str(HERE.parent))
 
 import fxpref as R  # noqa: E402
-from manifest import rtl_files  # noqa: E402
+from manifest import rtl_files, sim_timeout  # noqa: E402
+import vecsim  # noqa: E402
 
-# Icarus Verilog: IVERILOG_BIN (its bin directory), else iverilog on PATH
-IVERILOG = Path(os.environ.get("IVERILOG_BIN") or Path(shutil.which("iverilog") or "iverilog").parent)
 EXHAUSTIVE_MAX = 1 << 21
 RANDOM_MIN = int(os.environ.get("CIP_FXP_VECTORS", 60_000))
 
@@ -147,13 +145,9 @@ def check(ip: str, params: dict, out_dir) -> dict:
         fh.writelines(f"{v:0{hexw}x}\n" for v in vecs)
     (out / "fxp_tb.sv").write_text(_tb(ip, params, n, outs, *inconn))
     files = [str(p) for p in rtl_files(ip)]
-    c = subprocess.run([str(IVERILOG / "iverilog"), "-g2012", "-DSYNTHESIS", "-s", "tb", "-o",
-                        str(out / "fxp_tb.vvp"), str(out / "fxp_tb.sv"), *files],
-                       capture_output=True, text=True)
-    if c.returncode != 0:
-        return {"spec": "FAIL", "detail": "COMPILE ERROR: " + (c.stdout + c.stderr)[-1500:]}
-    r = subprocess.run([str(IVERILOG / "vvp"), "-n", str(out / "fxp_tb.vvp")], cwd=out,
-                       capture_output=True, text=True, timeout=7200)
+    err, r, sim = vecsim.run(ip, out / "fxp_tb.sv", files, out, sim_timeout(ip, 7200))
+    if err:
+        return {"spec": "FAIL", "detail": err}
     lines = (out / "vec_out.hex").read_text().split()
     if len(lines) != len(vecs):
         return {"spec": "FAIL", "detail": f"simulation produced {len(lines)} of {len(vecs)} results: "
@@ -179,5 +173,5 @@ def check(ip: str, params: dict, out_dir) -> dict:
     (out / "fxp_check.log").write_text(f"{how}\nmismatches: {bad}\n" + "\n".join(msgs) + "\n")
     if bad:
         return {"spec": "FAIL", "detail": f"{bad} of {nv} vectors fail ({how}):\n" + "\n".join(msgs)}
-    return {"spec": "PROVEN" if exhaustive else "SIM_PASS", "detail": how,
+    return {"spec": "PROVEN" if exhaustive else "SIM_PASS", "simulator": sim, "detail": how,
             "vectors": nv, "exhaustive": exhaustive}

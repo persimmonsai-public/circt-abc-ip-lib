@@ -166,7 +166,7 @@ instead of all sign bits. Fixed by saturating the amount. The existing
 DW01_ash and DW_rash use the same idiom; they are only correct while
 |SH| < 2·A_width (true at their manifest configurations).
 
-### Added since that run (not yet regressed)
+### Added since that run (regressed 2026-10-28)
 
 These blocks have RTL, a reference model or checker, manifest
 configurations and a planted-bug control, and elaborate cleanly in

@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_fp_log2.v` plus `cip_fp_log`, `cip_fp_dec`, `cip_fp_norm`, `cip_fp_lzc`, `cip_fx_ctab`, `cip_fx_l2e`, `cip_fp_fxr`, `cip_fp_rnd`, `cip_fp_rsh` |
 | ChipWare | [CW_fp_log2](CW_fp_log2.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_log2_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -78,15 +78,15 @@ power of two. The datapath is shared with `DW_fp_ln` in `cip_fp_log`
   (every input; the input space is at most 2.2 M vectors); fp32 gets
   60,000 directed + random vectors.
 - Manifest configurations (manifest `vectors: 3000` is the gate-level
-  simulation count), not yet regressed:
+  simulation count), regressed 2026-10-28:
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| sig_width=2, exp_width=3, ieee_compliance=1, extra_prec=0, arch=2 | not yet regressed | not yet regressed | — |
-| sig_width=3, exp_width=4, ieee_compliance=1, extra_prec=0, arch=2 | not yet regressed | not yet regressed | — |
-| sig_width=10, exp_width=5, ieee_compliance=1, extra_prec=0, arch=2 | not yet regressed | not yet regressed (sim_only) | — |
-| sig_width=7, exp_width=8, ieee_compliance=1, extra_prec=0, arch=2 | not yet regressed | not yet regressed (sim_only) | — |
-| sig_width=23, exp_width=8, ieee_compliance=1, extra_prec=0, arch=2 | not yet regressed | not yet regressed (sim_only) | — |
+| sig_width=2, exp_width=3, ieee_compliance=1, extra_prec=0, arch=2 | PROVEN | PASS / PASS | 1429 / 10239.8 um² |
+| sig_width=3, exp_width=4, ieee_compliance=1, extra_prec=0, arch=2 | PROVEN | PASS / PASS | 2337 / 15294.7 um² |
+| sig_width=10, exp_width=5, ieee_compliance=1, extra_prec=0, arch=2 | PROVEN | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 8470 / 56725.7 um² |
+| sig_width=7, exp_width=8, ieee_compliance=1, extra_prec=0, arch=2 | PROVEN | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 5286 / 35171.2 um² |
+| sig_width=23, exp_width=8, ieee_compliance=1, extra_prec=0, arch=2 | SIM_PASS | SIM_PASS (Verilator rerun) / SKIPPED/SIM_PASS | 25752 / 174182.1 um² |
 
 - Planted bugs (`tests/controls.d/fp.yaml`; the two `cip_fp_log.v` controls
   have not been run yet and are not in `results/controls.md`):

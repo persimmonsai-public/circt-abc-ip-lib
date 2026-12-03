@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_lp_fifo_1c_df.v` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_lp_fifo_1c_df_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -72,10 +72,10 @@ Manifest configurations (none has been through the regression yet; results/summa
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| width=8, depth=8, mem_mode=3, arch_type=1, af_from_top=1, ram_re_ext=0, err_mode=0, rst_mode=0 | not yet regressed | not yet regressed | — |
-| width=5, depth=5, mem_mode=0, arch_type=0, af_from_top=0, ram_re_ext=0, err_mode=2, rst_mode=1 | not yet regressed | not yet regressed | — |
-| width=12, depth=16, mem_mode=1, arch_type=1, af_from_top=1, ram_re_ext=1, err_mode=1, rst_mode=0 | not yet regressed | not yet regressed | — |
-| width=3, depth=2, mem_mode=3, arch_type=1, af_from_top=0, ram_re_ext=0, err_mode=0, rst_mode=1 | not yet regressed | not yet regressed | — |
+| width=8, depth=8, mem_mode=3, arch_type=1, af_from_top=1, ram_re_ext=0, err_mode=0, rst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 255 / 3083.0 um² |
+| width=5, depth=5, mem_mode=0, arch_type=0, af_from_top=0, ram_re_ext=0, err_mode=2, rst_mode=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 160 / 1614.0 um² |
+| width=12, depth=16, mem_mode=1, arch_type=1, af_from_top=1, ram_re_ext=1, err_mode=1, rst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 632 / 7898.8 um² |
+| width=3, depth=2, mem_mode=3, arch_type=1, af_from_top=0, ram_re_ext=0, err_mode=0, rst_mode=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 56 / 548.0 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses:
 

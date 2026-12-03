@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_data_sync_1c.v` plus `DW_sync` |
 | ChipWare | [CW_data_sync_1c](CW_data_sync_1c.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_data_sync_1c_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -67,10 +67,10 @@ All of the following is library-defined (no datasheet was used; `tests/spec/mem_
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| width=8, f_sync_type=2, filt_size=1, tst_mode=0, verif_en=1 | not yet regressed | not yet regressed | — |
-| width=4, f_sync_type=1, filt_size=3, tst_mode=1, verif_en=1 | not yet regressed | not yet regressed | — |
-| width=6, f_sync_type=0, filt_size=2, tst_mode=0, verif_en=1 | not yet regressed | not yet regressed | — |
-| width=3, f_sync_type=3, filt_size=4, tst_mode=0, verif_en=1 | not yet regressed | not yet regressed | — |
+| width=8, f_sync_type=2, filt_size=1, tst_mode=0, verif_en=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 117 / 1571.5 um² |
+| width=4, f_sync_type=1, filt_size=3, tst_mode=1, verif_en=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 122 / 1476.4 um² |
+| width=6, f_sync_type=0, filt_size=2, tst_mode=0, verif_en=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 93 / 1088.5 um² |
+| width=3, f_sync_type=3, filt_size=4, tst_mode=0, verif_en=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 119 / 1450.1 um² |
 
 - Planted bugs (`tests/controls.d/mem.yaml`), in `DW_data_sync_1c.v`: "filter one edge too long" (width=4, filt_size=3) and "skew measured to the end of the filter time, not to the last change" (width=8, filt_size=1). Not yet run through `flow/controls.py`. The `DW_sync.v` bug "falling-edge first stage of f_sync_type 1 bypassed" (run on `DW_sync`) touches a file this block uses.
 

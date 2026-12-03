@@ -8,7 +8,7 @@
 | RTL | `rtl/cw/CW_div_sat.v`, `rtl/dw/DW_div.v` |
 | ChipWare | none |
 | Interface source | chisel-chipware interface table `chipware/src/CW_div_sat.scala` (no DesignWare template) |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 Divides `a` by `b` (two's complement when tc_mode = 1). The exact quotient, rounded toward
@@ -49,16 +49,16 @@ DW_div. ChipWare-only interface with no DesignWare equivalent.
 - Spec: `CW_div_sat_chk` in `tests/spec/dp_chk.v` (64-bit integer model: Verilog `/` and `%`, then clamp); per the manifest, SAT is planned for every configuration except the widest (`sim_only`, random simulation). Not yet run.
 - Not yet through `flow/regress.py` or `flow/controls.py` (family page, "Added since that run").
 
-Manifest configurations (`tests/manifest.d/dp.yaml`), not yet regressed:
+Manifest configurations (`tests/manifest.d/dp.yaml`), regressed 2026-10-28:
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| a_width=8, b_width=8, q_width=8, tc_mode=0, rem_mode=1 | not yet regressed | not yet regressed | — |
-| a_width=8, b_width=8, q_width=8, tc_mode=1, rem_mode=1 | not yet regressed | not yet regressed | — |
-| a_width=8, b_width=4, q_width=5, tc_mode=1, rem_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=10, b_width=5, q_width=6, tc_mode=0, rem_mode=1 | not yet regressed | not yet regressed | — |
-| a_width=6, b_width=6, q_width=9, tc_mode=1, rem_mode=1 | not yet regressed | not yet regressed | — |
-| a_width=16, b_width=8, q_width=10, tc_mode=1, rem_mode=0 (`sim_only`) | not yet regressed | not yet regressed | — |
+| a_width=8, b_width=8, q_width=8, tc_mode=0, rem_mode=1 | PROVEN | PASS / PASS | 171 / 1093.5 um² |
+| a_width=8, b_width=8, q_width=8, tc_mode=1, rem_mode=1 | PROVEN | PASS / PASS | 256 / 1727.9 um² |
+| a_width=8, b_width=4, q_width=5, tc_mode=1, rem_mode=0 | PROVEN | PASS / PASS | 186 / 1188.6 um² |
+| a_width=10, b_width=5, q_width=6, tc_mode=0, rem_mode=1 | PROVEN | PASS / PASS | 181 / 1193.6 um² |
+| a_width=6, b_width=6, q_width=9, tc_mode=1, rem_mode=1 | PROVEN | PASS / PASS | 156 / 968.4 um² |
+| a_width=16, b_width=8, q_width=10, tc_mode=1, rem_mode=0 (`sim_only`) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 640 / 4190.3 um² |
 
 - Planted bug (`tests/controls.d/dp.yaml`, file `cw/CW_div_sat.v`, a_width=8, b_width=8, q_width=8, tc_mode=1, rem_mode=1): "most-negative / -1 wraps instead of saturating". Not yet run.
 - Planted bug (`tests/controls.d/dp.yaml`, file `cw/CW_div_sat.v`, a_width=10, b_width=5, q_width=6, tc_mode=0, rem_mode=1): "saturation raised on divide by zero". Not yet run.

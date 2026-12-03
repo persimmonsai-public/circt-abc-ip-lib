@@ -40,7 +40,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 import tb  # noqa: E402
-from manifest import entry, resets, rtl_files, spec_files  # noqa: E402
+from manifest import entry, resets, rtl_files, sim_timeout, spec_files  # noqa: E402
 
 
 def _param_str(params: dict) -> str:
@@ -167,7 +167,7 @@ def spec(ip: str, params: dict, out: Path) -> dict:
                          cover=cover, vectors=kw["vectors"],
                          settle=m.get("x_settle", 40), reset_p=m.get("x_reset_p", 1.0 / 400),
                          reset_len=m.get("x_reset_len", 1))
-        ok, txt = tb.run(text, files, out, f"spec_tb{i}")
+        ok, txt = tb.run(text, files, out, f"spec_tb{i}", timeout=sim_timeout(ip, 3600))
         log = (out / f"spec_tb{i}.log")
         lines = log.read_text().splitlines() if log.exists() else []
         cov = [ln for ln in lines if ln.startswith("COVER ")]

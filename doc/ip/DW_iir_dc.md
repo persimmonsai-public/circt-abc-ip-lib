@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_iir_dc.v`, `rtl/dw/cip_iir.v` |
 | ChipWare | [CW_iir_dc](CW_iir_dc.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_iir_dc_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -68,9 +68,9 @@ Manifest configurations (none has been through the regression yet; results/summa
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| data_in_width=8, data_out_width=16, frac_data_out_width=4, feedback_width=12, max_coef_width=8, frac_coef_width=4, saturation_mode=0, out_reg=1 (`sim_only`) | not yet regressed | not yet regressed | — |
-| data_in_width=4, data_out_width=6, frac_data_out_width=2, feedback_width=6, max_coef_width=5, frac_coef_width=3, saturation_mode=1, out_reg=0 | not yet regressed | not yet regressed | — |
-| data_in_width=6, data_out_width=8, frac_data_out_width=0, feedback_width=9, max_coef_width=4, frac_coef_width=2, saturation_mode=0, out_reg=0 | not yet regressed | not yet regressed | — |
+| data_in_width=8, data_out_width=16, frac_data_out_width=4, feedback_width=12, max_coef_width=8, frac_coef_width=4, saturation_mode=0, out_reg=1 (`sim_only`) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 6068 / 45264.7 um² |
+| data_in_width=4, data_out_width=6, frac_data_out_width=2, feedback_width=6, max_coef_width=5, frac_coef_width=3, saturation_mode=1, out_reg=0 | SIM_PASS | TIMEOUT/SIM_PASS / TIMEOUT/SIM_PASS | 946 / 7159.4 um² |
+| data_in_width=6, data_out_width=8, frac_data_out_width=0, feedback_width=9, max_coef_width=4, frac_coef_width=2, saturation_mode=0, out_reg=0 | SIM_PASS | TIMEOUT/SIM_PASS / TIMEOUT/SIM_PASS | 2142 / 16340.7 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses:
 

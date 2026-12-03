@@ -23,7 +23,7 @@ FLOW = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(FLOW))
 
 import tb  # noqa: E402
-from manifest import clocks, entry, resets, rtl_files, spec_files  # noqa: E402
+from manifest import clocks, entry, resets, rtl_files, sim_timeout, spec_files  # noqa: E402
 
 
 def _kw(m: dict) -> dict:
@@ -55,7 +55,7 @@ def seq_spec(ip: str, params: dict, out: Path) -> dict:
                   text, count=1, flags=re.M)
     text = text.replace('    if (errors == 0) $display("SIM PASS',
                         '    $display("DEFINED %0d", defined);\n    if (errors == 0) $display("SIM PASS', 1)
-    ok, txt = tb.run(text, [*files, *spec_files(ip)], out, "spec_tb")
+    ok, txt = tb.run(text, [*files, *spec_files(ip)], out, "spec_tb", timeout=sim_timeout(ip, 3600))
     log = (out / "spec_tb.log").read_text() if (out / "spec_tb.log").exists() else txt
     dm = re.search(r"DEFINED (\d+)", log)
     defined = int(dm.group(1)) if dm else 0

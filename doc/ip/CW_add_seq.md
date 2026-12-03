@@ -8,7 +8,7 @@
 | RTL | `rtl/cw/CW_add_seq.v`, `rtl/dw/cip_addsub_seq.v` |
 | ChipWare | none |
 | Interface source | chisel-chipware interface table `chipware/src/CW_add_seq.scala` (no DesignWare template) |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 Computes `sum = a + b`, unsigned, modulo 2^a_width, over num_cyc − 1 clocked steps,
@@ -62,15 +62,15 @@ behaviour after the port list is library-defined (family page).
 - Spec hook `dp:seq_spec` (`flow/hooks/dp.py`): input_mode = 0 configurations get sticky operands (they change 1 cycle in 12), and a run in which fewer than 1 in 50 cycles shows a defined, completed result fails.
 - Not yet through `flow/regress.py` or `flow/controls.py`; listed under "Added since that run" on the family page (elaborates in Icarus, Verilator and circt-verilog).
 
-Manifest configurations (`tests/manifest.d/dp.yaml`), not yet regressed:
+Manifest configurations (`tests/manifest.d/dp.yaml`), regressed 2026-10-28:
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| a_width=8, b_width=8, num_cyc=3, rst_mode=0, input_mode=1, output_mode=1, early_start=0 | not yet regressed | not yet regressed | — |
-| a_width=9, b_width=5, num_cyc=4, rst_mode=1, input_mode=1, output_mode=0, early_start=1 | not yet regressed | not yet regressed | — |
-| a_width=6, b_width=10, num_cyc=6, rst_mode=0, input_mode=0, output_mode=1, early_start=0 | not yet regressed | not yet regressed | — |
-| a_width=7, b_width=7, num_cyc=5, rst_mode=1, input_mode=0, output_mode=0, early_start=1 | not yet regressed | not yet regressed | — |
-| a_width=32, b_width=32, num_cyc=5, rst_mode=0, input_mode=1, output_mode=1, early_start=0 | not yet regressed | not yet regressed | — |
+| a_width=8, b_width=8, num_cyc=3, rst_mode=0, input_mode=1, output_mode=1, early_start=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 112 / 1476.4 um² |
+| a_width=9, b_width=5, num_cyc=4, rst_mode=1, input_mode=1, output_mode=0, early_start=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 109 / 1056.0 um² |
+| a_width=6, b_width=10, num_cyc=6, rst_mode=0, input_mode=0, output_mode=1, early_start=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 69 / 790.8 um² |
+| a_width=7, b_width=7, num_cyc=5, rst_mode=1, input_mode=0, output_mode=0, early_start=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 63 / 574.3 um² |
+| a_width=32, b_width=32, num_cyc=5, rst_mode=0, input_mode=1, output_mode=1, early_start=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 415 / 5363.9 um² |
 
 - Planted bug (`tests/controls.d/dp.yaml`, file `cip_addsub_seq.v`): "carry between chunks dropped" (`: (adv ? csum[K] : cy);` → `: (adv ? 1'b0 : cy);`), run at a_width=9, b_width=5, num_cyc=4, rst_mode=1, input_mode=1, output_mode=0, early_start=1. Not yet run.
 - The other `cip_addsub_seq.v` control (targeting CW_sub_seq) mutates the same helper.

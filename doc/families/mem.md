@@ -251,7 +251,7 @@ induction from closing, that is an 8-cycle bounded proof from reset plus
 a 20,000-cycle gate-level simulation. The summary is in
 `results/agents/fam_mem/summary.md`.
 
-### Added since that run (not yet regressed)
+### Added since that run (regressed 2026-10-28)
 
 RTL, reference model in `mem_ref.v` (per-word loops), manifest
 configurations and planted bugs, elaboration-checked in Icarus,

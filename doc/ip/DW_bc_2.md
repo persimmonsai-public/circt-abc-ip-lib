@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_bc_2.v` (self-contained; no internal helpers) |
 | ChipWare | [CW_bc_2](CW_bc_2.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_bc_2_inst.v (port descriptions from the chisel-chipware table `chipware/src/CW_bc_2.scala`) |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -53,7 +53,7 @@ None. The module has no parameters.
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| default (no parameters) | not yet regressed | not yet regressed | not yet regressed |
+| default (no parameters) | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 9 / 85.1 um² |
 
 - Planted bug (`tests/controls.d/jtag.yaml`), file `DW_bc_2.v`: `cap <= shift_dr ? si : (data_out);` → `... : (data_in);` — "BC_2 captures data_in instead of its own output". The spec check must fail.
 

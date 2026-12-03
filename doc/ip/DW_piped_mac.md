@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_piped_mac.v`, `rtl/dw/cip_lp_pipe.v`, `rtl/dw/DW_pl_reg.v`, `rtl/dw/DW02_mult.v` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_piped_mac_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -73,11 +73,11 @@ Manifest configurations (none has been through the regression yet; results/summa
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| a_width=8, b_width=8, acc_width=16, tc=0, pipe_reg=0, id_width=1, no_pm=0, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=6, b_width=5, acc_width=14, tc=1, pipe_reg=3, id_width=2, no_pm=0, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=4, b_width=7, acc_width=11, tc=1, pipe_reg=7, id_width=3, no_pm=0, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=5, b_width=5, acc_width=12, tc=0, pipe_reg=4, id_width=2, no_pm=1, op_iso_mode=0 | not yet regressed | not yet regressed | — |
-| a_width=16, b_width=16, acc_width=40, tc=1, pipe_reg=2, id_width=4, no_pm=0, op_iso_mode=0 (`sim_only`) | not yet regressed | not yet regressed | — |
+| a_width=8, b_width=8, acc_width=16, tc=0, pipe_reg=0, id_width=1, no_pm=0, op_iso_mode=0 | SIM_PASS | TIMEOUT/SIM_PASS / TIMEOUT/SIM_PASS | 526 / 3878.7 um² |
+| a_width=6, b_width=5, acc_width=14, tc=1, pipe_reg=3, id_width=2, no_pm=0, op_iso_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 352 / 3321.9 um² |
+| a_width=4, b_width=7, acc_width=11, tc=1, pipe_reg=7, id_width=3, no_pm=0, op_iso_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 400 / 3983.8 um² |
+| a_width=5, b_width=5, acc_width=12, tc=0, pipe_reg=4, id_width=2, no_pm=1, op_iso_mode=0 | SIM_PASS | PASS / PASS | 262 / 2274.7 um² |
+| a_width=16, b_width=16, acc_width=40, tc=1, pipe_reg=2, id_width=4, no_pm=0, op_iso_mode=0 (`sim_only`) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 2271 / 16862.4 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses (rows naming another block run on that block, not on this one):
 

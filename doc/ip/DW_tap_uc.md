@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_tap_uc.v` plus `cip_tap` (`rtl/dw/cip_tap.v`) |
 | ChipWare | none (CW_tap_uc is not provided: the ChipWare table gives `sentinel_val` as width−2 bits, the DW template width−1, which has no bits at the legal width 2) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_tap_uc_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -87,9 +87,9 @@ no `extest` / `samp_load` outputs.
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| width=2, id=1, idcode_opcode=1, version=3, part=4660, man_num=291, sync_mode=0, tst_mode=1 | not yet regressed | not yet regressed | not yet regressed |
-| width=3, id=1, idcode_opcode=6, version=0, part=0, man_num=0, sync_mode=1, tst_mode=0 | not yet regressed | not yet regressed | not yet regressed |
-| width=4, id=0, idcode_opcode=2, version=0, part=0, man_num=0, sync_mode=0, tst_mode=1 | not yet regressed | not yet regressed | not yet regressed |
+| width=2, id=1, idcode_opcode=1, version=3, part=4660, man_num=291, sync_mode=0, tst_mode=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 263 / 2229.6 um² |
+| width=3, id=1, idcode_opcode=6, version=0, part=0, man_num=0, sync_mode=1, tst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 208 / 2212.1 um² |
+| width=4, id=0, idcode_opcode=2, version=0, part=0, man_num=0, sync_mode=0, tst_mode=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 79 / 735.7 um² |
 
 Planted bugs (`tests/controls.d/jtag.yaml`), all in the shared `cip_tap.v`; the spec check must fail:
 

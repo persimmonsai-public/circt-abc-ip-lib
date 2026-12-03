@@ -48,6 +48,9 @@ chisel-chipware lists no `CW_fp_invsqrt`, so there is no ChipWare wrapper.
 - 1/sqrt(+inf) = +0 with the zero flag.
 - Any other negative input, including -inf, gives the canonical quiet NaN
   with invalid. NaN input gives the canonical qNaN (invalid for an sNaN).
+  A quiet NaN input does not set invalid: logic written around a block
+  that flags every NaN input (treating all NaNs as signaling) needs
+  checking against this choice.
 - Tiny and huge cannot occur at the tested formats.
 - `ieee_compliance = 0` behaves like 1 (library-defined).
 

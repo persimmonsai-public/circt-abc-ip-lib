@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_lp_piped_fp_div.v`, `rtl/dw/DW_fp_div.v`, `rtl/dw/cip_lp_piped.v`, `rtl/dw/cip_lp_pipe.v`, `rtl/dw/DW_pl_reg.v`, `rtl/dw/cip_fp_dec.v`, `rtl/dw/cip_fp_divq.v`, `rtl/dw/cip_fp_norm.v`, `rtl/dw/cip_fp_lzc.v`, `rtl/dw/cip_fp_rnd.v`, `rtl/dw/cip_fp_rsh.v` |
 | ChipWare | none |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_lp_piped_fp_div_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -75,8 +75,8 @@ Manifest configurations (none has been through the regression yet; results/summa
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| sig_width=3, exp_width=4, ieee_compliance=1, faithful_round=0, op_iso_mode=0, id_width=3, in_reg=1, stages=3, out_reg=0, no_pm=0, rst_mode=0 | not yet regressed | not yet regressed | — |
-| sig_width=10, exp_width=5, ieee_compliance=1, faithful_round=0, op_iso_mode=0, id_width=8, in_reg=0, stages=4, out_reg=0, no_pm=1, rst_mode=1 (`sim_only`) | not yet regressed | not yet regressed | — |
+| sig_width=3, exp_width=4, ieee_compliance=1, faithful_round=0, op_iso_mode=0, id_width=3, in_reg=1, stages=3, out_reg=0, no_pm=0, rst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 590 / 4929.7 um² |
+| sig_width=10, exp_width=5, ieee_compliance=1, faithful_round=0, op_iso_mode=0, id_width=8, in_reg=0, stages=4, out_reg=0, no_pm=1, rst_mode=1 (`sim_only`) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 1709 / 12340.6 um² |
 
 Planted bugs (controls) touching this block or the helpers it uses (rows naming another block run on that block, not on this one):
 

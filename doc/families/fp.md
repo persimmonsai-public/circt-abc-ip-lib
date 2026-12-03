@@ -26,9 +26,9 @@ IEEE 754-2019 binary floating point at any `sig_width` (fraction bits) and
 | `DW_fp_div_seq` | z = a / b in num_cyc clock cycles (multi-cycle) | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_div_seq_inst.v |
 | `DW_fp_exp2` | z = 2^a, faithfully rounded | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_exp2_inst.v |
 | `DW_fp_exp` | z = e^a, faithfully rounded | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_exp_inst.v |
-| `DW_fp_log2` | z = log2(a), faithfully rounded (not yet regressed) | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_log2_inst.v |
-| `DW_fp_ln` | z = ln(a), faithfully rounded (not yet regressed) | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_ln_inst.v |
-| `DW_fp_sincos` | z = sin/cos(πa) (pi_multiple = 1) or sin/cos(a), faithfully rounded (not yet regressed) | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_sincos_inst.v |
+| `DW_fp_log2` | z = log2(a), faithfully rounded | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_log2_inst.v |
+| `DW_fp_ln` | z = ln(a), faithfully rounded | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_ln_inst.v |
+| `DW_fp_sincos` | z = sin/cos(πa) (pi_multiple = 1) or sin/cos(a), faithfully rounded | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_sincos_inst.v |
 | `DW_fp_cmp` | compare, plus min/max outputs | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_cmp_inst.v |
 | `DW_fp_flt2i` | float to `isize`-bit two's complement integer | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_flt2i_inst.v |
 | `DW_fp_i2flt` | `isize`-bit integer to float (`isign` = 1 signed, 0 unsigned) | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_i2flt_inst.v |
@@ -51,7 +51,9 @@ last run) `_ln`, `_log2` and `_sincos`. Their defaults are sig_width = 23, exp_w
 and ieee_compliance = 1 (`CW_fp_div_seq`: ieee_compliance = 0, num_cyc = 5;
 `CW_fp_sincos`: sig_width = 33, exp_width = 6; as their tables give).
 chisel-chipware lists no `CW_fp_sum3`, `_sum4`, `_dp2/3/4`, `_square` or
-`_invsqrt`, so those have no ChipWare wrapper. Some ChipWare parameters have no DW counterpart.
+`_invsqrt` (checked 2026-12-03 at `d22243ff4`, its latest commit,
+2023-10-19), so those have no ChipWare wrapper; a design that names
+`CW_fp_invsqrt` uses `DW_fp_invsqrt`, which has the same ports. Some ChipWare parameters have no DW counterpart.
 They are accepted and ignored: `arch` (add, mult, recip, exp, exp2),
 `ieee_NaN_compliance` (add) and `quieten_nans` (cmp; NaNs always pass
 through unchanged). `CW_fp_sqrt` lists a 2-bit `rnd`, which drives DW
@@ -247,7 +249,7 @@ These blocks have no `rnd` input. Their contract:
 
 ## Accuracy contract: `DW_fp_log2`, `DW_fp_ln` (library-defined)
 
-Added after the last regression run; elaboration-checked only.
+Added after the 2026-10-27 run; regressed 2026-10-28.
 
 - **z is faithfully rounded**, as for exp2/exp: one of the two
   floating-point neighbours of the exact result, and exactly the result
@@ -287,7 +289,7 @@ Added after the last regression run; elaboration-checked only.
 
 ## Accuracy contract: `DW_fp_sincos` (library-defined)
 
-Added after the last regression run.
+Added after the 2026-10-27 run; regressed 2026-10-28.
 
 - **Function.** sin_cos = 0 sine, 1 cosine (the ChipWare table's
   encoding). pi_multiple = 1 (the template default): sin/cos(π·a);

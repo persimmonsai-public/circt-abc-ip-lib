@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_tap.v` plus `cip_tap` (`rtl/dw/cip_tap.v`) |
 | ChipWare | [CW_tap](CW_tap.md) (wrapper; no `tst_mode` parameter) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_tap_inst.v (port descriptions from the chisel-chipware table `chipware/src/CW_tap.scala`) |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -82,9 +82,9 @@ current instruction.
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| width=2, id=0, version=0, part=0, man_num=0, sync_mode=0, tst_mode=1 | not yet regressed | not yet regressed | not yet regressed |
-| width=3, id=1, version=5, part=41394, man_num=1094, sync_mode=1, tst_mode=0 | not yet regressed | not yet regressed | not yet regressed |
-| width=4, id=1, version=15, part=1, man_num=0, sync_mode=0, tst_mode=1 | not yet regressed | not yet regressed | not yet regressed |
+| width=2, id=0, version=0, part=0, man_num=0, sync_mode=0, tst_mode=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 73 / 604.3 um² |
+| width=3, id=1, version=5, part=41394, man_num=1094, sync_mode=1, tst_mode=0 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 213 / 1943.1 um² |
+| width=4, id=1, version=15, part=1, man_num=0, sync_mode=0, tst_mode=1 | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 214 / 2010.7 um² |
 
 Planted bugs (`tests/controls.d/jtag.yaml`), all in `cip_tap.v`; the spec check must fail:
 

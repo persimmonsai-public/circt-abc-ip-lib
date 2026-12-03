@@ -21,6 +21,13 @@ Entry keys (all optional except kind/configs):
               (default 0), for falling-edge flops that would race them
   vectors     random-simulation length (default 20000 seq / 4000 comb)
   bmc_depth   bounded-proof depth for the netlist check (default 8)
+  spec_sim    simulator of a spec hook's vector-file testbench (flow/vecsim.py):
+              verilator (default when installed) or icarus (four-state)
+  sim_timeout seconds each simulation of the block may run: the spec check's and
+              the gate-level one's (default 7200 for a spec hook's own simulation,
+              3600 for the others). For blocks whose large configurations simulate
+              for hours (binary32 transcendental functions); a run past it is an
+              error, not a result
 """
 from __future__ import annotations
 
@@ -96,6 +103,16 @@ def spec_files(ip: str) -> list[Path]:
     m = entry(ip)
     default = ["comb_chk.v"] if m["kind"] == "comb" else ["seq_ref.v"]
     return [SPEC / f for f in m.get("spec_files", default)]
+
+
+def sim_timeout(ip: str, default: int) -> int:
+    """The block's `sim_timeout` (seconds), else `default`."""
+    t = entry(ip).get("sim_timeout")
+    if t is None:
+        return default
+    if not isinstance(t, int) or isinstance(t, bool) or t <= 0:
+        raise ValueError(f"{ip}: sim_timeout must be a positive number of seconds, got {t!r}")
+    return t
 
 
 def is_sim_only(ip: str, params: dict) -> bool:

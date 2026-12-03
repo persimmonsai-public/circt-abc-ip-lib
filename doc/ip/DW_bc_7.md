@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_bc_7.v` (self-contained; no internal helpers) |
 | ChipWare | [CW_bc_7](CW_bc_7.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_bc_7_inst.v (port descriptions from the chisel-chipware table `chipware/src/CW_bc_7.scala`) |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -58,7 +58,7 @@ None. The module has no parameters.
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| default (no parameters) | not yet regressed | not yet regressed | not yet regressed |
+| default (no parameters) | SIM_PASS | BOUNDED(8)/SIM_PASS / BOUNDED(8)/SIM_PASS | 10 / 103.8 um² |
 
 - Planted bug (`tests/controls.d/jtag.yaml`), file `DW_bc_7.v`: `if (!capture_en) cap` → `if (capture_en) cap` — "capture_en polarity". The spec check must fail.
 

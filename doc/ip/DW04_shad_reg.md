@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW04_shad_reg.v` |
 | ChipWare | [CW_shad_reg](CW_shad_reg.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW04_shad_reg_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 `sys_out` is `datain` registered on the rising edge of `sys_clk`. With bld_shad_reg = 1
@@ -50,13 +50,13 @@ register. Reset is asynchronous, active low, and clears both registers.
 - Spec: `DW04_shad_reg_ref` in `tests/spec/dp_ref.v` (bit-by-bit shift loop), generic two-clock testbench (sys_clk and shad_clk at 10 and 14 ns periods; manifest `clocks: {sys_clk: 5, shad_clk: 7}`, `bias: {SE: 0.5}`).
 - Not yet through `flow/regress.py` or `flow/controls.py` (family page, "Added since that run").
 
-Manifest configurations (`tests/manifest.d/dp.yaml`), not yet regressed:
+Manifest configurations (`tests/manifest.d/dp.yaml`), regressed 2026-10-28:
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| width=8, bld_shad_reg=1 | not yet regressed | not yet regressed | — |
-| width=1, bld_shad_reg=1 | not yet regressed | not yet regressed | — |
-| width=13, bld_shad_reg=0 | not yet regressed | not yet regressed | — |
+| width=8, bld_shad_reg=1 | SIM_PASS | PASS / PASS | 25 / 490.5 um² |
+| width=1, bld_shad_reg=1 | SIM_PASS | PASS / PASS | 4 / 61.3 um² |
+| width=13, bld_shad_reg=0 | SIM_PASS | PASS / PASS | 14 / 325.3 um² |
 
 - Planted bug (`tests/controls.d/dp.yaml`, file `DW04_shad_reg.v`, width=8, bld_shad_reg=1): "scan shifts toward the LSB". Not yet run.
 

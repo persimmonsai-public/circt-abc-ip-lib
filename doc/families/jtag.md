@@ -51,7 +51,7 @@ library where the standard leaves a choice.
 
 ## Verification
 
-Not yet regressed. `jtag_ref.v` drives the state machine from a
+Regressed 2026-10-28 (results on each block's page). `jtag_ref.v` drives the state machine from a
 transition table filled at time 0 and shifts bit arrays with loops; the
 cells share one model with the capture source and output muxes as case
 statements on the cell number. Manifest: DW_tap at instruction widths 2,

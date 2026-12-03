@@ -19,7 +19,6 @@ from __future__ import annotations
 import itertools
 import os
 import random
-import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -31,10 +30,9 @@ sys.path.insert(0, str(HERE.parent))
 
 import crosscheck  # noqa: E402
 import fpref as R  # noqa: E402
-from manifest import rtl_files  # noqa: E402
+from manifest import rtl_files, sim_timeout  # noqa: E402
+import vecsim  # noqa: E402
 
-# Icarus Verilog: IVERILOG_BIN (its bin directory), else iverilog on PATH
-IVERILOG = Path(os.environ.get("IVERILOG_BIN") or Path(shutil.which("iverilog") or "iverilog").parent)
 EXHAUSTIVE_MAX = 2_200_000
 # directed cross products larger than this are sampled (dp3, dp4)
 DIRECTED_MAX = 20_000_000
@@ -414,7 +412,13 @@ def check(ip: str, params: dict, out_dir) -> dict:
     if xbad:
         return {"spec": "FAIL", "detail": f"reference model disagrees with numpy on {xbad} of {xn}"}
     f = R.Fmt(int(params["sig_width"]), int(params["exp_width"]))
-    ins, outs, ref, *chk = _ops(f, params)[ip]
+    ops = _ops(f, params)
+    # a ChipWare wrapper with its own manifest entry is checked as the DesignWare block it wraps: the wrappers
+    # with an entry carry the same port names (rtl/cw/tables/); one that does not fails at compile, not silently
+    key = ip if ip in ops else "DW_" + ip[len("CW_"):] if ip.startswith("CW_") else ip
+    if key not in ops:
+        return {"spec": "FAIL", "detail": f"{ip}: no reference in flow/hooks/fp.py"}
+    ins, outs, ref, *chk = ops[key]
     chk = chk[0] if chk else None
     rng = random.Random(f"{ip}{sorted(params.items())}")
     vecs, exhaustive = gen_vectors(ins, f, rng, params)
@@ -429,13 +433,9 @@ def check(ip: str, params: dict, out_dir) -> dict:
             fh.write(f"{_pack([v[n] for n, _ in infields], infields):0{hexw}x}\n")
     (out / "fp_tb.sv").write_text(_tb(ip, params, ins, outs))
     files = [str(p) for p in rtl_files(ip)]
-    c = subprocess.run([str(IVERILOG / "iverilog"), "-g2012", "-DSYNTHESIS", "-s", "tb", "-o",
-                        str(out / "fp_tb.vvp"), str(out / "fp_tb.sv"), *files],
-                       capture_output=True, text=True)
-    if c.returncode != 0:
-        return {"spec": "FAIL", "detail": "COMPILE ERROR: " + (c.stdout + c.stderr)[-1500:]}
-    r = subprocess.run([str(IVERILOG / "vvp"), "-n", str(out / "fp_tb.vvp")], cwd=out,
-                       capture_output=True, text=True, timeout=7200)
+    err, r, sim = vecsim.run(ip, out / "fp_tb.sv", files, out, sim_timeout(ip, 7200))
+    if err:
+        return {"spec": "FAIL", "detail": err}
     lines = (out / "vec_out.hex").read_text().split()
     if len(lines) != len(vecs):
         return {"spec": "FAIL", "detail": f"simulation produced {len(lines)} of {len(vecs)} results: "
@@ -466,7 +466,7 @@ def check(ip: str, params: dict, out_dir) -> dict:
     (out / "fp_check.log").write_text(f"{how}\nmismatches: {bad}\n" + "\n".join(msgs) + "\n")
     if bad:
         return {"spec": "FAIL", "detail": f"{bad} of {n} vectors mismatch ({how}):\n" + "\n".join(msgs)}
-    return {"spec": "PROVEN" if exhaustive else "SIM_PASS",
+    return {"spec": "PROVEN" if exhaustive else "SIM_PASS", "simulator": sim,
             "detail": f"{how}; reference cross-checked against numpy on {xn} RNE cases",
             "vectors": n, "exhaustive": exhaustive}
 
@@ -626,13 +626,9 @@ def seq_check(ip: str, params: dict, out_dir) -> dict:
             fh.write(f"{(rst_n << (2 * W + 4)) | (start << (2 * W + 3)) | (rnd << (2 * W)) | (a << W) | b:x}\n")
     (out / "fp_seq_tb.sv").write_text(_seq_tb(ip, params, W))
     files = [str(x) for x in rtl_files(ip)]
-    c = subprocess.run([str(IVERILOG / "iverilog"), "-g2012", "-DSYNTHESIS", "-s", "tb", "-o",
-                        str(out / "fp_seq_tb.vvp"), str(out / "fp_seq_tb.sv"), *files],
-                       capture_output=True, text=True)
-    if c.returncode != 0:
-        return {"spec": "FAIL", "detail": "COMPILE ERROR: " + (c.stdout + c.stderr)[-1500:]}
-    r = subprocess.run([str(IVERILOG / "vvp"), "-n", str(out / "fp_seq_tb.vvp")], cwd=out,
-                       capture_output=True, text=True, timeout=7200)
+    err, r, sim = vecsim.run(ip, out / "fp_seq_tb.sv", files, out, sim_timeout(ip, 7200))
+    if err:
+        return {"spec": "FAIL", "detail": err}
     lines = (out / "vec_out.hex").read_text().split()
     if len(lines) != len(cyc):
         return {"spec": "FAIL", "detail": f"simulation produced {len(lines)} of {len(cyc)} samples: "
@@ -672,6 +668,6 @@ def seq_check(ip: str, params: dict, out_dir) -> dict:
         return {"spec": "FAIL", "detail": f"{bad} mismatching samples ({how}):\n" + "\n".join(msgs)}
     if missing:
         return {"spec": "FAIL", "detail": f"vacuous: {missing} of {len(set(ops))} operations never compared ({how})"}
-    return {"spec": "SIM_PASS",
+    return {"spec": "SIM_PASS", "simulator": sim,
             "detail": f"{how}; reference cross-checked against numpy on {xn} RNE cases",
             "vectors": len(ops), "exhaustive": exhaustive}

@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_fp_sincos.v` plus `cip_fp_dec`, `cip_fp_norm`, `cip_fp_lzc`, `cip_fx_invpi`, `cip_fx_sctab`, `cip_fp_rnd`, `cip_fp_rsh` |
 | ChipWare | [CW_fp_sincos](CW_fp_sincos.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_sincos_inst.v |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -88,20 +88,20 @@ accuracy contract).
   60,000 directed + random vectors.
 - Manifest configurations (all with ieee_compliance=1, arch=0,
   err_range=1; manifest `vectors: 3000` is the gate-level simulation
-  count), not yet regressed:
+  count), regressed 2026-10-28:
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| sig_width=2, exp_width=3, pi_multiple=1 | not yet regressed | not yet regressed | — |
-| sig_width=3, exp_width=4, pi_multiple=1 | not yet regressed | not yet regressed | — |
-| sig_width=10, exp_width=5, pi_multiple=1 | not yet regressed | not yet regressed (sim_only) | — |
-| sig_width=7, exp_width=8, pi_multiple=1 | not yet regressed | not yet regressed (sim_only) | — |
-| sig_width=23, exp_width=8, pi_multiple=1 | not yet regressed | not yet regressed (sim_only) | — |
-| sig_width=2, exp_width=3, pi_multiple=0 | not yet regressed | not yet regressed | — |
-| sig_width=3, exp_width=4, pi_multiple=0 | not yet regressed | not yet regressed | — |
-| sig_width=10, exp_width=5, pi_multiple=0 | not yet regressed | not yet regressed (sim_only) | — |
-| sig_width=7, exp_width=8, pi_multiple=0 | not yet regressed | not yet regressed (sim_only) | — |
-| sig_width=23, exp_width=8, pi_multiple=0 | not yet regressed | not yet regressed (sim_only) | — |
+| sig_width=2, exp_width=3, pi_multiple=1 | PROVEN | PASS / PASS | 4816 / 31998.2 um² |
+| sig_width=3, exp_width=4, pi_multiple=1 | PROVEN | PASS / PASS | 6742 / 44302.5 um² |
+| sig_width=10, exp_width=5, pi_multiple=1 | PROVEN | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 19885 / 130848.0 um² |
+| sig_width=7, exp_width=8, pi_multiple=1 | PROVEN | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 13846 / 91980.7 um² |
+| sig_width=23, exp_width=8, pi_multiple=1 | SIM_PASS | SIM_PASS (Verilator rerun) / SIM_PASS (Verilator rerun) | 65297 / 422821.8 um² |
+| sig_width=2, exp_width=3, pi_multiple=0 | PROVEN | PASS / PASS | 5692 / 37897.6 um² |
+| sig_width=3, exp_width=4, pi_multiple=0 | PROVEN | PASS / PASS | 7833 / 52098.7 um² |
+| sig_width=10, exp_width=5, pi_multiple=0 | PROVEN | SIM_PASS (Verilator rerun) / SKIPPED/SIM_PASS | 22765 / 153378.4 um² |
+| sig_width=7, exp_width=8, pi_multiple=0 | PROVEN | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 17132 / 118254.7 um² |
+| sig_width=23, exp_width=8, pi_multiple=0 | SIM_PASS | SIM_PASS (Verilator rerun) / SIM_PASS (Verilator rerun) | 76940 / 504866.7 um² |
 
 - Planted bugs (`tests/controls.d/fp.yaml`), all in `DW_fp_sincos.v`; not
   yet run (not in `results/controls.md`):

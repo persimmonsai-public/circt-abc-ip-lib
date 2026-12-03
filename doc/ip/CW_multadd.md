@@ -8,7 +8,7 @@
 | RTL | `rtl/cw/CW_multadd.v`, `rtl/dw/DW02_mult.v` |
 | ChipWare | none |
 | Interface source | chisel-chipware interface table `chipware/src/CW_multadd.scala` (no DesignWare template) |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 `Z = A * B + C mod 2^wZ`. TC = 1 treats A, B and C as two's complement, each
@@ -45,15 +45,15 @@ ports.
 - Spec: `CW_multadd_chk` in `tests/spec/dp_chk.v` (wide signed integer model `x*y + c`); per the manifest, SAT is planned for every configuration except the widest (`sim_only`, random simulation). Not yet run.
 - Not yet through `flow/regress.py` or `flow/controls.py` (family page, "Added since that run").
 
-Manifest configurations (`tests/manifest.d/dp.yaml`), not yet regressed:
+Manifest configurations (`tests/manifest.d/dp.yaml`), regressed 2026-10-28:
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| wA=8, wB=8, wC=16, wZ=16 | not yet regressed | not yet regressed | — |
-| wA=4, wB=6, wC=5, wZ=12 | not yet regressed | not yet regressed | — |
-| wA=6, wB=5, wC=14, wZ=9 | not yet regressed | not yet regressed | — |
-| wA=3, wB=3, wC=3, wZ=3 | not yet regressed | not yet regressed | — |
-| wA=12, wB=12, wC=24, wZ=24 (`sim_only`) | not yet regressed | not yet regressed | — |
+| wA=8, wB=8, wC=16, wZ=16 | PROVEN | PASS / PASS | 469 / 3477.1 um² |
+| wA=4, wB=6, wC=5, wZ=12 | PROVEN | PASS / PASS | 174 / 1233.7 um² |
+| wA=6, wB=5, wC=14, wZ=9 | PROVEN | PASS / PASS | 156 / 1116.1 um² |
+| wA=3, wB=3, wC=3, wZ=3 | PROVEN | PASS / PASS | 18 / 122.6 um² |
+| wA=12, wB=12, wC=24, wZ=24 (`sim_only`) | SIM_PASS | SKIPPED/SIM_PASS / SKIPPED/SIM_PASS | 1077 / 7732.4 um² |
 
 - Planted bug (`tests/controls.d/dp.yaml`, file `cw/CW_multadd.v`, wA=4, wB=6, wC=5, wZ=12): "C never sign-extended". `flow/controls.py` copies `rtl/cw` and points `CIP_CW_DIR` at the copy. Not yet run.
 

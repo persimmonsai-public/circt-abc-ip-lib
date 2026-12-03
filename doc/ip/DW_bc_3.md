@@ -8,7 +8,7 @@
 | RTL | `rtl/dw/DW_bc_3.v` (self-contained; no internal helpers) |
 | ChipWare | [CW_bc_3](CW_bc_3.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_bc_3_inst.v (port descriptions from the chisel-chipware table `chipware/src/CW_bc_3.scala`) |
-| Verification status | Not yet regressed (elaboration-checked only) |
+| Verification status | Regressed 2026-10-28 |
 
 ## Function
 
@@ -51,7 +51,7 @@ None. The module has no parameters.
 
 | config | spec | netlist (sky130hd / nangate45) | cells/area sky130hd |
 |---|---|---|---|
-| default (no parameters) | not yet regressed | not yet regressed | not yet regressed |
+| default (no parameters) | SIM_PASS | PASS / PASS | 6 / 50.0 um² |
 
 - Planted bugs: none in `tests/controls.d/jtag.yaml` target DW_bc_3 or `DW_bc_3.v`.
 
