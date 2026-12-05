@@ -65,7 +65,16 @@ LLHD_SEQ = [
 ]
 
 
-def resolve_lib(name: str) -> Path:
+# Public circt-abc tech packs (persimmonsai-public/circt-abc-techpack-<name>):
+# the flow resolves their liberties itself (a checkout beside circt-abc, or
+# CIRCT_ABC_TECH_PATH). Everything in them is public.
+PACKS = ("asap7", "gt3")
+
+
+def resolve_lib(name: str):
+    """A public liberty's path, or a public tech pack's name (a str)."""
+    if name in PACKS:
+        return name
     if name in LIBS:
         p = LIBS[name]
     elif os.environ.get("CIP_ALLOW_PRIVATE_LIB") == "1":
@@ -79,8 +88,14 @@ def resolve_lib(name: str) -> Path:
     return p.resolve()
 
 
-def is_public_lib(lib: Path) -> bool:
+def is_public_lib(lib) -> bool:
+    if isinstance(lib, str):
+        return lib in PACKS
     return lib.resolve() in {p.resolve() for p in LIBS.values()}
+
+
+def lib_label(lib) -> str:
+    return lib if isinstance(lib, str) else lib.stem
 
 
 def run(label: str, cmd, log) -> None:
@@ -116,25 +131,67 @@ def stat(netlist: Path, top: str, lib: Path) -> dict:
     }
 
 
-def synthesize(top: str, files, params: dict, lib: Path, out: Path,
-               clock_ps: int = 2000, defines=(), clock_gating: bool = False) -> dict:
+_FLOP_CACHE: dict = {}
+
+
+def _is_flop(cell: str, lib: Path) -> bool:
+    """A cell with an ff group in `lib` (cached per liberty)."""
+    names = _FLOP_CACHE.get(lib)
+    if names is None:
+        text = Path(lib).read_text(errors="ignore")
+        names = set()
+        for m in re.finditer(r'^\s*cell\s*\(\s*"?([A-Za-z0-9_]+)"?\s*\)', text, re.M):
+            nxt = text.find("cell (", m.end())
+            nxt2 = text.find("cell(", m.end())
+            ends = [x for x in (nxt, nxt2) if x != -1]
+            body = text[m.end(): min(ends) if ends else len(text)]
+            if re.search(r"^\s*ff\s*\(", body, re.M):
+                names.add(m.group(1))
+        _FLOP_CACHE[lib] = names
+    return cell in names
+
+
+def synthesize(top: str, files, params: dict, lib, out: Path,
+               clock_ps: int = 2000, defines=(), clock_gating: bool = False,
+               options: dict | None = None, sta_clock: str | None = None) -> dict:
+    """`lib`: a liberty path or a public tech pack's name (PACKS).
+    `options`: circt_flow options (flow.yaml `options:`), e.g.
+    {"syn.retime.enable": True}. `sta_clock`: time the netlist with OpenSTA
+    at `clock_ps` on this clock port ("-": combinational, virtual clock);
+    the result goes into stat.json's "timing"."""
     from circt_flow.config import FlowConfig
     from circt_flow import stages
     out = out.resolve()
     out.mkdir(parents=True, exist_ok=True)
-    if not is_public_lib(lib):
+    public_lib = is_public_lib(lib)
+    if not public_lib:
         (out / "NOT_PUBLISHABLE").write_text(
             f"Synthesized on {lib}, not a public liberty: this directory holds\n"
             "that library's data (cell names, areas). Do not publish or commit it.\n")
     yaml_path = out / "flow.yaml"
+    pdk = (f"pdk:\n  profile: {lib}\n" if isinstance(lib, str)
+           else f"pdk:\n  synth_lib_tt:\n    - \"{lib}\"\n")
+    opts = ""
+    # Clock gating stays off unless asked for (see below); as an option in the
+    # flow.yaml, since a tech pack with an ICG cell would gate otherwise.
+    options = dict(options or {})
+    if not clock_gating:
+        options.setdefault("syn.clock_gating.enable", False)
+    if options:
+        import yaml
+        opts = yaml.safe_dump({"options": options}, default_flow_style=False)
     yaml_path.write_text(
-        f"design:\n  top_module: {top}\n  clock_period_ps: {clock_ps}\n"
-        f"pdk:\n  synth_lib_tt:\n    - \"{lib}\"\n")
+        f"design:\n  top_module: {top}\n  clock_period_ps: {clock_ps}\n" + pdk + opts)
     # Stubs are per-liberty, so one cached copy per library, not per run.
     cfg = FlowConfig.load(yaml_path, out, circt_abc_opt=CIRCT_ABC_OPT,
                           circt_opt=CIRCT_OPT, skip_unmappable=False)
+    if isinstance(lib, str):
+        libs = [Path(p) for p in cfg.design.synth_lib_tt]
+        lib = Path(cfg.design.lib)
+    else:
+        libs = [lib]
     # (a non-public liberty's stubs stay inside its NOT_PUBLISHABLE directory)
-    stubs_cache = (LIBROOT / "results" / ".stubs" if is_public_lib(lib) else out / ".stubs") \
+    stubs_cache = (LIBROOT / "results" / ".stubs" if public_lib else out / ".stubs") \
         / f"{lib.stem}_stubs.sv"
     stubs_cache.parent.mkdir(parents=True, exist_ok=True)
     if cfg.stubs.exists() or cfg.stubs.is_symlink():
@@ -172,7 +229,22 @@ def synthesize(top: str, files, params: dict, lib: Path, out: Path,
         st(cfg)
     s = stat(cfg.netlist, top, lib)
     s.update(top=top, params=params, lib=lib.stem, runtime_s=round(time.time() - t0, 1),
-             netlist=str(cfg.netlist))
+             netlist=str(cfg.netlist), liberties=[str(p) for p in libs])
+    s["flops"] = sum(n for c, n in s["cell_types"].items() if _is_flop(c, lib))
+    rt = out / "retime_report.json"
+    if rt.exists():
+        s["retime"] = json.loads(rt.read_text())
+    if sta_clock:
+        from sta_ip import time_block
+        io = (0.0, 0.0)
+        try:
+            from circt_flow import modes
+            fo = modes.flop_overhead(libs, exclude=list(getattr(cfg.design, "dont_use", None) or []))
+            io = (fo["clk_to_q_ps"], fo["setup_ps"])
+        except Exception as ex:  # no flop in the library: plain 0/0
+            print(f"[sta] flop overhead unknown ({ex}); I/O delays 0", file=sys.stderr)
+        s["timing"] = time_block(cfg.netlist, top, None if sta_clock == "-" else sta_clock,
+                                 clock_ps, libs, out / "sta", str(YOSYS), io)
     (out / "stat.json").write_text(json.dumps(s, indent=2))
     return s
 
@@ -187,11 +259,21 @@ def main() -> None:
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--clock-ps", type=int, default=2000)
     ap.add_argument("--clock-gating", action="store_true")
+    ap.add_argument("--set", action="append", default=[], metavar="NAME=VALUE",
+                    help="a circt_flow option (yaml value), e.g. syn.retime.enable=true")
+    ap.add_argument("--retime", action="store_true", help="= --set syn.retime.enable=true")
+    ap.add_argument("--sta", metavar="CLOCK_PORT",
+                    help="time the netlist with OpenSTA at --clock-ps ('-': combinational)")
     ap.add_argument("files", nargs="+", type=Path)
     a = ap.parse_args()
     params = dict(p.split("=", 1) for p in a.param)
+    import yaml
+    options = {k: yaml.safe_load(v) for k, v in (x.split("=", 1) for x in a.set)}
+    if a.retime:
+        options["syn.retime.enable"] = True
     s = synthesize(a.top, [f.resolve() for f in a.files], params,
-                   resolve_lib(a.lib), a.out, a.clock_ps, a.define, a.clock_gating)
+                   resolve_lib(a.lib), a.out, a.clock_ps, a.define, a.clock_gating,
+                   options=options or None, sta_clock=a.sta)
     s.pop("raw", None)
     print(json.dumps(s, indent=2))
 
