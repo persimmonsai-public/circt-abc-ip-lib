@@ -7,7 +7,7 @@
 //   rst_mode = 0: asynchronous, 1: synchronous reset; rst_n active low
 //   clears every register to 0 whatever the enables.
 // in_reg and out_reg only add one register each to the chain: since
-// circt-abc does not retime, where the logic sits relative to the
+// circt-abc does not retime by default, where the logic sits relative to the
 // registers is the instantiating design's choice.
 module DW_pl_reg #(parameter width = 8, parameter in_reg = 0, parameter stages = 4,
                    parameter out_reg = 0, parameter rst_mode = 0) (

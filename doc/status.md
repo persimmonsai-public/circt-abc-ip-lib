@@ -135,8 +135,9 @@ See `results/controls.md`.
    A name map from the flow would turn most of them into full proofs.
 6. **No adder architecture under area recovery.** The 32-bit
    `DW01_add` maps to a ripple although Brent-Kung was requested. The
-   flow does no timing-driven synthesis, and there is no retiming, so
-   `_pipe` registers sit at the output.
+   flow does no timing-driven synthesis, and by default no retiming, so
+   `_pipe` registers sit at the output (`syn.retime.enable` spreads them
+   into the logic: [retiming.md](retiming.md)).
 
 ## Open
 

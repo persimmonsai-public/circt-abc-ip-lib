@@ -48,7 +48,7 @@ bits.
 ## Implementation
 
 - One `N*width`-bit register vector; each register takes its predecessor (or `data_in`) when its enable is high, otherwise holds.
-- Since circt-abc does not retime, where logic sits relative to the registers is the instantiating design's choice.
+- Since circt-abc's default flow does not retime ([retiming](../retiming.md)), where logic sits relative to the registers is the instantiating design's choice.
 
 ## Verification
 

@@ -62,8 +62,9 @@ gate side uses the real cell functions.
   drive X into the inputs. The first pilot run hit exactly this, on the
   signed divider.
 - **Sequential blocks.** `equiv_make`/`equiv_simple`/`equiv_induct`.
-  The flow does not retime or re-encode state, so the registers
-  correspond. Blocks whose induction does not close (the FIFO's
+  The default flow does not retime or re-encode state, so the registers
+  correspond. (A retimed run, `syn.retime.enable`, is proved by circt-abc's
+  own `syn.retime.verify` instead: [retiming.md](retiming.md).) Blocks whose induction does not close (the FIFO's
   memory) get a bounded proof from reset, reported as `BOUNDED(n)`,
   never as PASS, plus a gate-level random simulation.
 - **SAT timeouts.** Wide multipliers and dividers do not finish in

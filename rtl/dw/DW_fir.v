@@ -12,7 +12,7 @@
 //   rst_n: asynchronous, active low; clears the coefficients, the sample
 //   delay line and data_out.
 // Architecture: direct form, one multiplier per tap and a chain of adders in
-// front of the output register (circt-abc does not retime).
+// front of the output register (circt-abc does not retime by default).
 module DW_fir #(parameter data_in_width = 8, parameter coef_width = 8,
                 parameter data_out_width = 16, parameter order = 6) (
   input                       clk,

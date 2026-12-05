@@ -6,7 +6,7 @@
 // are valid while arrive = 1. no_pm = 1: no flow control (accept_n is
 // ignored, the pipeline never stalls). rst_mode = 0: asynchronous, 1:
 // synchronous rst_n. op_iso_mode is accepted and ignored.
-// circt-abc does not retime: the registers sit after the logic.
+// circt-abc does not retime by default: the registers sit after the logic.
 module DW_lp_piped_fp_sum3 #(
   parameter sig_width = 23, parameter exp_width = 8, parameter ieee_compliance = 0,
   parameter arch_type = 0, parameter op_iso_mode = 0, parameter id_width = 8,

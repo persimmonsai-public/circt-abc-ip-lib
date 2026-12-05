@@ -1,0 +1,4312 @@
+[
+ {
+  "ip": "DW02_mult_2_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 32,
+   "area": 228.716,
+   "cells": 1849,
+   "min_period_ps": 996.19,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 95.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 96,
+   "area": 181.477,
+   "cells": 1309,
+   "min_period_ps": 701.57,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt19_bit0 -> PRODUCT[31]",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 483,
+     "period_after_levels": 21,
+     "period_before_levels": 42,
+     "registers_after": 96,
+     "registers_before": 32,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_2_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_2_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_2_stage: FAIL (frame 1, bmc)  (results-retime/runs/asap7/DW02_mult_2_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 64.1
+  }
+ },
+ {
+  "ip": "DW02_mult_2_stage",
+  "params": {
+   "A_width": 6,
+   "B_width": 10
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 60.376,
+   "cells": 489,
+   "min_period_ps": 612.24,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 18.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 69.824,
+   "cells": 523,
+   "min_period_ps": 422.54,
+   "critical_path": "B[0] -> u_pipe_g_reg_r_bit0_rt31_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 879,
+     "nodes_moved": 164,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 43,
+     "registers_before": 16,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_2_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_2_stage_A_width6_B_width10/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_2_stage: FAIL (frame 1, bmc)  (results-retime/runs/asap7/DW02_mult_2_stage_A_width6_B_width10/on/retime_verify/control_delay)"
+   },
+   "seconds": 45.6
+  }
+ },
+ {
+  "ip": "DW02_mult_2_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 56.833,
+   "cells": 456,
+   "min_period_ps": 607.58,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 18.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 69.765,
+   "cells": 527,
+   "min_period_ps": 403.06,
+   "critical_path": "B[7] -> u_pipe_g_reg_r_bit0_rt10_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 164,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 43,
+     "registers_before": 16,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_2_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_2_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_2_stage: FAIL (frame 1, bmc)  (results-retime/runs/asap7/DW02_mult_2_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 47.6
+  }
+ },
+ {
+  "ip": "DW02_mult_3_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 64,
+   "area": 239.608,
+   "cells": 1917,
+   "min_period_ps": 996.17,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 89.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 248,
+   "area": 231.589,
+   "cells": 1587,
+   "min_period_ps": 481.31,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt106_bit0 -> PRODUCT[31]",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 938,
+     "period_after_levels": 14,
+     "period_before_levels": 42,
+     "registers_after": 248,
+     "registers_before": 64,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_3_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_3_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_3_stage: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW02_mult_3_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 473.1
+  }
+ },
+ {
+  "ip": "DW02_mult_3_stage",
+  "params": {
+   "A_width": 6,
+   "B_width": 10
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 32,
+   "area": 66.149,
+   "cells": 526,
+   "min_period_ps": 615.68,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 21.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 92,
+   "area": 85.249,
+   "cells": 585,
+   "min_period_ps": 337.49,
+   "critical_path": "B[1] -> u_pipe_g_reg_r_bit0_rt21_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 879,
+     "nodes_moved": 272,
+     "period_after_levels": 12,
+     "period_before_levels": 34,
+     "registers_after": 92,
+     "registers_before": 32,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_3_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_3_stage_A_width6_B_width10/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_3_stage: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW02_mult_3_stage_A_width6_B_width10/on/retime_verify/control_delay)"
+   },
+   "seconds": 74.7
+  }
+ },
+ {
+  "ip": "DW02_mult_3_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 32,
+   "area": 62.14,
+   "cells": 489,
+   "min_period_ps": 581.26,
+   "critical_path": "B[7] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 19.5
+  },
+  "on": {
+   "ok": true,
+   "flops": 92,
+   "area": 85.876,
+   "cells": 610,
+   "min_period_ps": 366.0,
+   "critical_path": "B[7] -> u_pipe_g_reg_r_bit0_rt12_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 272,
+     "period_after_levels": 12,
+     "period_before_levels": 34,
+     "registers_after": 92,
+     "registers_before": 32,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_3_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_3_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_3_stage: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW02_mult_3_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 72.9
+  }
+ },
+ {
+  "ip": "DW02_mult_4_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 96,
+   "area": 250.339,
+   "cells": 1981,
+   "min_period_ps": 996.17,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 84.6
+  },
+  "on": {
+   "ok": true,
+   "flops": 315,
+   "area": 251.899,
+   "cells": 1622,
+   "min_period_ps": 416.68,
+   "critical_path": "B[1] -> u_pipe_g_reg_r_bit0_rt27_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 1225,
+     "period_after_levels": 11,
+     "period_before_levels": 42,
+     "registers_after": 315,
+     "registers_before": 96,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_4_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_4_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_4_stage: FAIL (frame 3, bmc)  (results-retime/runs/asap7/DW02_mult_4_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 678.3
+  }
+ },
+ {
+  "ip": "DW02_mult_4_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 48,
+   "area": 67.564,
+   "cells": 520,
+   "min_period_ps": 607.58,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 18.3
+  },
+  "on": {
+   "ok": true,
+   "flops": 160,
+   "area": 108.636,
+   "cells": 716,
+   "min_period_ps": 282.45,
+   "critical_path": "B[0] -> u_pipe_g_reg_r_bit0_rt29_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 377,
+     "period_after_levels": 9,
+     "period_before_levels": 34,
+     "registers_after": 160,
+     "registers_before": 48,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_4_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_4_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_4_stage: FAIL (frame 3, bmc)  (results-retime/runs/asap7/DW02_mult_4_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 133.4
+  }
+ },
+ {
+  "ip": "DW02_mult_5_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 128,
+   "area": 260.851,
+   "cells": 2037,
+   "min_period_ps": 1008.52,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 95.5
+  },
+  "on": {
+   "ok": true,
+   "flops": 453,
+   "area": 295.989,
+   "cells": 1858,
+   "min_period_ps": 426.13,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt0_bit0 -> u_pipe_g_reg_r_bit0_rt284_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 1476,
+     "period_after_levels": 9,
+     "period_before_levels": 42,
+     "registers_after": 453,
+     "registers_before": 128,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_5_stage: PROVED (dprove)  (results-retime/runs/asap7/DW02_mult_5_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_5_stage: FAIL (frame 4, bmc)  (results-retime/runs/asap7/DW02_mult_5_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 1310.3
+  }
+ },
+ {
+  "ip": "DW02_mult_5_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 64,
+   "area": 72.871,
+   "cells": 553,
+   "min_period_ps": 581.26,
+   "critical_path": "B[7] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 21.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 209,
+   "area": 125.869,
+   "cells": 801,
+   "min_period_ps": 238.13,
+   "critical_path": "B[1] -> u_pipe_g_reg_r_bit0_rt8_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 457,
+     "period_after_levels": 7,
+     "period_before_levels": 34,
+     "registers_after": 209,
+     "registers_before": 64,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_5_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_5_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_5_stage: FAIL (frame 4, bmc)  (results-retime/runs/asap7/DW02_mult_5_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 306.8
+  }
+ },
+ {
+  "ip": "DW02_mult_6_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 160,
+   "area": 271.64,
+   "cells": 2105,
+   "min_period_ps": 996.19,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 92.5
+  },
+  "on": {
+   "ok": true,
+   "flops": 575,
+   "area": 332.716,
+   "cells": 1999,
+   "min_period_ps": 370.68,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt0_bit0 -> u_pipe_g_reg_r_bit0_rt366_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 1705,
+     "period_after_levels": 7,
+     "period_before_levels": 42,
+     "registers_after": 575,
+     "registers_before": 160,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_6_stage: PROVED (dprove)  (results-retime/runs/asap7/DW02_mult_6_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_6_stage: FAIL (frame 5, dprove)  (results-retime/runs/asap7/DW02_mult_6_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 1826.1
+  }
+ },
+ {
+  "ip": "DW02_mult_6_stage",
+  "params": {
+   "A_width": 7,
+   "B_width": 5
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 60,
+   "area": 44.775,
+   "cells": 329,
+   "min_period_ps": 505.23,
+   "critical_path": "B[4] -> u_pipe2Fg_reg_r_bit10",
+   "seconds": 12.2
+  },
+  "on": {
+   "ok": true,
+   "flops": 175,
+   "area": 85.716,
+   "cells": 517,
+   "min_period_ps": 203.14,
+   "critical_path": "B[4] -> u_pipe_g_reg_r_bit0_rt11_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 473,
+     "nodes_moved": 295,
+     "period_after_levels": 5,
+     "period_before_levels": 30,
+     "registers_after": 175,
+     "registers_before": 60,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_6_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_6_stage_A_width7_B_width5/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_6_stage: FAIL (frame 5, bmc)  (results-retime/runs/asap7/DW02_mult_6_stage_A_width7_B_width5/on/retime_verify/control_delay)"
+   },
+   "seconds": 35.0
+  }
+ },
+ {
+  "ip": "DW02_mult_6_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 80,
+   "area": 78.295,
+   "cells": 584,
+   "min_period_ps": 607.58,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 21.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 257,
+   "area": 139.735,
+   "cells": 882,
+   "min_period_ps": 236.29,
+   "critical_path": "B[0] -> u_pipe_g_reg_r_bit0_rt30_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 507,
+     "period_after_levels": 6,
+     "period_before_levels": 34,
+     "registers_after": 257,
+     "registers_before": 80,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_6_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW02_mult_6_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_6_stage: FAIL (frame 5, bmc)  (results-retime/runs/asap7/DW02_mult_6_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 568.6
+  }
+ },
+ {
+  "ip": "CW_mult_n_stage",
+  "params": {
+   "wA": 4,
+   "wB": 4,
+   "stages": 1
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 9.812,
+   "cells": 90,
+   "min_period_ps": 360.75,
+   "critical_path": "B[3] -> Z[6]",
+   "seconds": 6.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 11.897,
+   "cells": 102,
+   "min_period_ps": 357.82,
+   "critical_path": "B[0] -> Z[7]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv CW_mult_n_stage: PROVED (combinational, iprove)  (results-retime/runs/asap7/CW_mult_n_stage_wA4_wB4_stages1/on/retime_verify/proof)",
+    "control_delay": "control[delay] CW_mult_n_stage: FAIL (frame 0, bmc)  (results-retime/runs/asap7/CW_mult_n_stage_wA4_wB4_stages1/on/retime_verify/control_delay)"
+   },
+   "seconds": 22.3
+  }
+ },
+ {
+  "ip": "CW_mult_n_stage",
+  "params": {
+   "wA": 8,
+   "wB": 8,
+   "stages": 2
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 56.833,
+   "cells": 456,
+   "min_period_ps": 607.58,
+   "critical_path": "B[1] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 19.2
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 69.765,
+   "cells": 527,
+   "min_period_ps": 403.06,
+   "critical_path": "B[7] -> u_pipe_g_reg_r_bit0_rt10_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 164,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 43,
+     "registers_before": 16,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv CW_mult_n_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/CW_mult_n_stage_wA8_wB8_stages2/on/retime_verify/proof)",
+    "control_delay": "control[delay] CW_mult_n_stage: FAIL (frame 1, bmc)  (results-retime/runs/asap7/CW_mult_n_stage_wA8_wB8_stages2/on/retime_verify/control_delay)"
+   },
+   "seconds": 42.5
+  }
+ },
+ {
+  "ip": "CW_mult_n_stage",
+  "params": {
+   "wA": 6,
+   "wB": 7,
+   "stages": 4
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 39,
+   "area": 46.437,
+   "cells": 363,
+   "min_period_ps": 520.49,
+   "critical_path": "B[6] -> u_pipe2Fg_reg_r_bit12",
+   "seconds": 10.6
+  },
+  "on": {
+   "ok": true,
+   "flops": 117,
+   "area": 74.46,
+   "cells": 497,
+   "min_period_ps": 272.12,
+   "critical_path": "B[0] -> u_pipe_g_reg_r_bit0_rt35_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 566,
+     "nodes_moved": 259,
+     "period_after_levels": 8,
+     "period_before_levels": 30,
+     "registers_after": 117,
+     "registers_before": 39,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv CW_mult_n_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/CW_mult_n_stage_wA6_wB7_stages4/on/retime_verify/proof)",
+    "control_delay": "control[delay] CW_mult_n_stage: FAIL (frame 3, bmc)  (results-retime/runs/asap7/CW_mult_n_stage_wA6_wB7_stages4/on/retime_verify/control_delay)"
+   },
+   "seconds": 33.6
+  }
+ },
+ {
+  "ip": "DW_mult_pipe",
+  "params": {
+   "a_width": 4,
+   "b_width": 4,
+   "num_stages": 1,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 9.812,
+   "cells": 91,
+   "min_period_ps": 360.75,
+   "critical_path": "b[3] -> product[6]",
+   "seconds": 6.2
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 11.897,
+   "cells": 102,
+   "min_period_ps": 357.82,
+   "critical_path": "b[0] -> product[7]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv DW_mult_pipe: PROVED (combinational, iprove)  (results-retime/runs/asap7/DW_mult_pipe_a_width4_b_width4_num_stages1_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_mult_pipe: FAIL (frame 1, bmc)  (results-retime/runs/asap7/DW_mult_pipe_a_width4_b_width4_num_stages1_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 19.6
+  }
+ },
+ {
+  "ip": "DW_mult_pipe",
+  "params": {
+   "a_width": 6,
+   "b_width": 10,
+   "num_stages": 4,
+   "stall_mode": 0,
+   "rst_mode": 2,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 48,
+   "area": 73.25,
+   "cells": 565,
+   "min_period_ps": 660.42,
+   "critical_path": "b[0] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 17.6
+  },
+  "on": {
+   "ok": true,
+   "flops": 137,
+   "area": 104.057,
+   "cells": 722,
+   "min_period_ps": 317.6,
+   "critical_path": "b[0] -> u_pipe_g_reg_r_bit0_rt36_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 927,
+     "nodes_moved": 362,
+     "period_after_levels": 10,
+     "period_before_levels": 35,
+     "registers_after": 137,
+     "registers_before": 48,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_mult_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_mult_pipe_a_width6_b_width10_num_stages4_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_mult_pipe: FAIL (frame 4, bmc)  (results-retime/runs/asap7/DW_mult_pipe_a_width6_b_width10_num_stages4_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 93.6
+  }
+ },
+ {
+  "ip": "DW_mult_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 61.134,
+   "cells": 494,
+   "min_period_ps": 670.79,
+   "critical_path": "rst_n -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 15.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 80.35,
+   "cells": 607,
+   "min_period_ps": 448.93,
+   "critical_path": "rst_n -> u_pipe_g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 879,
+     "nodes_moved": 164,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 43,
+     "registers_before": 16,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_mult_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_mult_pipe_a_width8_b_width8_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_mult_pipe: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_mult_pipe_a_width8_b_width8_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 40.3
+  }
+ },
+ {
+  "ip": "DW_mult_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "num_stages": 3,
+   "stall_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 1
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 32,
+   "area": 69.022,
+   "cells": 557,
+   "min_period_ps": 636.38,
+   "critical_path": "b[7] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 18.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 92,
+   "area": 105.341,
+   "cells": 780,
+   "min_period_ps": 566.52,
+   "critical_path": "en -> u_pipe_g_reg_r_bit0_rt78_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 272,
+     "period_after_levels": 12,
+     "period_before_levels": 34,
+     "registers_after": 92,
+     "registers_before": 32,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_mult_pipe: PROVED (bmc 20 + 4-induction)  (results-retime/runs/asap7/DW_mult_pipe_a_width8_b_width8_num_stages3_stall_mode1_rst_mode0_op_iso_mode1/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_mult_pipe: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_mult_pipe_a_width8_b_width8_num_stages3_stall_mode1_rst_mode0_op_iso_mode1/on/retime_verify/control_delay)"
+   },
+   "seconds": 99.0
+  }
+ },
+ {
+  "ip": "DW_div_pipe",
+  "params": {
+   "a_width": 4,
+   "b_width": 7,
+   "tc_mode": 1,
+   "rem_mode": 0,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 12,
+   "area": 16.869,
+   "cells": 148,
+   "min_period_ps": 614.09,
+   "critical_path": "b[6] -> u_pipe2Fg_reg_r_bit5",
+   "seconds": 9.7
+  },
+  "on": {
+   "ok": true,
+   "flops": 45,
+   "area": 37.777,
+   "cells": 288,
+   "min_period_ps": 622.42,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt13_bit0 -> remainder[6]",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 579,
+     "nodes_moved": 257,
+     "period_after_levels": 36,
+     "period_before_levels": 72,
+     "registers_after": 45,
+     "registers_before": 12,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_div_pipe: PROVED (bmc 20 + 4-induction)  (results-retime/runs/asap7/DW_div_pipe_a_width4_b_width7_tc_mode1_rem_mode0_num_stages2_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_div_pipe: FAIL (frame 1, bmc)  (results-retime/runs/asap7/DW_div_pipe_a_width4_b_width7_tc_mode1_rem_mode0_num_stages2_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 17.8
+  }
+ },
+ {
+  "ip": "DW_div_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 4,
+   "tc_mode": 1,
+   "rem_mode": 0,
+   "num_stages": 3,
+   "stall_mode": 0,
+   "rst_mode": 2,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 26,
+   "area": 27.95,
+   "cells": 217,
+   "min_period_ps": 1030.38,
+   "critical_path": "a[4] -> u_pipe2Fg_reg_r_bit3",
+   "seconds": 7.7
+  },
+  "on": {
+   "ok": true,
+   "flops": 104,
+   "area": 64.079,
+   "cells": 446,
+   "min_period_ps": 623.8,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt28_bit0 -> u_pipe_g_reg_r_bit0_rt60_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 709,
+     "nodes_moved": 410,
+     "period_after_levels": 44,
+     "period_before_levels": 129,
+     "registers_after": 104,
+     "registers_before": 26,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_div_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_div_pipe_a_width8_b_width4_tc_mode1_rem_mode0_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_div_pipe: FAIL (frame 3, bmc)  (results-retime/runs/asap7/DW_div_pipe_a_width8_b_width4_tc_mode1_rem_mode0_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 20.6
+  }
+ },
+ {
+  "ip": "DW_div_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "tc_mode": 1,
+   "rem_mode": 1,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 17,
+   "area": 35.386,
+   "cells": 299,
+   "min_period_ps": 1453.64,
+   "critical_path": "b[4] -> u_pipe2Fg_reg_r_bit8",
+   "seconds": 9.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 65,
+   "area": 65.814,
+   "cells": 510,
+   "min_period_ps": 1254.51,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt34_bit0 -> remainder[7]",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 1045,
+     "nodes_moved": 501,
+     "period_after_levels": 60,
+     "period_before_levels": 120,
+     "registers_after": 65,
+     "registers_before": 17,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_div_pipe: PROVED (bmc 20 + 4-induction)  (results-retime/runs/asap7/DW_div_pipe_a_width8_b_width8_tc_mode1_rem_mode1_num_stages2_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_div_pipe: FAIL (frame 1, bmc)  (results-retime/runs/asap7/DW_div_pipe_a_width8_b_width8_tc_mode1_rem_mode1_num_stages2_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 28.7
+  }
+ },
+ {
+  "ip": "DW_div_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "tc_mode": 0,
+   "rem_mode": 1,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 17,
+   "area": 31.128,
+   "cells": 259,
+   "min_period_ps": 1320.67,
+   "critical_path": "rst_n -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 6.3
+  },
+  "on": {
+   "ok": true,
+   "flops": 56,
+   "area": 60.799,
+   "cells": 399,
+   "min_period_ps": 1159.14,
+   "critical_path": "rst_n -> u_pipe_g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 843,
+     "nodes_moved": 393,
+     "period_after_levels": 54,
+     "period_before_levels": 107,
+     "registers_after": 56,
+     "registers_before": 17,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_div_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_div_pipe_a_width8_b_width8_tc_mode0_rem_mode1_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_div_pipe: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_div_pipe_a_width8_b_width8_tc_mode0_rem_mode1_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 24.2
+  }
+ },
+ {
+  "ip": "DW_sqrt_pipe",
+  "params": {
+   "width": 8,
+   "tc_mode": 0,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 4,
+   "area": 5.161,
+   "cells": 43,
+   "min_period_ps": 266.3,
+   "critical_path": "rst_n -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 4.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 19,
+   "area": 15.207,
+   "cells": 104,
+   "min_period_ps": 245.5,
+   "critical_path": "rst_n -> u_pipe_g_reg_r_bit0_rt10_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 126,
+     "nodes_moved": 58,
+     "period_after_levels": 15,
+     "period_before_levels": 30,
+     "registers_after": 19,
+     "registers_before": 4,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_sqrt_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_sqrt_pipe_width8_tc_mode0_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_sqrt_pipe: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_sqrt_pipe_width8_tc_mode0_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 18.5
+  }
+ },
+ {
+  "ip": "DW_sqrt_pipe",
+  "params": {
+   "width": 9,
+   "tc_mode": 1,
+   "num_stages": 3,
+   "stall_mode": 0,
+   "rst_mode": 2,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 10,
+   "area": 9.404,
+   "cells": 70,
+   "min_period_ps": 382.02,
+   "critical_path": "a[4] -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 7.3
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 21.812,
+   "cells": 139,
+   "min_period_ps": 295.92,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt12_bit0 -> u_pipe_g_reg_r_bit0_rt28_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 226,
+     "nodes_moved": 133,
+     "period_after_levels": 14,
+     "period_before_levels": 40,
+     "registers_after": 43,
+     "registers_before": 10,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_sqrt_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_sqrt_pipe_width9_tc_mode1_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_sqrt_pipe: FAIL (frame 3, bmc)  (results-retime/runs/asap7/DW_sqrt_pipe_width9_tc_mode1_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 18.9
+  }
+ },
+ {
+  "ip": "DW_sqrt_pipe",
+  "params": {
+   "width": 16,
+   "tc_mode": 0,
+   "num_stages": 4,
+   "stall_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 24,
+   "area": 28.431,
+   "cells": 238,
+   "min_period_ps": 1136.02,
+   "critical_path": "a[15] -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 7.7
+  },
+  "on": {
+   "ok": true,
+   "flops": 97,
+   "area": 66.922,
+   "cells": 492,
+   "min_period_ps": 517.31,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt20_bit0 -> u_pipe_g_reg_r_bit0_rt41_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 555,
+     "nodes_moved": 443,
+     "period_after_levels": 20,
+     "period_before_levels": 78,
+     "registers_after": 97,
+     "registers_before": 24,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_sqrt_pipe: PROVED (bmc 20 + 4-induction)  (results-retime/runs/asap7/DW_sqrt_pipe_width16_tc_mode0_num_stages4_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_sqrt_pipe: FAIL (frame 3, bmc)  (results-retime/runs/asap7/DW_sqrt_pipe_width16_tc_mode0_num_stages4_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 34.3
+  }
+ },
+ {
+  "ip": "DW_prod_sum_pipe",
+  "params": {
+   "a_width": 4,
+   "b_width": 4,
+   "num_inputs": 3,
+   "sum_width": 10,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 10,
+   "area": 43.448,
+   "cells": 381,
+   "min_period_ps": 629.32,
+   "critical_path": "rst_n -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 9.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 34,
+   "area": 65.318,
+   "cells": 497,
+   "min_period_ps": 405.09,
+   "critical_path": "rst_n -> u_pipe_g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 736,
+     "nodes_moved": 118,
+     "period_after_levels": 18,
+     "period_before_levels": 36,
+     "registers_after": 34,
+     "registers_before": 10,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_prod_sum_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_prod_sum_pipe_a_width4_b_width4_num_inputs3_sum_width10_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_prod_sum_pipe: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_prod_sum_pipe_a_width4_b_width4_num_inputs3_sum_width10_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 23.8
+  }
+ },
+ {
+  "ip": "DW_prod_sum_pipe",
+  "params": {
+   "a_width": 6,
+   "b_width": 5,
+   "num_inputs": 2,
+   "sum_width": 8,
+   "num_stages": 3,
+   "stall_mode": 0,
+   "rst_mode": 2,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 34.627,
+   "cells": 271,
+   "min_period_ps": 463.19,
+   "critical_path": "b[9] -> u_pipe2Fg_reg_r_bit7",
+   "seconds": 6.5
+  },
+  "on": {
+   "ok": true,
+   "flops": 65,
+   "area": 53.188,
+   "cells": 387,
+   "min_period_ps": 258.95,
+   "critical_path": "b[4] -> u_pipe_g_reg_r_bit0_rt15_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 491,
+     "nodes_moved": 173,
+     "period_after_levels": 10,
+     "period_before_levels": 28,
+     "registers_after": 65,
+     "registers_before": 16,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_prod_sum_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_prod_sum_pipe_a_width6_b_width5_num_inputs2_sum_width8_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_prod_sum_pipe: FAIL (frame 3, bmc)  (results-retime/runs/asap7/DW_prod_sum_pipe_a_width6_b_width5_num_inputs2_sum_width8_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 20.2
+  }
+ },
+ {
+  "ip": "DW_lp_piped_mult",
+  "params": {
+   "a_width": 4,
+   "b_width": 4,
+   "id_width": 1,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 1,
+   "tc_mode": 0,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 10,
+   "area": 13.851,
+   "cells": 110,
+   "min_period_ps": 421.51,
+   "critical_path": "b[3] -> u_pipe2Fg_pipe_u_regs2Fg_reg_r_bit7",
+   "seconds": 6.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 18,
+   "area": 15.265,
+   "cells": 116,
+   "min_period_ps": 250.0,
+   "critical_path": "a[2] -> u_pipe_g_pipe_u_regs_g_reg_r_bit0_rt8_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 115,
+     "nodes_moved": 31,
+     "period_after_levels": 9,
+     "period_before_levels": 17,
+     "registers_after": 15,
+     "registers_before": 8,
+     "reset": "none",
+     "status": "retimed"
+    },
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 115,
+     "nodes_moved": 1,
+     "period_after_levels": 5,
+     "period_before_levels": 6,
+     "registers_after": 3,
+     "registers_before": 2,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_mult: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_lp_piped_mult_a_width4_b_width4_id_width1_in_reg0_stages1_out_reg1_tc_mode0_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_mult: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_lp_piped_mult_a_width4_b_width4_id_width1_in_reg0_stages1_out_reg1_tc_mode0_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 18.3
+  }
+ },
+ {
+  "ip": "DW_lp_piped_mult",
+  "params": {
+   "a_width": 5,
+   "b_width": 5,
+   "id_width": 3,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 0,
+   "tc_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 17.234,
+   "cells": 150,
+   "min_period_ps": 454.21,
+   "critical_path": "b[4] -> product[9]",
+   "seconds": 7.4
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 14.667,
+   "cells": 132,
+   "min_period_ps": 405.65,
+   "critical_path": "b[4] -> product[8]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_mult: PROVED (combinational, iprove)  (results-retime/runs/asap7/DW_lp_piped_mult_a_width5_b_width5_id_width3_in_reg0_stages1_out_reg0_tc_mode1_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_mult: FAIL (frame 1, bmc)  (results-retime/runs/asap7/DW_lp_piped_mult_a_width5_b_width5_id_width3_in_reg0_stages1_out_reg0_tc_mode1_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 21.5
+  }
+ },
+ {
+  "ip": "DW_lp_piped_mult",
+  "params": {
+   "a_width": 6,
+   "b_width": 9,
+   "id_width": 2,
+   "in_reg": 1,
+   "stages": 2,
+   "out_reg": 1,
+   "tc_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 54,
+   "area": 73.833,
+   "cells": 538,
+   "min_period_ps": 594.4,
+   "critical_path": "b[2] -> u_pipe2Fg_pipe_u_regs2Fg_reg_r_bit14",
+   "seconds": 12.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 146,
+   "area": 103.124,
+   "cells": 691,
+   "min_period_ps": 316.25,
+   "critical_path": "a[5] -> u_pipe_g_pipe_u_pm_v_bit0_rt26_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 936,
+     "nodes_moved": 347,
+     "period_after_levels": 11,
+     "period_before_levels": 36,
+     "registers_after": 146,
+     "registers_before": 54,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_mult: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_lp_piped_mult_a_width6_b_width9_id_width2_in_reg1_stages2_out_reg1_tc_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_mult: FAIL (frame 4, bmc)  (results-retime/runs/asap7/DW_lp_piped_mult_a_width6_b_width9_id_width2_in_reg1_stages2_out_reg1_tc_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 38.4
+  }
+ },
+ {
+  "ip": "DW_lp_piped_mult",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "id_width": 4,
+   "in_reg": 0,
+   "stages": 3,
+   "out_reg": 0,
+   "tc_mode": 0,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 42,
+   "area": 75.058,
+   "cells": 571,
+   "min_period_ps": 657.3,
+   "critical_path": "rst_n -> u_pipe2Fg_pipe_u_pm2Fid_bit0",
+   "seconds": 16.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 96,
+   "area": 78.761,
+   "cells": 504,
+   "min_period_ps": 308.66,
+   "critical_path": "rst_n -> u_pipe_g_pipe_u_pm_id_bit0_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 650,
+     "nodes_moved": 218,
+     "period_after_levels": 12,
+     "period_before_levels": 31,
+     "registers_after": 96,
+     "registers_before": 42,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_mult: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_lp_piped_mult_a_width8_b_width8_id_width4_in_reg0_stages3_out_reg0_tc_mode0_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_mult: FAIL (frame 3, bmc)  (results-retime/runs/asap7/DW_lp_piped_mult_a_width8_b_width8_id_width4_in_reg0_stages3_out_reg0_tc_mode0_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 22.7
+  }
+ },
+ {
+  "ip": "DW_lp_piped_fp_add",
+  "params": {
+   "sig_width": 2,
+   "exp_width": 3,
+   "ieee_compliance": 1,
+   "op_iso_mode": 0,
+   "id_width": 1,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 0,
+   "no_pm": 0,
+   "rst_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 29.335,
+   "cells": 309,
+   "min_period_ps": 1484.14,
+   "critical_path": "a[0] -> status[0]",
+   "seconds": 7.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 21.156,
+   "cells": 203,
+   "min_period_ps": 792.61,
+   "critical_path": "b[0] -> z[1]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_fp_add: PROVED (combinational, iprove)  (results-retime/runs/asap7/DW_lp_piped_fp_add_sig_width2_exp_width3_ieee_compliance1_op_iso_mode0_id_width1_in_reg0_stages1_out_reg0_no_pm0_rst_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_fp_add: FAIL (frame 1, bmc)  (results-retime/runs/asap7/DW_lp_piped_fp_add_sig_width2_exp_width3_ieee_compliance1_op_iso_mode0_id_width1_in_reg0_stages1_out_reg0_no_pm0_rst_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 24.8
+  }
+ },
+ {
+  "ip": "DW_lp_piped_fp_add",
+  "params": {
+   "sig_width": 3,
+   "exp_width": 4,
+   "ieee_compliance": 1,
+   "op_iso_mode": 0,
+   "id_width": 4,
+   "in_reg": 0,
+   "stages": 2,
+   "out_reg": 1,
+   "no_pm": 0,
+   "rst_mode": 1
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 42,
+   "area": 60.23,
+   "cells": 523,
+   "min_period_ps": 1765.14,
+   "critical_path": "b[1] -> u_pipe2Fg_pipe_u_regs2Fg_reg_r_bit8",
+   "seconds": 9.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 134,
+   "area": 89.084,
+   "cells": 649,
+   "min_period_ps": 591.82,
+   "critical_path": "u_pipe_g_pipe_u_pm_v_bit0_rt17_bit0 -> u_pipe_g_pipe_u_pm_v_bit0_rt79_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 1153,
+     "nodes_moved": 713,
+     "period_after_levels": 46,
+     "period_before_levels": 135,
+     "registers_after": 134,
+     "registers_before": 42,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_fp_add: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_lp_piped_fp_add_sig_width3_exp_width4_ieee_compliance1_op_iso_mode0_id_width4_in_reg0_stages2_out_reg1_no_pm0_rst_mode1/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_fp_add: FAIL (frame 3, bmc)  (results-retime/runs/asap7/DW_lp_piped_fp_add_sig_width3_exp_width4_ieee_compliance1_op_iso_mode0_id_width4_in_reg0_stages2_out_reg1_no_pm0_rst_mode1/on/retime_verify/control_delay)"
+   },
+   "seconds": 28.3
+  }
+ },
+ {
+  "ip": "DW_piped_mac",
+  "params": {
+   "a_width": 4,
+   "b_width": 7,
+   "acc_width": 11,
+   "tc": 1,
+   "pipe_reg": 7,
+   "id_width": 3,
+   "no_pm": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 63,
+   "area": 67.724,
+   "cells": 479,
+   "min_period_ps": 639.86,
+   "critical_path": "rst_n -> acc_q_bit0",
+   "seconds": 10.6
+  },
+  "on": {
+   "ok": true,
+   "flops": 127,
+   "area": 96.243,
+   "cells": 582,
+   "min_period_ps": 564.38,
+   "critical_path": "rst_n -> acc_q_bit0_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 712,
+     "nodes_moved": 185,
+     "period_after_levels": 21,
+     "period_before_levels": 33,
+     "registers_after": 100,
+     "registers_before": 52,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 812,
+     "nodes_moved": 73,
+     "period_after_levels": 11,
+     "period_before_levels": 21,
+     "registers_after": 27,
+     "registers_before": 11,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_piped_mac: PROVED (bmc 20 + 4-induction)  (results-retime/runs/asap7/DW_piped_mac_a_width4_b_width7_acc_width11_tc1_pipe_reg7_id_width3_no_pm0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_piped_mac: FAIL (frame 5, bmc)  (results-retime/runs/asap7/DW_piped_mac_a_width4_b_width7_acc_width11_tc1_pipe_reg7_id_width3_no_pm0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 27.5
+  }
+ },
+ {
+  "ip": "DW_piped_mac",
+  "params": {
+   "a_width": 5,
+   "b_width": 5,
+   "acc_width": 12,
+   "tc": 0,
+   "pipe_reg": 4,
+   "id_width": 2,
+   "no_pm": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 29,
+   "area": 40.824,
+   "cells": 299,
+   "min_period_ps": 598.08,
+   "critical_path": "rst_n -> acc_q_bit0",
+   "seconds": 7.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 61,
+   "area": 49.951,
+   "cells": 319,
+   "min_period_ps": 375.38,
+   "critical_path": "rst_n -> acc_q_bit0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 311,
+     "nodes_moved": 90,
+     "period_after_levels": 16,
+     "period_before_levels": 31,
+     "registers_after": 27,
+     "registers_before": 12,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 338,
+     "nodes_moved": 58,
+     "period_after_levels": 10,
+     "period_before_levels": 16,
+     "registers_after": 28,
+     "registers_before": 11,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 366,
+     "period_after_levels": 3,
+     "period_before_levels": 3,
+     "registers_after": 6,
+     "registers_before": 6,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_piped_mac: PROVED (bmc 20 + 4-induction)  (results-retime/runs/asap7/DW_piped_mac_a_width5_b_width5_acc_width12_tc0_pipe_reg4_id_width2_no_pm1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_piped_mac: FAIL (frame 3, bmc)  (results-retime/runs/asap7/DW_piped_mac_a_width5_b_width5_acc_width12_tc0_pipe_reg4_id_width2_no_pm1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 24.0
+  }
+ },
+ {
+  "ip": "DW_piped_mac",
+  "params": {
+   "a_width": 6,
+   "b_width": 5,
+   "acc_width": 14,
+   "tc": 1,
+   "pipe_reg": 3,
+   "id_width": 2,
+   "no_pm": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 47,
+   "area": 57.649,
+   "cells": 420,
+   "min_period_ps": 674.87,
+   "critical_path": "rst_n -> acc_q_bit0",
+   "seconds": 8.4
+  },
+  "on": {
+   "ok": true,
+   "flops": 100,
+   "area": 83.062,
+   "cells": 519,
+   "min_period_ps": 539.29,
+   "critical_path": "rst_n -> acc_q_bit0_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 646,
+     "nodes_moved": 189,
+     "period_after_levels": 23,
+     "period_before_levels": 38,
+     "registers_after": 73,
+     "registers_before": 33,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 719,
+     "nodes_moved": 88,
+     "period_after_levels": 12,
+     "period_before_levels": 23,
+     "registers_after": 27,
+     "registers_before": 14,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_piped_mac: PROVED (bmc 20 + 4-induction)  (results-retime/runs/asap7/DW_piped_mac_a_width6_b_width5_acc_width14_tc1_pipe_reg3_id_width2_no_pm0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_piped_mac: FAIL (frame 4, bmc)  (results-retime/runs/asap7/DW_piped_mac_a_width6_b_width5_acc_width14_tc1_pipe_reg3_id_width2_no_pm0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 26.7
+  }
+ },
+ {
+  "ip": "DW_piped_mac",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "acc_width": 16,
+   "tc": 0,
+   "pipe_reg": 0,
+   "id_width": 1,
+   "no_pm": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 18,
+   "area": 68.016,
+   "cells": 530,
+   "min_period_ps": 680.71,
+   "critical_path": "rst_n -> acc_q_bit0",
+   "seconds": 17.3
+  },
+  "on": {
+   "ok": true,
+   "flops": 47,
+   "area": 66.733,
+   "cells": 484,
+   "min_period_ps": 486.78,
+   "critical_path": "rst_n -> acc_q_bit0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 677,
+     "nodes_moved": 177,
+     "period_after_levels": 20,
+     "period_before_levels": 39,
+     "registers_after": 45,
+     "registers_before": 16,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 722,
+     "period_after_levels": 5,
+     "period_before_levels": 5,
+     "registers_after": 1,
+     "registers_before": 1,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 722,
+     "period_after_levels": 0,
+     "period_before_levels": 0,
+     "registers_after": 1,
+     "registers_before": 1,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_piped_mac: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_piped_mac_a_width8_b_width8_acc_width16_tc0_pipe_reg0_id_width1_no_pm0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_piped_mac: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_piped_mac_a_width8_b_width8_acc_width16_tc0_pipe_reg0_id_width1_no_pm0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 22.4
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 3,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 0,
+   "rst_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 0.0,
+   "cells": 0,
+   "min_period_ps": 90.69,
+   "critical_path": "data_in[0] -> data_out[0]",
+   "seconds": 5.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 0.0,
+   "cells": 0,
+   "min_period_ps": 90.69,
+   "critical_path": "data_in[0] -> data_out[0]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (combinational, iprove)  (results-retime/runs/asap7/DW_pl_reg_width3_in_reg0_stages1_out_reg0_rst_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 1, bmc)  (results-retime/runs/asap7/DW_pl_reg_width3_in_reg0_stages1_out_reg0_rst_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 15.9
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 8,
+   "in_reg": 0,
+   "stages": 4,
+   "out_reg": 0,
+   "rst_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 24,
+   "area": 14.113,
+   "cells": 89,
+   "min_period_ps": 121.2,
+   "critical_path": "rst_n -> g_reg_r_bit0",
+   "seconds": 6.3
+  },
+  "on": {
+   "ok": true,
+   "flops": 24,
+   "area": 14.113,
+   "cells": 89,
+   "min_period_ps": 122.77,
+   "critical_path": "rst_n -> g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 98,
+     "period_after_levels": 3,
+     "period_before_levels": 3,
+     "registers_after": 24,
+     "registers_before": 24,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_pl_reg_width8_in_reg0_stages4_out_reg0_rst_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 4, bmc)  (results-retime/runs/asap7/DW_pl_reg_width8_in_reg0_stages4_out_reg0_rst_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 22.6
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 12,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 1,
+   "rst_mode": 0
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 12,
+   "area": 7.173,
+   "cells": 49,
+   "min_period_ps": 114.37,
+   "critical_path": "rst_n -> g_reg_r_bit0",
+   "seconds": 7.3
+  },
+  "on": {
+   "ok": true,
+   "flops": 12,
+   "area": 7.173,
+   "cells": 49,
+   "min_period_ps": 116.27,
+   "critical_path": "rst_n -> g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 2,
+     "period_after_levels": 0,
+     "period_before_levels": 0,
+     "registers_after": 12,
+     "registers_before": 12,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_pl_reg_width12_in_reg0_stages1_out_reg1_rst_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_pl_reg_width12_in_reg0_stages1_out_reg1_rst_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 16.8
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 4,
+   "in_reg": 1,
+   "stages": 1,
+   "out_reg": 0,
+   "rst_mode": 1
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 4,
+   "area": 2.901,
+   "cells": 18,
+   "min_period_ps": 143.88,
+   "critical_path": "rst_n -> g_reg_r_bit0",
+   "seconds": 7.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 4,
+   "area": 2.231,
+   "cells": 15,
+   "min_period_ps": 135.61,
+   "critical_path": "enable -> g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 6,
+     "period_after_levels": 1,
+     "period_before_levels": 1,
+     "registers_after": 4,
+     "registers_before": 4,
+     "reset": "none",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (bmc 20 + 1-induction)  (results-retime/runs/asap7/DW_pl_reg_width4_in_reg1_stages1_out_reg0_rst_mode1/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_pl_reg_width4_in_reg1_stages1_out_reg0_rst_mode1/on/retime_verify/control_delay)"
+   },
+   "seconds": 18.0
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 5,
+   "in_reg": 1,
+   "stages": 3,
+   "out_reg": 1,
+   "rst_mode": 1
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 20,
+   "area": 13.72,
+   "cells": 83,
+   "min_period_ps": 209.72,
+   "critical_path": "rst_n -> g_reg_r_bit0",
+   "seconds": 6.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 20,
+   "area": 11.839,
+   "cells": 85,
+   "min_period_ps": 130.1,
+   "critical_path": "enable[0] -> g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 80,
+     "period_after_levels": 3,
+     "period_before_levels": 3,
+     "registers_after": 20,
+     "registers_before": 20,
+     "reset": "none",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_pl_reg_width5_in_reg1_stages3_out_reg1_rst_mode1/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 5, bmc)  (results-retime/runs/asap7/DW_pl_reg_width5_in_reg1_stages3_out_reg1_rst_mode1/on/retime_verify/control_delay)"
+   },
+   "seconds": 20.8
+  }
+ },
+ {
+  "ip": "DW_fir",
+  "params": {
+   "data_in_width": 4,
+   "coef_width": 5,
+   "data_out_width": 9,
+   "order": 2
+  },
+  "lib": "asap7",
+  "off": {
+   "ok": true,
+   "flops": 23,
+   "area": 49.12,
+   "cells": 372,
+   "min_period_ps": 591.09,
+   "critical_path": "rst_n -> acc_bit0",
+   "seconds": 8.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 59,
+   "area": 64.866,
+   "cells": 434,
+   "min_period_ps": 411.86,
+   "critical_path": "rst_n -> acc_bit0_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 666,
+     "nodes_moved": 159,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 49,
+     "registers_before": 13,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 715,
+     "period_after_levels": 17,
+     "period_before_levels": 17,
+     "registers_after": 10,
+     "registers_before": 10,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_fir: PROVED (bmc 20 + 2-induction)  (results-retime/runs/asap7/DW_fir_data_in_width4_coef_width5_data_out_width9_order2/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_fir: FAIL (frame 2, bmc)  (results-retime/runs/asap7/DW_fir_data_in_width4_coef_width5_data_out_width9_order2/on/retime_verify/control_delay)"
+   },
+   "seconds": 26.8
+  }
+ },
+ {
+  "ip": "DW02_mult_2_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 32,
+   "area": 65.893,
+   "cells": 2065,
+   "min_period_ps": 857.21,
+   "critical_path": "B[5] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 96.7
+  },
+  "on": {
+   "ok": true,
+   "flops": 96,
+   "area": 59.113,
+   "cells": 1471,
+   "min_period_ps": 620.39,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt19_bit0 -> PRODUCT[31]",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 483,
+     "period_after_levels": 21,
+     "period_before_levels": 42,
+     "registers_after": 96,
+     "registers_before": 32,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_2_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_2_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_2_stage: FAIL (frame 1, bmc)  (results-retime/runs/gt3/DW02_mult_2_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 60.2
+  }
+ },
+ {
+  "ip": "DW02_mult_2_stage",
+  "params": {
+   "A_width": 6,
+   "B_width": 10
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 17.836,
+   "cells": 525,
+   "min_period_ps": 529.21,
+   "critical_path": "A[5] -> u_pipe2Fg_reg_r_bit14",
+   "seconds": 12.7
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 23.811,
+   "cells": 594,
+   "min_period_ps": 432.62,
+   "critical_path": "A[5] -> u_pipe_g_reg_r_bit0_rt13_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 879,
+     "nodes_moved": 164,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 43,
+     "registers_before": 16,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_2_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_2_stage_A_width6_B_width10/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_2_stage: FAIL (frame 1, bmc)  (results-retime/runs/gt3/DW02_mult_2_stage_A_width6_B_width10/on/retime_verify/control_delay)"
+   },
+   "seconds": 34.8
+  }
+ },
+ {
+  "ip": "DW02_mult_2_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 16.934,
+   "cells": 488,
+   "min_period_ps": 537.1,
+   "critical_path": "B[7] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 13.6
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 23.865,
+   "cells": 596,
+   "min_period_ps": 409.55,
+   "critical_path": "A[7] -> u_pipe_g_reg_r_bit0_rt16_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 164,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 43,
+     "registers_before": 16,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_2_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_2_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_2_stage: FAIL (frame 1, bmc)  (results-retime/runs/gt3/DW02_mult_2_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 28.1
+  }
+ },
+ {
+  "ip": "DW02_mult_3_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 64,
+   "area": 71.699,
+   "cells": 2097,
+   "min_period_ps": 857.21,
+   "critical_path": "B[5] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 108.5
+  },
+  "on": {
+   "ok": true,
+   "flops": 248,
+   "area": 87.678,
+   "cells": 1719,
+   "min_period_ps": 522.81,
+   "critical_path": "B[15] -> u_pipe_g_reg_r_bit0_rt33_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 938,
+     "period_after_levels": 14,
+     "period_before_levels": 42,
+     "registers_after": 248,
+     "registers_before": 64,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_3_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_3_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_3_stage: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW02_mult_3_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 448.6
+  }
+ },
+ {
+  "ip": "DW02_mult_3_stage",
+  "params": {
+   "A_width": 6,
+   "B_width": 10
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 32,
+   "area": 20.593,
+   "cells": 531,
+   "min_period_ps": 538.54,
+   "critical_path": "A[5] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 13.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 92,
+   "area": 32.708,
+   "cells": 651,
+   "min_period_ps": 364.49,
+   "critical_path": "A[5] -> u_pipe_g_reg_r_bit0_rt9_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 879,
+     "nodes_moved": 272,
+     "period_after_levels": 12,
+     "period_before_levels": 34,
+     "registers_after": 92,
+     "registers_before": 32,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_3_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_3_stage_A_width6_B_width10/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_3_stage: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW02_mult_3_stage_A_width6_B_width10/on/retime_verify/control_delay)"
+   },
+   "seconds": 64.5
+  }
+ },
+ {
+  "ip": "DW02_mult_3_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 32,
+   "area": 19.735,
+   "cells": 506,
+   "min_period_ps": 523.34,
+   "critical_path": "B[0] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 12.5
+  },
+  "on": {
+   "ok": true,
+   "flops": 92,
+   "area": 32.841,
+   "cells": 658,
+   "min_period_ps": 312.64,
+   "critical_path": "A[7] -> u_pipe_g_reg_r_bit0_rt20_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 272,
+     "period_after_levels": 12,
+     "period_before_levels": 34,
+     "registers_after": 92,
+     "registers_before": 32,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_3_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_3_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_3_stage: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW02_mult_3_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 53.4
+  }
+ },
+ {
+  "ip": "DW02_mult_4_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 96,
+   "area": 77.505,
+   "cells": 2129,
+   "min_period_ps": 857.21,
+   "critical_path": "B[5] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 106.3
+  },
+  "on": {
+   "ok": true,
+   "flops": 315,
+   "area": 100.56,
+   "cells": 1773,
+   "min_period_ps": 437.33,
+   "critical_path": "TC -> u_pipe_g_reg_r_bit0_rt34_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 1225,
+     "period_after_levels": 11,
+     "period_before_levels": 42,
+     "registers_after": 315,
+     "registers_before": 96,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_4_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_4_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_4_stage: FAIL (frame 3, bmc)  (results-retime/runs/gt3/DW02_mult_4_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 669.4
+  }
+ },
+ {
+  "ip": "DW02_mult_4_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 48,
+   "area": 22.74,
+   "cells": 520,
+   "min_period_ps": 537.1,
+   "critical_path": "B[7] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 12.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 160,
+   "area": 45.765,
+   "cells": 753,
+   "min_period_ps": 264.05,
+   "critical_path": "A[7] -> u_pipe_g_reg_r_bit0_rt2_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 377,
+     "period_after_levels": 9,
+     "period_before_levels": 34,
+     "registers_after": 160,
+     "registers_before": 48,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_4_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_4_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_4_stage: FAIL (frame 3, bmc)  (results-retime/runs/gt3/DW02_mult_4_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 122.9
+  }
+ },
+ {
+  "ip": "DW02_mult_5_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 128,
+   "area": 83.39,
+   "cells": 2171,
+   "min_period_ps": 859.07,
+   "critical_path": "A[15] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 104.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 453,
+   "area": 126.131,
+   "cells": 1963,
+   "min_period_ps": 600.55,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt0_bit0 -> u_pipe_g_reg_r_bit0_rt282_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 1476,
+     "period_after_levels": 9,
+     "period_before_levels": 42,
+     "registers_after": 453,
+     "registers_before": 128,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_5_stage: PROVED (dprove)  (results-retime/runs/gt3/DW02_mult_5_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_5_stage: FAIL (frame 4, bmc)  (results-retime/runs/gt3/DW02_mult_5_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 1279.4
+  }
+ },
+ {
+  "ip": "DW02_mult_5_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 64,
+   "area": 25.541,
+   "cells": 538,
+   "min_period_ps": 523.34,
+   "critical_path": "B[0] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 11.7
+  },
+  "on": {
+   "ok": true,
+   "flops": 209,
+   "area": 54.747,
+   "cells": 809,
+   "min_period_ps": 245.06,
+   "critical_path": "A[7] -> u_pipe_g_reg_r_bit0_rt47_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 457,
+     "period_after_levels": 7,
+     "period_before_levels": 34,
+     "registers_after": 209,
+     "registers_before": 64,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_5_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_5_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_5_stage: FAIL (frame 4, bmc)  (results-retime/runs/gt3/DW02_mult_5_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 278.7
+  }
+ },
+ {
+  "ip": "DW02_mult_6_stage",
+  "params": {
+   "A_width": 16,
+   "B_width": 16
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 160,
+   "area": 89.117,
+   "cells": 2193,
+   "min_period_ps": 857.21,
+   "critical_path": "B[5] -> u_pipe2Fg_reg_r_bit31",
+   "seconds": 102.6
+  },
+  "on": {
+   "ok": true,
+   "flops": 575,
+   "area": 148.751,
+   "cells": 2117,
+   "min_period_ps": 479.17,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt0_bit0 -> u_pipe_g_reg_r_bit0_rt366_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 2704,
+     "nodes_moved": 1705,
+     "period_after_levels": 7,
+     "period_before_levels": 42,
+     "registers_after": 575,
+     "registers_before": 160,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_6_stage: PROVED (dprove)  (results-retime/runs/gt3/DW02_mult_6_stage_A_width16_B_width16/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_6_stage: FAIL (frame 5, dprove)  (results-retime/runs/gt3/DW02_mult_6_stage_A_width16_B_width16/on/retime_verify/control_delay)"
+   },
+   "seconds": 1812.6
+  }
+ },
+ {
+  "ip": "DW02_mult_6_stage",
+  "params": {
+   "A_width": 7,
+   "B_width": 5
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 60,
+   "area": 17.769,
+   "cells": 294,
+   "min_period_ps": 450.39,
+   "critical_path": "B[4] -> u_pipe2Fg_reg_r_bit11",
+   "seconds": 3.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 175,
+   "area": 40.516,
+   "cells": 499,
+   "min_period_ps": 219.17,
+   "critical_path": "A[0] -> u_pipe_g_reg_r_bit0_rt4_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 473,
+     "nodes_moved": 295,
+     "period_after_levels": 5,
+     "period_before_levels": 30,
+     "registers_after": 175,
+     "registers_before": 60,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_6_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_6_stage_A_width7_B_width5/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_6_stage: FAIL (frame 5, bmc)  (results-retime/runs/gt3/DW02_mult_6_stage_A_width7_B_width5/on/retime_verify/control_delay)"
+   },
+   "seconds": 20.6
+  }
+ },
+ {
+  "ip": "DW02_mult_6_stage",
+  "params": {
+   "A_width": 8,
+   "B_width": 8
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 80,
+   "area": 28.547,
+   "cells": 552,
+   "min_period_ps": 537.1,
+   "critical_path": "B[7] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 13.7
+  },
+  "on": {
+   "ok": true,
+   "flops": 257,
+   "area": 62.542,
+   "cells": 842,
+   "min_period_ps": 248.1,
+   "critical_path": "A[7] -> u_pipe_g_reg_r_bit0_rt15_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 507,
+     "period_after_levels": 6,
+     "period_before_levels": 34,
+     "registers_after": 257,
+     "registers_before": 80,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW02_mult_6_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW02_mult_6_stage_A_width8_B_width8/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW02_mult_6_stage: FAIL (frame 5, bmc)  (results-retime/runs/gt3/DW02_mult_6_stage_A_width8_B_width8/on/retime_verify/control_delay)"
+   },
+   "seconds": 552.7
+  }
+ },
+ {
+  "ip": "CW_mult_n_stage",
+  "params": {
+   "wA": 4,
+   "wB": 4,
+   "stages": 1
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 2.576,
+   "cells": 92,
+   "min_period_ps": 328.23,
+   "critical_path": "B[3] -> Z[7]",
+   "seconds": 3.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 3.097,
+   "cells": 110,
+   "min_period_ps": 307.6,
+   "critical_path": "B[3] -> Z[7]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv CW_mult_n_stage: PROVED (combinational, iprove)  (results-retime/runs/gt3/CW_mult_n_stage_wA4_wB4_stages1/on/retime_verify/proof)",
+    "control_delay": "control[delay] CW_mult_n_stage: FAIL (frame 0, bmc)  (results-retime/runs/gt3/CW_mult_n_stage_wA4_wB4_stages1/on/retime_verify/control_delay)"
+   },
+   "seconds": 8.2
+  }
+ },
+ {
+  "ip": "CW_mult_n_stage",
+  "params": {
+   "wA": 8,
+   "wB": 8,
+   "stages": 2
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 16.934,
+   "cells": 488,
+   "min_period_ps": 537.1,
+   "critical_path": "B[7] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 13.4
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 23.865,
+   "cells": 596,
+   "min_period_ps": 409.55,
+   "critical_path": "A[7] -> u_pipe_g_reg_r_bit0_rt16_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 164,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 43,
+     "registers_before": 16,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv CW_mult_n_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/CW_mult_n_stage_wA8_wB8_stages2/on/retime_verify/proof)",
+    "control_delay": "control[delay] CW_mult_n_stage: FAIL (frame 1, bmc)  (results-retime/runs/gt3/CW_mult_n_stage_wA8_wB8_stages2/on/retime_verify/control_delay)"
+   },
+   "seconds": 31.5
+  }
+ },
+ {
+  "ip": "CW_mult_n_stage",
+  "params": {
+   "wA": 6,
+   "wB": 7,
+   "stages": 4
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 39,
+   "area": 16.088,
+   "cells": 345,
+   "min_period_ps": 483.2,
+   "critical_path": "TC -> u_pipe2Fg_reg_r_bit12",
+   "seconds": 6.2
+  },
+  "on": {
+   "ok": true,
+   "flops": 117,
+   "area": 31.552,
+   "cells": 489,
+   "min_period_ps": 260.95,
+   "critical_path": "A[5] -> u_pipe_g_reg_r_bit0_rt34_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 566,
+     "nodes_moved": 259,
+     "period_after_levels": 8,
+     "period_before_levels": 30,
+     "registers_after": 117,
+     "registers_before": 39,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv CW_mult_n_stage: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/CW_mult_n_stage_wA6_wB7_stages4/on/retime_verify/proof)",
+    "control_delay": "control[delay] CW_mult_n_stage: FAIL (frame 3, bmc)  (results-retime/runs/gt3/CW_mult_n_stage_wA6_wB7_stages4/on/retime_verify/control_delay)"
+   },
+   "seconds": 19.2
+  }
+ },
+ {
+  "ip": "DW_mult_pipe",
+  "params": {
+   "a_width": 4,
+   "b_width": 4,
+   "num_stages": 1,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 2.576,
+   "cells": 93,
+   "min_period_ps": 328.23,
+   "critical_path": "b[3] -> product[7]",
+   "seconds": 2.6
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 3.097,
+   "cells": 110,
+   "min_period_ps": 307.6,
+   "critical_path": "b[3] -> product[7]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv DW_mult_pipe: PROVED (combinational, iprove)  (results-retime/runs/gt3/DW_mult_pipe_a_width4_b_width4_num_stages1_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_mult_pipe: FAIL (frame 1, bmc)  (results-retime/runs/gt3/DW_mult_pipe_a_width4_b_width4_num_stages1_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 3.9
+  }
+ },
+ {
+  "ip": "DW_mult_pipe",
+  "params": {
+   "a_width": 6,
+   "b_width": 10,
+   "num_stages": 4,
+   "stall_mode": 0,
+   "rst_mode": 2,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 48,
+   "area": 24.5,
+   "cells": 593,
+   "min_period_ps": 572.36,
+   "critical_path": "a[5] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 12.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 137,
+   "area": 41.991,
+   "cells": 747,
+   "min_period_ps": 327.78,
+   "critical_path": "a[5] -> u_pipe_g_reg_r_bit0_rt17_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 927,
+     "nodes_moved": 362,
+     "period_after_levels": 10,
+     "period_before_levels": 35,
+     "registers_after": 137,
+     "registers_before": 48,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_mult_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_mult_pipe_a_width6_b_width10_num_stages4_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_mult_pipe: FAIL (frame 4, bmc)  (results-retime/runs/gt3/DW_mult_pipe_a_width6_b_width10_num_stages4_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 82.9
+  }
+ },
+ {
+  "ip": "DW_mult_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 17.606,
+   "cells": 523,
+   "min_period_ps": 544.46,
+   "critical_path": "rst_n -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 12.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 25.002,
+   "cells": 652,
+   "min_period_ps": 382.35,
+   "critical_path": "rst_n -> u_pipe_g_reg_r_bit0_rt11_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 879,
+     "nodes_moved": 164,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 43,
+     "registers_before": 16,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_mult_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_mult_pipe_a_width8_b_width8_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_mult_pipe: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_mult_pipe_a_width8_b_width8_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 28.3
+  }
+ },
+ {
+  "ip": "DW_mult_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "num_stages": 3,
+   "stall_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 1
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 32,
+   "area": 21.313,
+   "cells": 582,
+   "min_period_ps": 535.66,
+   "critical_path": "b[7] -> u_pipe2Fg_reg_r_bit15",
+   "seconds": 14.6
+  },
+  "on": {
+   "ok": true,
+   "flops": 92,
+   "area": 35.967,
+   "cells": 801,
+   "min_period_ps": 373.1,
+   "critical_path": "en -> u_pipe_g_reg_r_bit0_rt78_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 877,
+     "nodes_moved": 272,
+     "period_after_levels": 12,
+     "period_before_levels": 34,
+     "registers_after": 92,
+     "registers_before": 32,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_mult_pipe: PROVED (bmc 20 + 4-induction)  (results-retime/runs/gt3/DW_mult_pipe_a_width8_b_width8_num_stages3_stall_mode1_rst_mode0_op_iso_mode1/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_mult_pipe: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_mult_pipe_a_width8_b_width8_num_stages3_stall_mode1_rst_mode0_op_iso_mode1/on/retime_verify/control_delay)"
+   },
+   "seconds": 77.9
+  }
+ },
+ {
+  "ip": "DW_div_pipe",
+  "params": {
+   "a_width": 4,
+   "b_width": 7,
+   "tc_mode": 1,
+   "rem_mode": 0,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 12,
+   "area": 5.806,
+   "cells": 161,
+   "min_period_ps": 533.51,
+   "critical_path": "b[4] -> u_pipe2Fg_reg_r_bit5",
+   "seconds": 2.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 45,
+   "area": 14.485,
+   "cells": 310,
+   "min_period_ps": 546.07,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt13_bit0 -> remainder[6]",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 579,
+     "nodes_moved": 257,
+     "period_after_levels": 36,
+     "period_before_levels": 72,
+     "registers_after": 45,
+     "registers_before": 12,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_div_pipe: PROVED (bmc 20 + 4-induction)  (results-retime/runs/gt3/DW_div_pipe_a_width4_b_width7_tc_mode1_rem_mode0_num_stages2_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_div_pipe: FAIL (frame 1, bmc)  (results-retime/runs/gt3/DW_div_pipe_a_width4_b_width7_tc_mode1_rem_mode0_num_stages2_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 4.5
+  }
+ },
+ {
+  "ip": "DW_div_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 4,
+   "tc_mode": 1,
+   "rem_mode": 0,
+   "num_stages": 3,
+   "stall_mode": 0,
+   "rst_mode": 2,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 26,
+   "area": 10.094,
+   "cells": 223,
+   "min_period_ps": 1000.42,
+   "critical_path": "b[3] -> u_pipe2Fg_reg_r_bit3",
+   "seconds": 5.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 104,
+   "area": 26.932,
+   "cells": 428,
+   "min_period_ps": 549.52,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt28_bit0 -> u_pipe_g_reg_r_bit0_rt60_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 709,
+     "nodes_moved": 410,
+     "period_after_levels": 44,
+     "period_before_levels": 129,
+     "registers_after": 104,
+     "registers_before": 26,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_div_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_div_pipe_a_width8_b_width4_tc_mode1_rem_mode0_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_div_pipe: FAIL (frame 3, bmc)  (results-retime/runs/gt3/DW_div_pipe_a_width8_b_width4_tc_mode1_rem_mode0_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 7.2
+  }
+ },
+ {
+  "ip": "DW_div_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "tc_mode": 1,
+   "rem_mode": 1,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 17,
+   "area": 11.116,
+   "cells": 314,
+   "min_period_ps": 1200.49,
+   "critical_path": "b[0] -> u_pipe2Fg_reg_r_bit8",
+   "seconds": 4.5
+  },
+  "on": {
+   "ok": true,
+   "flops": 65,
+   "area": 24.452,
+   "cells": 557,
+   "min_period_ps": 1178.67,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt29_bit0 -> remainder[6]",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 1045,
+     "nodes_moved": 501,
+     "period_after_levels": 60,
+     "period_before_levels": 120,
+     "registers_after": 65,
+     "registers_before": 17,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_div_pipe: PROVED (bmc 20 + 4-induction)  (results-retime/runs/gt3/DW_div_pipe_a_width8_b_width8_tc_mode1_rem_mode1_num_stages2_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_div_pipe: FAIL (frame 1, bmc)  (results-retime/runs/gt3/DW_div_pipe_a_width8_b_width8_tc_mode1_rem_mode1_num_stages2_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 16.2
+  }
+ },
+ {
+  "ip": "DW_div_pipe",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "tc_mode": 0,
+   "rem_mode": 1,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 17,
+   "area": 9.374,
+   "cells": 271,
+   "min_period_ps": 1222.54,
+   "critical_path": "rst_n -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 3.3
+  },
+  "on": {
+   "ok": true,
+   "flops": 56,
+   "area": 20.702,
+   "cells": 476,
+   "min_period_ps": 1095.6,
+   "critical_path": "rst_n -> u_pipe_g_reg_r_bit0_rt10_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 843,
+     "nodes_moved": 393,
+     "period_after_levels": 54,
+     "period_before_levels": 107,
+     "registers_after": 56,
+     "registers_before": 17,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_div_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_div_pipe_a_width8_b_width8_tc_mode0_rem_mode1_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_div_pipe: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_div_pipe_a_width8_b_width8_tc_mode0_rem_mode1_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 16.4
+  }
+ },
+ {
+  "ip": "DW_sqrt_pipe",
+  "params": {
+   "width": 8,
+   "tc_mode": 0,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 4,
+   "area": 1.627,
+   "cells": 44,
+   "min_period_ps": 216.66,
+   "critical_path": "rst_n -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 2.2
+  },
+  "on": {
+   "ok": true,
+   "flops": 19,
+   "area": 5.516,
+   "cells": 109,
+   "min_period_ps": 212.34,
+   "critical_path": "rst_n -> u_pipe_g_reg_r_bit0_rt0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 126,
+     "nodes_moved": 58,
+     "period_after_levels": 15,
+     "period_before_levels": 30,
+     "registers_after": 19,
+     "registers_before": 4,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_sqrt_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_sqrt_pipe_width8_tc_mode0_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_sqrt_pipe: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_sqrt_pipe_width8_tc_mode0_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 4.6
+  }
+ },
+ {
+  "ip": "DW_sqrt_pipe",
+  "params": {
+   "width": 9,
+   "tc_mode": 1,
+   "num_stages": 3,
+   "stall_mode": 0,
+   "rst_mode": 2,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 10,
+   "area": 3.393,
+   "cells": 68,
+   "min_period_ps": 383.96,
+   "critical_path": "a[0] -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 1.5
+  },
+  "on": {
+   "ok": true,
+   "flops": 43,
+   "area": 10.221,
+   "cells": 137,
+   "min_period_ps": 293.29,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt11_bit0 -> u_pipe_g_reg_r_bit0_rt28_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 226,
+     "nodes_moved": 133,
+     "period_after_levels": 14,
+     "period_before_levels": 40,
+     "registers_after": 43,
+     "registers_before": 10,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_sqrt_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_sqrt_pipe_width9_tc_mode1_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_sqrt_pipe: FAIL (frame 3, bmc)  (results-retime/runs/gt3/DW_sqrt_pipe_width9_tc_mode1_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 4.7
+  }
+ },
+ {
+  "ip": "DW_sqrt_pipe",
+  "params": {
+   "width": 16,
+   "tc_mode": 0,
+   "num_stages": 4,
+   "stall_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 24,
+   "area": 10.094,
+   "cells": 263,
+   "min_period_ps": 1002.38,
+   "critical_path": "a[12] -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 2.5
+  },
+  "on": {
+   "ok": true,
+   "flops": 97,
+   "area": 27.809,
+   "cells": 536,
+   "min_period_ps": 485.49,
+   "critical_path": "u_pipe_g_reg_r_bit0_rt20_bit0 -> u_pipe_g_reg_r_bit0_rt44_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 555,
+     "nodes_moved": 443,
+     "period_after_levels": 20,
+     "period_before_levels": 78,
+     "registers_after": 97,
+     "registers_before": 24,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_sqrt_pipe: PROVED (bmc 20 + 4-induction)  (results-retime/runs/gt3/DW_sqrt_pipe_width16_tc_mode0_num_stages4_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_sqrt_pipe: FAIL (frame 3, bmc)  (results-retime/runs/gt3/DW_sqrt_pipe_width16_tc_mode0_num_stages4_stall_mode1_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 21.0
+  }
+ },
+ {
+  "ip": "DW_prod_sum_pipe",
+  "params": {
+   "a_width": 4,
+   "b_width": 4,
+   "num_inputs": 3,
+   "sum_width": 10,
+   "num_stages": 2,
+   "stall_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 10,
+   "area": 12.011,
+   "cells": 386,
+   "min_period_ps": 549.13,
+   "critical_path": "rst_n -> u_pipe2Fg_reg_r_bit0",
+   "seconds": 4.2
+  },
+  "on": {
+   "ok": true,
+   "flops": 34,
+   "area": 19.771,
+   "cells": 518,
+   "min_period_ps": 354.99,
+   "critical_path": "rst_n -> u_pipe_g_reg_r_bit0_rt11_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 736,
+     "nodes_moved": 118,
+     "period_after_levels": 18,
+     "period_before_levels": 36,
+     "registers_after": 34,
+     "registers_before": 10,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_prod_sum_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_prod_sum_pipe_a_width4_b_width4_num_inputs3_sum_width10_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_prod_sum_pipe: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_prod_sum_pipe_a_width4_b_width4_num_inputs3_sum_width10_num_stages2_stall_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 8.1
+  }
+ },
+ {
+  "ip": "DW_prod_sum_pipe",
+  "params": {
+   "a_width": 6,
+   "b_width": 5,
+   "num_inputs": 2,
+   "sum_width": 8,
+   "num_stages": 3,
+   "stall_mode": 0,
+   "rst_mode": 2,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 16,
+   "area": 11.044,
+   "cells": 295,
+   "min_period_ps": 418.86,
+   "critical_path": "b[9] -> u_pipe2Fg_reg_r_bit7",
+   "seconds": 2.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 65,
+   "area": 20.442,
+   "cells": 375,
+   "min_period_ps": 253.69,
+   "critical_path": "b[6] -> u_pipe_g_reg_r_bit0_rt49_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 491,
+     "nodes_moved": 173,
+     "period_after_levels": 10,
+     "period_before_levels": 28,
+     "registers_after": 65,
+     "registers_before": 16,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_prod_sum_pipe: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_prod_sum_pipe_a_width6_b_width5_num_inputs2_sum_width8_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_prod_sum_pipe: FAIL (frame 3, bmc)  (results-retime/runs/gt3/DW_prod_sum_pipe_a_width6_b_width5_num_inputs2_sum_width8_num_stages3_stall_mode0_rst_mode2_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 5.6
+  }
+ },
+ {
+  "ip": "DW_lp_piped_mult",
+  "params": {
+   "a_width": 4,
+   "b_width": 4,
+   "id_width": 1,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 1,
+   "tc_mode": 0,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 10,
+   "area": 4.796,
+   "cells": 121,
+   "min_period_ps": 356.3,
+   "critical_path": "b[0] -> u_pipe2Fg_pipe_u_regs2Fg_reg_r_bit7",
+   "seconds": 2.4
+  },
+  "on": {
+   "ok": true,
+   "flops": 18,
+   "area": 5.806,
+   "cells": 120,
+   "min_period_ps": 234.14,
+   "critical_path": "a[1] -> u_pipe_g_pipe_u_regs_g_reg_r_bit0_rt5_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 115,
+     "nodes_moved": 31,
+     "period_after_levels": 9,
+     "period_before_levels": 17,
+     "registers_after": 15,
+     "registers_before": 8,
+     "reset": "none",
+     "status": "retimed"
+    },
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 115,
+     "nodes_moved": 1,
+     "period_after_levels": 5,
+     "period_before_levels": 6,
+     "registers_after": 3,
+     "registers_before": 2,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_mult: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_lp_piped_mult_a_width4_b_width4_id_width1_in_reg0_stages1_out_reg1_tc_mode0_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_mult: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_lp_piped_mult_a_width4_b_width4_id_width1_in_reg0_stages1_out_reg1_tc_mode0_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 3.9
+  }
+ },
+ {
+  "ip": "DW_lp_piped_mult",
+  "params": {
+   "a_width": 5,
+   "b_width": 5,
+   "id_width": 3,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 0,
+   "tc_mode": 1,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 4.869,
+   "cells": 169,
+   "min_period_ps": 410.1,
+   "critical_path": "b[4] -> product[9]",
+   "seconds": 3.1
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 3.695,
+   "cells": 132,
+   "min_period_ps": 386.54,
+   "critical_path": "b[0] -> product[9]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_mult: PROVED (combinational, iprove)  (results-retime/runs/gt3/DW_lp_piped_mult_a_width5_b_width5_id_width3_in_reg0_stages1_out_reg0_tc_mode1_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_mult: FAIL (frame 1, bmc)  (results-retime/runs/gt3/DW_lp_piped_mult_a_width5_b_width5_id_width3_in_reg0_stages1_out_reg0_tc_mode1_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 6.1
+  }
+ },
+ {
+  "ip": "DW_lp_piped_mult",
+  "params": {
+   "a_width": 6,
+   "b_width": 9,
+   "id_width": 2,
+   "in_reg": 1,
+   "stages": 2,
+   "out_reg": 1,
+   "tc_mode": 1,
+   "rst_mode": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 54,
+   "area": 25.668,
+   "cells": 585,
+   "min_period_ps": 533.79,
+   "critical_path": "a[5] -> u_pipe2Fg_pipe_u_regs2Fg_reg_r_bit14",
+   "seconds": 10.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 146,
+   "area": 42.935,
+   "cells": 741,
+   "min_period_ps": 329.63,
+   "critical_path": "b[0] -> u_pipe_g_pipe_u_pm_v_bit0_rt27_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 936,
+     "nodes_moved": 347,
+     "period_after_levels": 11,
+     "period_before_levels": 36,
+     "registers_after": 146,
+     "registers_before": 54,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_mult: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_lp_piped_mult_a_width6_b_width9_id_width2_in_reg1_stages2_out_reg1_tc_mode1_rst_mode1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_mult: FAIL (frame 4, bmc)  (results-retime/runs/gt3/DW_lp_piped_mult_a_width6_b_width9_id_width2_in_reg1_stages2_out_reg1_tc_mode1_rst_mode1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 27.9
+  }
+ },
+ {
+  "ip": "DW_lp_piped_mult",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "id_width": 4,
+   "in_reg": 0,
+   "stages": 3,
+   "out_reg": 0,
+   "tc_mode": 0,
+   "rst_mode": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 42,
+   "area": 23.581,
+   "cells": 620,
+   "min_period_ps": 542.01,
+   "critical_path": "rst_n -> u_pipe2Fg_pipe_u_pm2Fid_bit0",
+   "seconds": 13.3
+  },
+  "on": {
+   "ok": true,
+   "flops": 96,
+   "area": 28.831,
+   "cells": 545,
+   "min_period_ps": 266.46,
+   "critical_path": "rst_n -> u_pipe_g_pipe_u_pm_v_bit0_rt10_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 650,
+     "nodes_moved": 218,
+     "period_after_levels": 12,
+     "period_before_levels": 31,
+     "registers_after": 96,
+     "registers_before": 42,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_mult: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_lp_piped_mult_a_width8_b_width8_id_width4_in_reg0_stages3_out_reg0_tc_mode0_rst_mode0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_mult: FAIL (frame 3, bmc)  (results-retime/runs/gt3/DW_lp_piped_mult_a_width8_b_width8_id_width4_in_reg0_stages3_out_reg0_tc_mode0_rst_mode0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 10.1
+  }
+ },
+ {
+  "ip": "DW_lp_piped_fp_add",
+  "params": {
+   "sig_width": 2,
+   "exp_width": 3,
+   "ieee_compliance": 1,
+   "op_iso_mode": 0,
+   "id_width": 1,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 0,
+   "no_pm": 0,
+   "rst_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 8.31,
+   "cells": 342,
+   "min_period_ps": 1422.08,
+   "critical_path": "b[3] -> status[0]",
+   "seconds": 5.7
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 5.008,
+   "cells": 190,
+   "min_period_ps": 736.47,
+   "critical_path": "a[4] -> z[0]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_fp_add: PROVED (combinational, iprove)  (results-retime/runs/gt3/DW_lp_piped_fp_add_sig_width2_exp_width3_ieee_compliance1_op_iso_mode0_id_width1_in_reg0_stages1_out_reg0_no_pm0_rst_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_fp_add: FAIL (frame 1, bmc)  (results-retime/runs/gt3/DW_lp_piped_fp_add_sig_width2_exp_width3_ieee_compliance1_op_iso_mode0_id_width1_in_reg0_stages1_out_reg0_no_pm0_rst_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 11.4
+  }
+ },
+ {
+  "ip": "DW_lp_piped_fp_add",
+  "params": {
+   "sig_width": 3,
+   "exp_width": 4,
+   "ieee_compliance": 1,
+   "op_iso_mode": 0,
+   "id_width": 4,
+   "in_reg": 0,
+   "stages": 2,
+   "out_reg": 1,
+   "no_pm": 0,
+   "rst_mode": 1
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 42,
+   "area": 20.333,
+   "cells": 536,
+   "min_period_ps": 1607.45,
+   "critical_path": "b[1] -> u_pipe2Fg_pipe_u_regs2Fg_reg_r_bit8",
+   "seconds": 3.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 134,
+   "area": 36.863,
+   "cells": 658,
+   "min_period_ps": 517.94,
+   "critical_path": "u_pipe_g_pipe_u_pm_v_bit0_rt0_bit0 -> u_pipe_g_pipe_u_pm_v_bit0_rt79_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 1153,
+     "nodes_moved": 713,
+     "period_after_levels": 46,
+     "period_before_levels": 135,
+     "registers_after": 134,
+     "registers_before": 42,
+     "reset": "none",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_lp_piped_fp_add: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_lp_piped_fp_add_sig_width3_exp_width4_ieee_compliance1_op_iso_mode0_id_width4_in_reg0_stages2_out_reg1_no_pm0_rst_mode1/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_lp_piped_fp_add: FAIL (frame 3, bmc)  (results-retime/runs/gt3/DW_lp_piped_fp_add_sig_width3_exp_width4_ieee_compliance1_op_iso_mode0_id_width4_in_reg0_stages2_out_reg1_no_pm0_rst_mode1/on/retime_verify/control_delay)"
+   },
+   "seconds": 15.8
+  }
+ },
+ {
+  "ip": "DW_piped_mac",
+  "params": {
+   "a_width": 4,
+   "b_width": 7,
+   "acc_width": 11,
+   "tc": 1,
+   "pipe_reg": 7,
+   "id_width": 3,
+   "no_pm": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 63,
+   "area": 23.194,
+   "cells": 527,
+   "min_period_ps": 555.01,
+   "critical_path": "rst_n -> acc_q_bit0",
+   "seconds": 4.4
+  },
+  "on": {
+   "ok": true,
+   "flops": 127,
+   "area": 35.786,
+   "cells": 632,
+   "min_period_ps": 533.28,
+   "critical_path": "rst_n -> acc_q_bit0_rt0_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 712,
+     "nodes_moved": 185,
+     "period_after_levels": 21,
+     "period_before_levels": 33,
+     "registers_after": 100,
+     "registers_before": 52,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 812,
+     "nodes_moved": 73,
+     "period_after_levels": 11,
+     "period_before_levels": 21,
+     "registers_after": 27,
+     "registers_before": 11,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_piped_mac: PROVED (bmc 20 + 4-induction)  (results-retime/runs/gt3/DW_piped_mac_a_width4_b_width7_acc_width11_tc1_pipe_reg7_id_width3_no_pm0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_piped_mac: FAIL (frame 5, bmc)  (results-retime/runs/gt3/DW_piped_mac_a_width4_b_width7_acc_width11_tc1_pipe_reg7_id_width3_no_pm0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 15.9
+  }
+ },
+ {
+  "ip": "DW_piped_mac",
+  "params": {
+   "a_width": 5,
+   "b_width": 5,
+   "acc_width": 12,
+   "tc": 0,
+   "pipe_reg": 4,
+   "id_width": 2,
+   "no_pm": 1,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 29,
+   "area": 13.427,
+   "cells": 340,
+   "min_period_ps": 523.36,
+   "critical_path": "rst_n -> acc_q_bit0",
+   "seconds": 3.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 61,
+   "area": 18.12,
+   "cells": 346,
+   "min_period_ps": 271.39,
+   "critical_path": "rst_n -> acc_q_bit0_rt10_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 311,
+     "nodes_moved": 90,
+     "period_after_levels": 16,
+     "period_before_levels": 31,
+     "registers_after": 27,
+     "registers_before": 12,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 338,
+     "nodes_moved": 58,
+     "period_after_levels": 10,
+     "period_before_levels": 16,
+     "registers_after": 28,
+     "registers_before": 11,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 366,
+     "period_after_levels": 3,
+     "period_before_levels": 3,
+     "registers_after": 6,
+     "registers_before": 6,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_piped_mac: PROVED (bmc 20 + 4-induction)  (results-retime/runs/gt3/DW_piped_mac_a_width5_b_width5_acc_width12_tc0_pipe_reg4_id_width2_no_pm1_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_piped_mac: FAIL (frame 3, bmc)  (results-retime/runs/gt3/DW_piped_mac_a_width5_b_width5_acc_width12_tc0_pipe_reg4_id_width2_no_pm1_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 14.7
+  }
+ },
+ {
+  "ip": "DW_piped_mac",
+  "params": {
+   "a_width": 6,
+   "b_width": 5,
+   "acc_width": 14,
+   "tc": 1,
+   "pipe_reg": 3,
+   "id_width": 2,
+   "no_pm": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 47,
+   "area": 18.737,
+   "cells": 438,
+   "min_period_ps": 618.14,
+   "critical_path": "rst_n -> acc_q_bit0",
+   "seconds": 3.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 100,
+   "area": 29.835,
+   "cells": 567,
+   "min_period_ps": 529.49,
+   "critical_path": "rst_n -> acc_q_bit0_rt19_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 646,
+     "nodes_moved": 189,
+     "period_after_levels": 23,
+     "period_before_levels": 38,
+     "registers_after": 73,
+     "registers_before": 33,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 719,
+     "nodes_moved": 88,
+     "period_after_levels": 12,
+     "period_before_levels": 23,
+     "registers_after": 27,
+     "registers_before": 14,
+     "reset": "async",
+     "status": "retimed"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_piped_mac: PROVED (bmc 20 + 4-induction)  (results-retime/runs/gt3/DW_piped_mac_a_width6_b_width5_acc_width14_tc1_pipe_reg3_id_width2_no_pm0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_piped_mac: FAIL (frame 4, bmc)  (results-retime/runs/gt3/DW_piped_mac_a_width6_b_width5_acc_width14_tc1_pipe_reg3_id_width2_no_pm0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 17.3
+  }
+ },
+ {
+  "ip": "DW_piped_mac",
+  "params": {
+   "a_width": 8,
+   "b_width": 8,
+   "acc_width": 16,
+   "tc": 0,
+   "pipe_reg": 0,
+   "id_width": 1,
+   "no_pm": 0,
+   "op_iso_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 18,
+   "area": 20.545,
+   "cells": 627,
+   "min_period_ps": 592.86,
+   "critical_path": "rst_n -> acc_q_bit0",
+   "seconds": 13.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 47,
+   "area": 21.785,
+   "cells": 539,
+   "min_period_ps": 410.75,
+   "critical_path": "rst_n -> acc_q_bit0_rt14_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 677,
+     "nodes_moved": 177,
+     "period_after_levels": 20,
+     "period_before_levels": 39,
+     "registers_after": 45,
+     "registers_before": 16,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 722,
+     "period_after_levels": 5,
+     "period_before_levels": 5,
+     "registers_after": 1,
+     "registers_before": 1,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 722,
+     "period_after_levels": 0,
+     "period_before_levels": 0,
+     "registers_after": 1,
+     "registers_before": 1,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_piped_mac: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_piped_mac_a_width8_b_width8_acc_width16_tc0_pipe_reg0_id_width1_no_pm0_op_iso_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_piped_mac: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_piped_mac_a_width8_b_width8_acc_width16_tc0_pipe_reg0_id_width1_no_pm0_op_iso_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 8.6
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 3,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 0,
+   "rst_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 0,
+   "area": 0.0,
+   "cells": 0,
+   "min_period_ps": 96.73,
+   "critical_path": "data_in[0] -> data_out[0]",
+   "seconds": 3.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 0,
+   "area": 0.0,
+   "cells": 0,
+   "min_period_ps": 96.73,
+   "critical_path": "data_in[0] -> data_out[0]",
+   "classes": [],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (combinational, iprove)  (results-retime/runs/gt3/DW_pl_reg_width3_in_reg0_stages1_out_reg0_rst_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 1, bmc)  (results-retime/runs/gt3/DW_pl_reg_width3_in_reg0_stages1_out_reg0_rst_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 3.2
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 8,
+   "in_reg": 0,
+   "stages": 4,
+   "out_reg": 0,
+   "rst_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 24,
+   "area": 5.564,
+   "cells": 89,
+   "min_period_ps": 115.88,
+   "critical_path": "rst_n -> g_reg_r_bit0",
+   "seconds": 1.8
+  },
+  "on": {
+   "ok": true,
+   "flops": 24,
+   "area": 5.564,
+   "cells": 89,
+   "min_period_ps": 116.24,
+   "critical_path": "rst_n -> g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 98,
+     "period_after_levels": 3,
+     "period_before_levels": 3,
+     "registers_after": 24,
+     "registers_before": 24,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_pl_reg_width8_in_reg0_stages4_out_reg0_rst_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 4, bmc)  (results-retime/runs/gt3/DW_pl_reg_width8_in_reg0_stages4_out_reg0_rst_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 10.6
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 12,
+   "in_reg": 0,
+   "stages": 1,
+   "out_reg": 1,
+   "rst_mode": 0
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 12,
+   "area": 2.83,
+   "cells": 49,
+   "min_period_ps": 115.12,
+   "critical_path": "rst_n -> g_reg_r_bit0",
+   "seconds": 1.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 12,
+   "area": 2.83,
+   "cells": 49,
+   "min_period_ps": 115.81,
+   "critical_path": "rst_n -> g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 2,
+     "period_after_levels": 0,
+     "period_before_levels": 0,
+     "registers_after": 12,
+     "registers_before": 12,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_pl_reg_width12_in_reg0_stages1_out_reg1_rst_mode0/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_pl_reg_width12_in_reg0_stages1_out_reg1_rst_mode0/on/retime_verify/control_delay)"
+   },
+   "seconds": 6.0
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 4,
+   "in_reg": 1,
+   "stages": 1,
+   "out_reg": 0,
+   "rst_mode": 1
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 4,
+   "area": 1.004,
+   "cells": 18,
+   "min_period_ps": 124.35,
+   "critical_path": "rst_n -> g_reg_r_bit0",
+   "seconds": 3.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 4,
+   "area": 0.992,
+   "cells": 17,
+   "min_period_ps": 114.64,
+   "critical_path": "enable -> g_reg_r_bit0_bit0",
+   "classes": [
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 6,
+     "period_after_levels": 1,
+     "period_before_levels": 1,
+     "registers_after": 4,
+     "registers_before": 4,
+     "reset": "none",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (bmc 20 + 1-induction)  (results-retime/runs/gt3/DW_pl_reg_width4_in_reg1_stages1_out_reg0_rst_mode1/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_pl_reg_width4_in_reg1_stages1_out_reg0_rst_mode1/on/retime_verify/control_delay)"
+   },
+   "seconds": 3.9
+  }
+ },
+ {
+  "ip": "DW_pl_reg",
+  "params": {
+   "width": 5,
+   "in_reg": 1,
+   "stages": 3,
+   "out_reg": 1,
+   "rst_mode": 1
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 20,
+   "area": 4.971,
+   "cells": 82,
+   "min_period_ps": 163.8,
+   "critical_path": "rst_n -> g_reg_r_bit0",
+   "seconds": 0.9
+  },
+  "on": {
+   "ok": true,
+   "flops": 20,
+   "area": 4.959,
+   "cells": 81,
+   "min_period_ps": 114.9,
+   "critical_path": "enable[2] -> g_reg_r_bit10_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 80,
+     "period_after_levels": 3,
+     "period_before_levels": 3,
+     "registers_after": 20,
+     "registers_before": 20,
+     "reset": "none",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_pl_reg: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_pl_reg_width5_in_reg1_stages3_out_reg1_rst_mode1/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_pl_reg: FAIL (frame 5, bmc)  (results-retime/runs/gt3/DW_pl_reg_width5_in_reg1_stages3_out_reg1_rst_mode1/on/retime_verify/control_delay)"
+   },
+   "seconds": 7.3
+  }
+ },
+ {
+  "ip": "DW_fir",
+  "params": {
+   "data_in_width": 4,
+   "coef_width": 5,
+   "data_out_width": 9,
+   "order": 2
+  },
+  "lib": "gt3",
+  "off": {
+   "ok": true,
+   "flops": 23,
+   "area": 14.806,
+   "cells": 393,
+   "min_period_ps": 551.44,
+   "critical_path": "rst_n -> acc_bit0",
+   "seconds": 4.0
+  },
+  "on": {
+   "ok": true,
+   "flops": 59,
+   "area": 22.16,
+   "cells": 466,
+   "min_period_ps": 356.14,
+   "critical_path": "rst_n -> xd_cbits_bit0_rt0_bit0",
+   "classes": [
+    {
+     "enable": false,
+     "justified": true,
+     "nodes": 666,
+     "nodes_moved": 159,
+     "period_after_levels": 17,
+     "period_before_levels": 34,
+     "registers_after": 49,
+     "registers_before": 13,
+     "reset": "async",
+     "status": "retimed"
+    },
+    {
+     "enable": true,
+     "justified": true,
+     "nodes": 715,
+     "period_after_levels": 17,
+     "period_before_levels": 17,
+     "registers_after": 10,
+     "registers_before": 10,
+     "reset": "async",
+     "status": "unchanged: no shorter period"
+    }
+   ],
+   "verify": {
+    "proof": "seq_equiv DW_fir: PROVED (bmc 20 + 2-induction)  (results-retime/runs/gt3/DW_fir_data_in_width4_coef_width5_data_out_width9_order2/on/retime_verify/proof)",
+    "control_delay": "control[delay] DW_fir: FAIL (frame 2, bmc)  (results-retime/runs/gt3/DW_fir_data_in_width4_coef_width5_data_out_width9_order2/on/retime_verify/control_delay)"
+   },
+   "seconds": 12.3
+  }
+ }
+]

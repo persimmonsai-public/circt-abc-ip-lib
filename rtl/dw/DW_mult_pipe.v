@@ -8,7 +8,7 @@
 //   op_iso_mode is accepted and ignored (operand isolation is a power
 //   optimisation; it does not change the function).
 // Architecture: a combinational DW02_mult followed by num_stages - 1
-// output registers. circt-abc does not retime, so the registers are not
+// output registers. circt-abc does not retime by default, so the registers are not
 // spread through the multiplier.
 module DW_mult_pipe #(parameter a_width = 2, parameter b_width = 2,
                       parameter num_stages = 2, parameter stall_mode = 1,

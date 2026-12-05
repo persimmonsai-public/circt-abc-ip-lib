@@ -4,7 +4,7 @@
 //   before edge t appears after edge t + 2. No reset, no enable (the
 //   interface has neither).
 // Architecture: combinational DW02_mult, then 3 output register(s);
-// circt-abc does not retime, so they are not spread through the array.
+// circt-abc does not retime by default, so they are not spread through the array.
 module DW02_mult_4_stage #(parameter A_width = 8, parameter B_width = 8) (
   input  [A_width-1:0]         A,
   input  [B_width-1:0]         B,
