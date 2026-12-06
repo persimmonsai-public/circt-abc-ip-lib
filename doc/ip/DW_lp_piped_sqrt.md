@@ -56,7 +56,7 @@ Computes `root` as the combinational DW_sqrt (`tc_mode` = 1: root of |a|) and pa
 ## Implementation
 
 - Combinational `DW_sqrt` on the launched operands, followed by `cip_lp_piped`: R `DW_pl_reg` registers on the result (one `DW_pl_reg` with R + 1 stages), enabled by a `cip_lp_pipe` with R stages (`init_n` tied to 1).
-- circt-abc does not retime, so all R registers sit after the logic and the critical path is the whole combinational block.
+- circt-abc's default flow does not retime ([retiming](../retiming.md)), so all R registers sit after the logic and the critical path is the whole combinational block.
 
 ## Verification
 

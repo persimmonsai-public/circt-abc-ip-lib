@@ -17,7 +17,7 @@
 //   op_iso_mode is accepted and ignored (no functional effect).
 // Architecture: the N registers hold the operands (DW_pl_reg driven by the
 // manager's enables), the multiplier and adder sit before acc. circt-abc
-// does not retime, so the pipe_reg bits only set the latency; which
+// does not retime by default, so the pipe_reg bits only set the latency; which
 // register position each bit names makes no functional difference.
 module DW_piped_mac #(parameter a_width = 8, parameter b_width = 8,
                       parameter acc_width = 16, parameter tc = 0,

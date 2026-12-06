@@ -339,7 +339,7 @@ Added after the 2026-10-27 run; regressed 2026-10-28.
      nearest-even.
 - **Pipelined form (library-defined).** `cip_fp_sincos` (internal
   helper) takes `stages` S ≥ 1 and a clock and enable: S − 1 register
-  ranks, latency S − 1. circt-abc does not retime, so the registers are
+  ranks, latency S − 1. circt-abc does not retime by default, so the registers are
   placed inside the logic: 13 candidate cuts (after the reduction, the
   fold, inside the square, the coefficient products, g, the final
   product, before and inside the rounding — `cip_fp_rnd` is

@@ -39,7 +39,7 @@ as a parameter; native because there is no single DW module to wrap
 
 ## Implementation
 - Combinational `DW02_mult` followed by `cip_pipe_reg` with depth stages − 1, stall_mode = 0, rst_mode = 0.
-- circt-abc does not retime, so the critical path is that of DW02_mult.
+- circt-abc's default flow does not retime ([retiming](../retiming.md)), so the critical path is that of DW02_mult.
 
 ## Verification
 - Spec: `CW_mult_n_stage_ref` in `tests/spec/dp_ref.v` (via `dp_mult_stages_ref`: delays the operands and multiplies at the output), random simulation of 20,000 cycles.

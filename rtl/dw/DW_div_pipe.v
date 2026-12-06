@@ -5,7 +5,7 @@
 //   stall_mode, rst_mode, op_iso_mode: as DW_mult_pipe (0/1/2 = no reset,
 //   asynchronous, synchronous; op_iso_mode ignored).
 // Architecture: combinational DW_div, then num_stages - 1 output registers
-// (circt-abc does not retime).
+// (circt-abc does not retime by default).
 module DW_div_pipe #(parameter a_width = 8, parameter b_width = 8,
                      parameter tc_mode = 0, parameter rem_mode = 1,
                      parameter num_stages = 2, parameter stall_mode = 1,

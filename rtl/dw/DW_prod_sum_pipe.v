@@ -4,7 +4,7 @@
 //   2^sum_width, valid num_stages - 1 enabled clock edges later.
 //   stall_mode, rst_mode, op_iso_mode: as DW_mult_pipe.
 // Architecture: combinational DW02_prod_sum, then num_stages - 1 output
-// registers (circt-abc does not retime).
+// registers (circt-abc does not retime by default).
 module DW_prod_sum_pipe #(parameter a_width = 2, parameter b_width = 2,
                           parameter num_inputs = 2, parameter sum_width = 4,
                           parameter num_stages = 2, parameter stall_mode = 1,

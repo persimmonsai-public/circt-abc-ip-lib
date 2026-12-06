@@ -47,7 +47,7 @@ takes the root of |a|) and delivers it num_stages − 1 enabled clock edges afte
 
 ## Implementation
 
-- Combinational `DW_sqrt` (digit-by-digit restoring, one row per root bit) followed by num_stages − 1 output registers (`cip_pipe_reg`). circt-abc does not retime.
+- Combinational `DW_sqrt` (digit-by-digit restoring, one row per root bit) followed by num_stages − 1 output registers (`cip_pipe_reg`). circt-abc's default flow does not retime ([retiming](../retiming.md)).
 
 ## Verification
 

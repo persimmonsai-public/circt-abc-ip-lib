@@ -47,7 +47,7 @@ An `order`-tap FIR filter that produces one output per clock: at every rising ed
 ## Implementation
 
 - Direct form: one `DW02_mult` per tap (TC = `tc`), each product extended and added in a chain of adders starting from `init_acc_val`, in front of the `data_out` register.
-- A sample delay line of `order`−1 registers and an `order`-entry coefficient shift register. circt-abc does not retime, so a transposed form would give no speed benefit (family page).
+- A sample delay line of `order`−1 registers and an `order`-entry coefficient shift register. circt-abc's default flow does not retime ([retiming](../retiming.md)), so a transposed form would give no speed benefit (family page).
 
 ## Verification
 

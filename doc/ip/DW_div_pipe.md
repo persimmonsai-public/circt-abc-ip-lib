@@ -55,7 +55,7 @@ an `arch` parameter and ignores it.
 
 ## Implementation
 
-- Combinational `DW_div` (restoring array, one subtract-and-select row per quotient bit) followed by num_stages − 1 output registers (`cip_pipe_reg`) carrying `{quotient, remainder, divide_by_0}`. circt-abc does not retime, so the critical path is that of the combinational divider.
+- Combinational `DW_div` (restoring array, one subtract-and-select row per quotient bit) followed by num_stages − 1 output registers (`cip_pipe_reg`) carrying `{quotient, remainder, divide_by_0}`. circt-abc's default flow does not retime ([retiming](../retiming.md)), so the critical path is that of the combinational divider.
 
 ## Verification
 

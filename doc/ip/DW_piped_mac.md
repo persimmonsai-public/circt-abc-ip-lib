@@ -61,7 +61,7 @@ An operation launched with `launch` = 1 carries `a`, `b`, `clr_acc_n` and `launc
 
 - `cip_lp_pipe` with S = N + 1 stages (asynchronous reset) generates the enables; `accept_n & (no_pm == 0)` is its accept input.
 - A `DW_pl_reg` driven by `en[N-1:0]` carries `{clr_acc_n, a, b}` through the N operand registers (N = 0: wires).
-- `DW02_mult` and the adder sit in front of the `acc` register, which loads on `en[N]`. circt-abc does not retime, so `pipe_reg` only sets latency; the whole multiply-add is in front of `acc`.
+- `DW02_mult` and the adder sit in front of the `acc` register, which loads on `en[N]`. circt-abc's default flow does not retime ([retiming](../retiming.md)), so `pipe_reg` only sets latency; the whole multiply-add is in front of `acc`.
 
 ## Verification
 

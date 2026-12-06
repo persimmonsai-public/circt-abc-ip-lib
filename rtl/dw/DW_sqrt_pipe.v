@@ -3,7 +3,7 @@
 //   valid num_stages - 1 enabled clock edges after a is applied.
 //   stall_mode, rst_mode, op_iso_mode: as DW_mult_pipe.
 // Architecture: combinational DW_sqrt, then num_stages - 1 output
-// registers (circt-abc does not retime).
+// registers (circt-abc does not retime by default).
 module DW_sqrt_pipe #(parameter width = 2, parameter tc_mode = 0,
                       parameter num_stages = 2, parameter stall_mode = 1,
                       parameter rst_mode = 1, parameter op_iso_mode = 0) (

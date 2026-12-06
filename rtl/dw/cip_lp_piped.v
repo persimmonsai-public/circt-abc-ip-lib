@@ -10,7 +10,7 @@
 //   rst_mode = 0: asynchronous, 1: synchronous rst_n (active low).
 //   no_pm = 1: no flow control; accept_n is read as 0, so every result is
 //   pushed as it arrives and the pipeline never stalls.
-// circt-abc does not retime, so all R registers sit after the logic.
+// circt-abc does not retime by default, so all R registers sit after the logic.
 module cip_lp_piped #(parameter width = 8, parameter id_width = 8,
                       parameter in_reg = 0, parameter stages = 2,
                       parameter out_reg = 0, parameter rst_mode = 0,

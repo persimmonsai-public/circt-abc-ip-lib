@@ -50,7 +50,7 @@ operands are applied. The pipeline can be stalled with `en` when
 
 ## Implementation
 
-- A combinational `DW02_mult` followed by num_stages − 1 output registers (`cip_pipe_reg`). circt-abc does not retime, so the registers are not spread through the multiplier: the critical path is that of the combinational multiplier.
+- A combinational `DW02_mult` followed by num_stages − 1 output registers (`cip_pipe_reg`). circt-abc's default flow does not retime ([retiming](../retiming.md)), so the registers are not spread through the multiplier: the critical path is that of the combinational multiplier.
 
 ## Verification
 

@@ -52,7 +52,7 @@ enabled clock edges after the operands.
 
 ## Implementation
 
-- Combinational `DW02_prod_sum` followed by num_stages − 1 output registers (`cip_pipe_reg`). circt-abc does not retime.
+- Combinational `DW02_prod_sum` followed by num_stages − 1 output registers (`cip_pipe_reg`). circt-abc's default flow does not retime ([retiming](../retiming.md)).
 
 ## Verification
 

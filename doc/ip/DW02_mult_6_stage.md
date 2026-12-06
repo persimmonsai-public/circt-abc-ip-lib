@@ -38,7 +38,7 @@ parameterised ChipWare equivalent is the native CW_mult_n_stage.
 
 ## Implementation
 - Combinational `DW02_mult` followed by `cip_pipe_reg` with depth 5, stall_mode = 0, rst_mode = 0 (no reset).
-- circt-abc does not retime, so the registers are not spread through the array: the critical path is that of DW02_mult.
+- circt-abc's default flow does not retime ([retiming](../retiming.md)), so the registers are not spread through the array: the critical path is that of DW02_mult.
 
 ## Verification
 - Spec: `DW02_mult_6_stage_ref` in `tests/spec/dp_ref.v` (via `dp_mult_stages_ref`: delays TC, A and B by 5 cycles and multiplies at the output), random simulation of 20,000 cycles.

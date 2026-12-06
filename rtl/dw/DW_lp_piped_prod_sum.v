@@ -6,7 +6,7 @@
 // cip_lp_pipe.v and cip_lp_piped.v; R = 0 is combinational). The result
 // outputs are valid while arrive = 1. rst_mode = 0: asynchronous, 1:
 // synchronous rst_n. op_iso_mode is accepted and ignored.
-// circt-abc does not retime: the registers sit after the logic.
+// circt-abc does not retime by default: the registers sit after the logic.
 module DW_lp_piped_prod_sum #(parameter a_width = 8, parameter b_width = 8, parameter num_inputs = 2,
                               parameter sum_width = 17, parameter id_width = 8, parameter in_reg = 0,
                               parameter stages = 2, parameter out_reg = 0, parameter tc_mode = 0,
