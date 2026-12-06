@@ -172,8 +172,11 @@ def synthesize(top: str, files, params: dict, lib, out: Path,
     pdk = (f"pdk:\n  profile: {lib}\n" if isinstance(lib, str)
            else f"pdk:\n  synth_lib_tt:\n    - \"{lib}\"\n")
     opts = ""
-    # Clock gating stays off unless asked for (see below); as an option in the
-    # flow.yaml, since a tech pack with an ICG cell would gate otherwise.
+    # Clock gating stays off unless asked for: a building block is one piece
+    # of a larger design, and whether to gate its registers is that design's
+    # decision (and the public libraries' ICG cells do not carry the
+    # pin_name_map clock-gate-inference matches on). An option in the
+    # flow.yaml, so a tech pack with an ICG cell does not gate either.
     options = dict(options or {})
     if not clock_gating:
         options.setdefault("syn.clock_gating.enable", False)
@@ -201,12 +204,6 @@ def synthesize(top: str, files, params: dict, lib, out: Path,
         shutil.move(str(cfg.stubs), stubs_cache)
     cfg.stubs.symlink_to(stubs_cache)
 
-    # Clock gating stays off unless asked for: a building block is one
-    # piece of a larger design, and whether to gate its registers is that
-    # design's decision (and the public libraries' ICG cells do not carry
-    # the pin_name_map clock-gate-inference matches on).
-    if not clock_gating:
-        os.environ["CIRCT_FLOW_NO_CLOCK_GATING"] = "1"
     t0 = time.time()
     with open(out / "flow.log", "w") as log:
         raw = out / f"{top}_raw.mlir"

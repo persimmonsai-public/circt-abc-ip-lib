@@ -108,6 +108,11 @@ python3 flow/run_ip.py --top DW02_mult -G A_width=16 -G B_width=16 \
 # netlist: /tmp/mult16/1_synth/DW02_mult.v, area/cells: /tmp/mult16/stat.json
 ```
 
+`--lib asap7` or `--lib gt3` synthesizes through circt-abc's tech pack of
+that name instead of a liberty; `--sta CLK` adds OpenSTA timing to
+`stat.json`, and `--retime` turns on circt-abc's register retiming
+(`syn.retime.*`; results in [doc/retiming.md](doc/retiming.md)).
+
 Use the library in a design: add `rtl/dw/*.v` (and `rtl/cw/*.v` for
 ChipWare names) to the file list. Every file holds one module, written
 in the Verilog-2005 subset that circt-verilog, Yosys, Verilator and
@@ -141,7 +146,8 @@ See `results/summary.md` after a run; the latest run, and the circt-abc issues i
 ## Requirements
 
 - A built [circt-abc](https://github.com/persimmonsai-public/circt-abc)
-  checkout next to this one (`../circt-abc`, or set `CIRCT_ABC_ROOT`): its
+  checkout, release 14 or later, next to this one (`../circt-abc`, or set
+  `CIRCT_ABC_ROOT`): its
   CIRCT build, `circt-abc-opt`, Yosys and `yosys-abc`. The binaries can
   also be named one by one: `CIRCT_VERILOG`, `CIRCT_OPT`, `CIRCT_ABC_OPT`,
   `YOSYS`, `ABC_BIN`.
@@ -154,6 +160,22 @@ See `results/summary.md` after a run; the latest run, and the circt-abc issues i
 - The spec checks alone (`flow/regress.py --spec-only`) need no circt-abc:
   Yosys with the slang frontend, Icarus Verilog and Python, as in the OSS
   CAD Suite release `tools/ci/oss_cad_suite.sh` installs.
+
+## Releases
+
+Release 1 (tag `release-1`), for circt-abc release 14:
+
+- Synthesis through circt-abc's tech packs (`run_ip.py --lib asap7|gt3`),
+  with flow options (`--set`) and OpenSTA timing (`--sta`).
+- Register retiming: `flow/retime_sweep.py` (every pipelined block,
+  retiming off and on, each retimed run proved), `flow/retime_target.py`
+  (retime for a clock period with STA feedback), `flow/yosys_retime.py`
+  (the Yosys + ABC yardstick). Results in [doc/retiming.md](doc/retiming.md):
+  90 of 90 runs proved; where registers moved, min period 1.69x (ASAP7) and
+  1.56x (GT3) better, geometric mean.
+- Clock gating stays off by default through the flow option
+  `syn.clock_gating.enable`, not the `CIRCT_FLOW_NO_CLOCK_GATING` variable
+  that circt-abc release 14 removed.
 
 ## Continuous integration
 
