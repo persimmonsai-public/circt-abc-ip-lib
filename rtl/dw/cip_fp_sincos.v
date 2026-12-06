@@ -4,7 +4,7 @@
 //
 // Pipeline (library-defined, not a DesignWare parameter): stages = S >= 1 cuts the datapath into S pipeline stages,
 // S - 1 register ranks, latency S - 1 cycles (z and status for the a and sin_cos presented S - 1 enabled clocks
-// earlier). circt-abc does not retime, so the registers are placed inside the logic here, at a best-effort balance:
+// earlier). circt-abc does not retime by default, so the registers are placed inside the logic here, at a best-effort balance:
 // the datapath has 13 candidate cut points, and for each S the S - 1 ranks go to the cuts that minimize the longest
 // stage under measured segment delays (the generated cut table below, tests/fp/gen_sincos_cuts.py); beyond 13 ranks,
 // or S above the table, the extra ranks go after the rounding. The registers (cip_pipe_reg) load when en = 1 and have

@@ -28,7 +28,7 @@ this library's.
 ## Architecture notes
 
 - **DW_fir** is a direct form: one DW02_mult per tap and a chain of
-  adders in front of the output register. circt-abc does not retime, so
+  adders in front of the output register. circt-abc does not retime by default, so
   a transposed form would give no speed benefit here.
 - **DW_fir_seq** has one DW02_mult and one adder; a tap counter selects
   the sample and coefficient for each cycle.

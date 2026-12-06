@@ -49,7 +49,7 @@ Interface notes:
 - **Pipelined blocks** (`_pipe`, `_stage`, CW_mult_n_stage) are the
   combinational block (DW02_mult, DW_div, DW_sqrt, DW02_prod_sum) followed
   by `num_stages - 1` (`n - 1`) registers at the **output**
-  (`cip_pipe_reg`). circt-abc does not retime, so the registers do not
+  (`cip_pipe_reg`). circt-abc does not retime by default, so the registers do not
   split the logic into balanced stages: the critical path is that of the
   combinational block. A retiming step in the flow would be needed to get
   the speed benefit of a real pipeline.

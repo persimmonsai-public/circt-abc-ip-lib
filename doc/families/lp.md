@@ -36,7 +36,7 @@ register i, and the manager owns the valid/ID tracking and the
 - **DW_piped_mac** is a DW_lp_pipe_mgr with `popcount(pipe_reg) + 1`
   stages, a DW_pl_reg for the operand registers and the accumulator as
   the last stage. The registers hold the operands, so circt-abc, which
-  does not retime, leaves the whole multiply-add in front of `acc`.
+  does not retime by default, leaves the whole multiply-add in front of `acc`.
 - **DW_lp_piped_\*** are the combinational block (DW02_mult, DW_div,
   DW_sqrt, DW02_prod_sum) followed by `cip_lp_piped`: R = in_reg +
   (stages − 1) + out_reg DW_pl_reg registers on the result, enabled by
