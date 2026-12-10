@@ -7,7 +7,8 @@
 // layout, canonical NaN output, tininess after rounding, ieee_compliance = 0
 // behaving like 1.
 // Architecture: normalize, make the exponent even, integer square root of
-// the scaled significand with a remainder sticky bit, round.
+// the scaled significand with a remainder sticky bit (cip_fp_isqrt_n, SRT),
+// round.
 module DW_fp_sqrt #(parameter sig_width = 23, parameter exp_width = 8,
                     parameter ieee_compliance = 0) (
   input  [sig_width+exp_width:0] a,
@@ -35,7 +36,9 @@ module DW_fp_sqrt #(parameter sig_width = 23, parameter exp_width = 8,
   wire [TW-1:0] T = {madj, {(P+3){1'b0}}};
   wire [P+1:0]  root;
   wire          rst;
-  cip_fp_isqrt #(.W(TW)) u_sq (.x(T), .root(root), .st(rst));
+  // T is normalized (madj's top two bits are not both zero) except for a zero
+  // input, whose result is overridden below: the SRT root applies.
+  cip_fp_isqrt_n #(.W(TW)) u_sq (.x(T), .root(root), .st(rst));
   wire [EW-1:0] kh = k - {{(EW-1){1'b0}}, odd};
   wire [EW-1:0] E  = {kh[EW-1], kh[EW-1:1]} + BIAS;
 

@@ -9,7 +9,7 @@
 // mode, rnd encoding, status[7:0] layout, canonical NaN output,
 // ieee_compliance = 0 behaving like 1.
 // Architecture: normalize a = m * 2^k (m in [1, 2)). T = floor(2^(2P+3)/m)
-// by restoring division (cip_fp_divq), halved when k is even; then
+// by SRT division (cip_fp_divq), halved when k is even; then
 // root = isqrt(T) (cip_fp_isqrt), so root = floor(2^(P+1) * sqrt(2^j/m))
 // with j = 1 (k odd) or 0 (k even). floor(sqrt(floor(X))) = floor(sqrt(X)),
 // and sqrt(X) is an integer only if X is an integer perfect square, so the

@@ -5,7 +5,7 @@
 | | |
 |---|---|
 | Family | fp |
-| RTL | `rtl/dw/DW_fp_sqrt.v` plus `cip_fp_dec`, `cip_fp_norm`, `cip_fp_lzc`, `cip_fp_isqrt`, `cip_fp_rnd`, `cip_fp_rsh` |
+| RTL | `rtl/dw/DW_fp_sqrt.v` plus `cip_fp_dec`, `cip_fp_norm`, `cip_fp_lzc`, `cip_fp_isqrt_n`, `cip_fp_rnd`, `cip_fp_rsh` |
 | ChipWare | [CW_fp_sqrt](CW_fp_sqrt.md) |
 | Interface source | https://www.synopsys.com/dw/doc.php/doc/dwf/examples/DW_fp_sqrt_inst.v |
 | Verification status | Regressed 2026-10-27 |
@@ -53,8 +53,9 @@ Computes z = sqrt(a) on IEEE 754 binary floating-point words of
 
 - Normalize the operand, make the unbiased exponent even (an odd exponent
   doubles the radicand), take the integer square root of the scaled
-  significand with a remainder sticky bit (`cip_fp_isqrt`, digit-by-digit
-  restoring), round in `cip_fp_rnd`.
+  significand with a remainder sticky bit (`cip_fp_isqrt_n`: radix-2 SRT
+  square root with a carry-save residual and on-the-fly root conversion, for
+  the normalized radicand this module always gives it), round in `cip_fp_rnd`.
 - Purely combinational.
 
 ## Verification
