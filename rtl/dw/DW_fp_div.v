@@ -7,7 +7,7 @@
 // output, tininess after rounding, ieee_compliance = 0 behaving like 1.
 // faithful_round and en_ubr_flag are accepted and ignored: the result is
 // always correctly rounded (which is also faithful).
-// Architecture: normalize subnormal operands, restoring significand
+// Architecture: normalize subnormal operands, SRT significand
 // division with a remainder sticky bit (cip_fp_divq), round (cip_fp_rnd).
 module DW_fp_div #(parameter sig_width = 23, parameter exp_width = 8,
                    parameter ieee_compliance = 0, parameter faithful_round = 0,

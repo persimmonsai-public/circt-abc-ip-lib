@@ -56,8 +56,8 @@ chisel-chipware lists no `CW_fp_invsqrt`, so there is no ChipWare wrapper.
 
 ## Implementation
 
-- Normalize a = m · 2^k (m in [1, 2)). T = floor(2^(2P+3)/m) by restoring
-  division (`cip_fp_divq`), halved when k is even.
+- Normalize a = m · 2^k (m in [1, 2)). T = floor(2^(2P+3)/m) by SRT
+  division (`cip_fp_divq`, carry-save remainder), halved when k is even.
 - root = isqrt(T) (`cip_fp_isqrt`), i.e. floor(2^(P+1) · sqrt(2^j/m)) with
   j = 1 (k odd) or 0 (k even).
 - The division and root remainders together form an exact sticky bit; root
