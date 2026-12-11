@@ -129,9 +129,21 @@
 - ip: DW_fp_invsqrt
   params: {sig_width: 3, exp_width: 4, ieee_compliance: 1}
   file: DW_fp_invsqrt.v
-  old: "wire [K:0]    rad = odd ? T : {1'b0, T[K:1]};"
-  new: "wire [K:0]    rad = odd ? {1'b0, T[K:1]} : T;"
+  old: "wire [K+3:0]  xs  = odd ? {1'b0, Tp, ~Twn, 1'b0} : {Tp, ~Twn, 2'b00};"
+  new: "wire [K+3:0]  xs  = odd ? {Tp, ~Twn, 2'b00} : {1'b0, Tp, ~Twn, 1'b0};"
   what: "odd/even exponent compensation swapped"
+- ip: DW_fp_invsqrt
+  params: {sig_width: 23, exp_width: 8, ieee_compliance: 1}
+  file: DW_fp_invsqrt.v
+  old: "wire        gt = c[25] ? ~ex : ~w[DB-1];"
+  new: "wire        gt = c[25] ? ~ex : ~w[DB-2];"
+  what: "binary32: exact decision reads a bit below the sign of the residual"
+- ip: DW_fp_invsqrt
+  params: {sig_width: 23, exp_width: 8, ieee_compliance: 1}
+  file: DW_fp_invsqrt.v
+  old: "wire [25:0] G  = c - {25'd0, gt};"
+  new: "wire [25:0] G  = c;"
+  what: "binary32: candidate not corrected by the exact decision"
 - ip: DW_fp_div_seq
   params: {sig_width: 2, exp_width: 3, ieee_compliance: 1, num_cyc: 3, rst_mode: 1, input_mode: 0, output_mode: 0, early_start: 1, internal_reg: 0}
   file: DW_fp_div_seq.v

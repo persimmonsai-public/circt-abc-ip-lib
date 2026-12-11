@@ -18,8 +18,11 @@
 // rounded as subnormals (gradual underflow).
 // The logic is cip_fp_rnd_pre (shift, sticky, decision) and cip_fp_rnd_post
 // (increment, overflow, result) wired together.
+// NOEXC = 1: the caller guarantees 1 <= E < 2^exp_width - 2 (the result can be neither subnormal nor overflow);
+// the subnormal shift and the overflow logic are left out. DSHMAX > 0: the caller guarantees E >= 1 - DSHMAX
+// (the subnormal shifter then covers only shifts up to DSHMAX).
 module cip_fp_rnd #(parameter sig_width = 23, parameter exp_width = 8,
-                    parameter MW = 27, parameter EW = 12) (
+                    parameter MW = 27, parameter EW = 12, parameter NOEXC = 0, parameter DSHMAX = 0) (
   input                          s,
   input  [EW-1:0]                E,
   input  [MW-1:0]                M,
@@ -35,9 +38,9 @@ module cip_fp_rnd #(parameter sig_width = 23, parameter exp_width = 8,
   wire mz, den, inc, lost, tz;
   wire [EW-1:0]      ef;
   wire [sig_width:0] kept;
-  cip_fp_rnd_pre #(.sig_width(sig_width), .exp_width(exp_width), .MW(MW), .EW(EW)) u_pre (
+  cip_fp_rnd_pre #(.sig_width(sig_width), .exp_width(exp_width), .MW(MW), .EW(EW), .NOEXC(NOEXC), .DSHMAX(DSHMAX)) u_pre (
     .s(s), .E(E), .M(M), .st(st), .rnd(rnd), .mz(mz), .den(den), .ef(ef), .kept(kept), .inc(inc), .lost(lost), .tz(tz));
-  cip_fp_rnd_post #(.sig_width(sig_width), .exp_width(exp_width), .EW(EW)) u_post (
+  cip_fp_rnd_post #(.sig_width(sig_width), .exp_width(exp_width), .EW(EW), .NOEXC(NOEXC)) u_post (
     .s(s), .rnd(rnd), .mz(mz), .den(den), .ef(ef), .kept(kept), .inc(inc), .lost(lost), .tz(tz),
     .z(z), .huge(huge), .tiny(tiny), .inexact(inexact), .zero(zero), .inf(inf));
 endmodule

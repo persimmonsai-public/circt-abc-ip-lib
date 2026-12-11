@@ -54,8 +54,12 @@ Computes z = sqrt(a) on IEEE 754 binary floating-point words of
 - Normalize the operand, make the unbiased exponent even (an odd exponent
   doubles the radicand), take the integer square root of the scaled
   significand with a remainder sticky bit (`cip_fp_isqrt_n`: radix-2 SRT
-  square root with a carry-save residual and on-the-fly root conversion, for
-  the normalized radicand this module always gives it), round in `cip_fp_rnd`.
+  square root with a carry-save residual, overlapped digit selection and
+  on-the-fly root conversion, for the normalized radicand this module always
+  gives it; a root of P+1 bits), round in `cip_fp_rnd`.
+- The result is never subnormal and never overflows when bias >= sig_width + 5
+  (fp16, bfloat16, fp32, fp64): the rounder is then built without its
+  subnormal shift and overflow logic (`NOEXC`).
 - Purely combinational.
 
 ## Verification

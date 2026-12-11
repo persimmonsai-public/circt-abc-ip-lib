@@ -7,9 +7,17 @@
 // even when c is a quiet NaN, tininess after rounding, ieee_compliance = 0
 // behaving like 1. An exact zero result is -0 only for (-0) + (-0)-type
 // sums of two zeros of the same sign, or when rounding toward -inf.
-// Architecture: normalize a and b, exact P x P product, align c against it
-// in a 3P+5-bit window (bits of c below the window, or a product far below
-// c, become a jammed sticky bit), add/subtract, normalize, round.
+// Architecture: exact P x P product of the significands as they are (a
+// subnormal operand is not normalized first: the product then has leading
+// zeros, which the final normalization removes), align c against it in a
+// 3P+5-bit window (bits of c below the window, or a product far below c,
+// become a jammed sticky bit), add/subtract, normalize, round.
+// Without the input normalization the product's exponent ea + eb - bias can
+// overstate its leading bit by up to P-1 positions (one subnormal operand;
+// with two, c != 0 is always far above it and c = 0 leaves it exact): a
+// product "far" below c by that estimate is far below it in fact, and a c far
+// below the product still leaves at least three window bits under the
+// product's P+2 leading bits, so the jammed sticky bit stays exact.
 module DW_fp_mac #(parameter sig_width = 23, parameter exp_width = 8,
                    parameter ieee_compliance = 0) (
   input  [sig_width+exp_width:0] a,
@@ -29,29 +37,30 @@ module DW_fp_mac #(parameter sig_width = 23, parameter exp_width = 8,
 
   wire sa, sb, sc, za, zb, zc, ia, ib, ic, na, nb, nc, qa, qb, qc;
   wire [exp_width-1:0] ea, eb, ec;
-  wire [P-1:0] ma, mb, mc, mna, mnb;
-  wire [EW-1:0] ena, enb;
+  wire [P-1:0] ma, mb, mc;
   cip_fp_dec #(sig_width, exp_width) u_da (.a(a), .s(sa), .e(ea), .m(ma), .zero(za), .inf(ia), .nan(na), .snan(qa));
   cip_fp_dec #(sig_width, exp_width) u_db (.a(b), .s(sb), .e(eb), .m(mb), .zero(zb), .inf(ib), .nan(nb), .snan(qb));
   cip_fp_dec #(sig_width, exp_width) u_dc (.a(c), .s(sc), .e(ec), .m(mc), .zero(zc), .inf(ic), .nan(nc), .snan(qc));
-  cip_fp_norm #(sig_width, exp_width, EW) u_na (.e(ea), .m(ma), .mn(mna), .en(ena));
-  cip_fp_norm #(sig_width, exp_width, EW) u_nb (.e(eb), .m(mb), .mn(mnb), .en(enb));
 
   wire sp = sa ^ sb;
   wire pz = za | zb;
   wire esub = sp ^ sc;
-  wire [2*P-1:0] prod = mna * mnb;
+  wire [2*P-1:0] prod = ma * mb;
   wire [EW-1:0] ecx = {{(EW-exp_width){1'b0}}, ec};
-  wire [EW-1:0] ep0 = ena + enb - BIAS;                // product bit 2P-2 has weight 2^(ep0-bias)
-  wire [EW-1:0] dl0 = ecx - ep0;
-  wire far = ~pz & ~zc & ($signed(dl0) > $signed(DMAX));   // product only a sticky bit
-  wire [EW-1:0] delta = (pz | zc) ? {EW{1'b0}} : far ? DMAX : dl0;
+  wire [EW-1:0] ep0 = {{(EW-exp_width){1'b0}}, ea} + {{(EW-exp_width){1'b0}}, eb} - BIAS;  // product bit 2P-2: weight 2^(ep0-bias)
+  // the alignment shift DMAX - delta (delta = ec - ep0, the distance of c above the product), formed in one
+  // three-operand sum from the exponent fields: c is shifted right by cs0 = ea + eb - ec + DMAX - bias; cs0 < 0
+  // means c lies more than DMAX above the product (product only a sticky bit)
+  wire [EW-1:0] eax = {{(EW-exp_width){1'b0}}, ea};
+  wire [EW-1:0] ebx = {{(EW-exp_width){1'b0}}, eb};
+  wire [EW-1:0] cs0 = eax + ebx - ecx + (DMAX - BIAS);
+  wire far = ~pz & ~zc & cs0[EW-1];
   wire [EW-1:0] ep = pz ? ecx : far ? (ecx - DMAX) : ep0;
 
   // product: bit 0 at window bit 3 (or one jammed bit when far)
   wire [AW-1:0] X = far ? {{(AW-1){1'b0}}, 1'b1} : {{(AW-2*P-3){1'b0}}, prod, 3'b000};
   // c: placed for delta = DMAX, then shifted right by DMAX - delta
-  wire [EW-1:0] csh = DMAX - delta;
+  wire [EW-1:0] csh = (pz | zc) ? DMAX : far ? {EW{1'b0}} : cs0;
   wire [AW-1:0] cal;
   wire          cst;
   cip_fp_rsh #(.W(AW), .SW(EW)) u_al (.a({1'b0, mc, {(2*P+4){1'b0}}}), .sh(csh), .y(cal), .st(cst));

@@ -38,8 +38,8 @@
 //      steps, absolute error < 2^-(T+P+2), relative < 2^-(P+3).
 //   4. A sticky 1 marks the value inexact; cip_fp_rnd rounds it to
 //      nearest-even.
-//   Step 3 for sig_width <= 23: a table and a degree-2 polynomial
-//   (cip_fx_sinpi, sin(pi w) = w g(w^2)) in place of the CORDIC.
+//   Step 3 for sig_width <= 23: a table indexed by w and a degree-2 polynomial
+//   (cip_fx_sinpi, sin(pi w) = w g(w)) in place of the CORDIC.
 //   The datapath is cip_fp_sincos at stages = 1 (combinational); that
 //   helper also has a pipelined form (its header).
 module DW_fp_sincos #(parameter sig_width = 23, parameter exp_width = 8,

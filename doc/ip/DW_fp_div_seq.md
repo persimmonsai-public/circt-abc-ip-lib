@@ -59,7 +59,8 @@ Computes z = a / b over `num_cyc` clock cycles using a start/complete handshake.
 
 ## Implementation
 
-- Restoring significand division of the normalized operands: S = num_cyc − 1 steps of KB = ceil((P+3)/(num_cyc−1)) quotient bits each (P = sig_width + 1); remainder and partial quotient held in registers.
+- Restoring significand division of the normalized operands: S = num_cyc − 1 steps of KB = ceil((P+3)/(num_cyc−1)) quotient bits each (P = sig_width + 1), two bits at a time (radix 4: the doubled remainder against y, 2y and 3y in parallel); remainder and partial quotient held in registers.
+- The operands are normalized once, from the pins at the start edge: the normalized divisor, 3 times it and the result exponent are held in registers (with early_start = 0 the normalized dividend is loaded into the remainder register), so a step is only the quotient rows and the result path only the rounding.
 - The final quotient (S·KB bits) and a remainder sticky bit go through the shared rounder `cip_fp_rnd`; special cases are handled as in `DW_fp_div`.
 - A down-counter tracks the remaining steps; `complete` = counter is 0.
 

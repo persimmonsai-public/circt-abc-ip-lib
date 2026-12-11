@@ -1,6 +1,9 @@
 // cip_fp_rnd_post -- the second half of cip_fp_rnd (internal helper of the DW_fp_* family): the increment of
 // {exponent, fraction}, overflow, the result and its flags, from cip_fp_rnd_pre's outputs (see cip_fp_rnd's header).
-module cip_fp_rnd_post #(parameter sig_width = 23, parameter exp_width = 8, parameter EW = 12) (
+// Overflow is decided from ef and the increment's carry out of the fraction, in parallel with the increment.
+// NOEXC = 1: the caller guarantees ef < 2^exp_width - 2 (no overflow is possible).
+module cip_fp_rnd_post #(parameter sig_width = 23, parameter exp_width = 8, parameter EW = 12,
+                         parameter NOEXC = 0) (
   input                          s,
   input  [2:0]                   rnd,
   input                          mz,
@@ -25,7 +28,10 @@ module cip_fp_rnd_post #(parameter sig_width = 23, parameter exp_width = 8, para
   wire [EW-1:0] er = sum[EW+sig_width-1:sig_width];
   wire [sig_width-1:0] fr = sum[sig_width-1:0];
 
-  assign huge = ~mz & ~den & ($signed(er) >= $signed(EMAX1));
+  // er = ef + (inc & all-ones fraction): er >= EMAX1 without waiting for the sum
+  wire fcy = inc & (&kept[sig_width-1:0]);
+  wire ovf = ($signed(ef) >= $signed(EMAX1)) | ((ef == EMAX1 - 1'b1) & fcy);
+  assign huge = (NOEXC != 0) ? 1'b0 : (~mz & ~den & ovf);
   assign tiny = ~mz & den & ~tz;
   assign inexact = ~mz & (lost | huge);
   wire to_inf = rne | (rnd == 3'd4) | (rnd == 3'd5) | ((rnd == 3'd2) & ~s) | ((rnd == 3'd3) & s);

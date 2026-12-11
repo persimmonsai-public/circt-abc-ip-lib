@@ -18,9 +18,12 @@ module DW_fp_sqrt #(parameter sig_width = 23, parameter exp_width = 8,
 );
   localparam integer W  = sig_width + exp_width + 1;
   localparam integer P  = sig_width + 1;
-  localparam integer TW = 2 * P + 4;                 // radicand bits
+  localparam integer TW = 2 * P + 2;                 // radicand bits: root of P+1 bits (P kept, a guard bit)
   localparam integer EW = exp_width + $clog2(3 * sig_width + 10) + 3;
   localparam [EW-1:0] BIAS = (1 << (exp_width - 1)) - 1;
+  // the result exponent lies within [1, 2 bias] for every finite nonzero input when the bias exceeds the
+  // significand width by 5 or more (fp16, bfloat16, fp32, fp64): the rounder needs no subnormal or overflow logic
+  localparam integer NOEXC = ((1 << (exp_width - 1)) - 1 >= sig_width + 5) ? 1 : 0;
 
   wire sa, za, ia, na, qa;
   wire [exp_width-1:0] ea;
@@ -33,8 +36,8 @@ module DW_fp_sqrt #(parameter sig_width = 23, parameter exp_width = 8,
   wire [EW-1:0] k   = en - BIAS;
   wire          odd = k[0];
   wire [P:0]    madj = odd ? {mn, 1'b0} : {1'b0, mn};
-  wire [TW-1:0] T = {madj, {(P+3){1'b0}}};
-  wire [P+1:0]  root;
+  wire [TW-1:0] T = {madj, {(P+1){1'b0}}};
+  wire [P:0]    root;
   wire          rst;
   // T is normalized (madj's top two bits are not both zero) except for a zero
   // input, whose result is overridden below: the SRT root applies.
@@ -44,7 +47,7 @@ module DW_fp_sqrt #(parameter sig_width = 23, parameter exp_width = 8,
 
   wire [W-1:0] zr;
   wire hg, tn, ix, zf, nf;
-  cip_fp_rnd #(.sig_width(sig_width), .exp_width(exp_width), .MW(P+2), .EW(EW)) u_rnd (
+  cip_fp_rnd #(.sig_width(sig_width), .exp_width(exp_width), .MW(P+1), .EW(EW), .NOEXC(NOEXC)) u_rnd (
     .s(1'b0), .E(E), .M(root), .st(rst), .rnd(rnd),
     .z(zr), .huge(hg), .tiny(tn), .inexact(ix), .zero(zf), .inf(nf));
 

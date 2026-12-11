@@ -43,7 +43,7 @@ Converts an IEEE 754 value to an `isize`-bit two's complement integer, rounded b
 ## Implementation
 
 - Decode a (`cip_fp_dec`), shift the significand into an integer field with P+1 fraction bits (|a| < 1/2 and |a| ≥ 2^isize handled separately).
-- Round with guard and sticky bits by the rnd mode, negate for negative a, compare the magnitude with 2^(isize−1) for overflow.
+- Round with guard and sticky bits by the rnd mode; the rounded and (for negative a) negated integer is one increment, (ip XOR s) + (inc XOR s), and the overflow check (against 2^(isize−1)) and the zero flag use the truncated integer and the increment directly, in parallel with it.
 - Does not use the shared rounder `cip_fp_rnd`. Purely combinational.
 
 ## Verification

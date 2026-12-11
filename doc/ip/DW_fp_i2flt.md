@@ -45,7 +45,7 @@ Converts an `isize`-bit integer to IEEE 754 floating point, rounded by `rnd`. `i
 ## Implementation
 
 - Take the magnitude (negating when isign = 1 and the MSB is set), normalize by leading-zero count (`cip_fp_lzc`).
-- Round with the shared rounder `cip_fp_rnd`. Purely combinational.
+- Round with the shared rounder `cip_fp_rnd` (built without its subnormal and overflow logic when isize + 2 <= bias, e.g. 32-bit integers to fp32: such integers are always normal numbers). Purely combinational.
 
 ## Verification
 

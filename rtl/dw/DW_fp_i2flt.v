@@ -17,6 +17,10 @@ module DW_fp_i2flt #(parameter sig_width = 23, parameter exp_width = 8,
   localparam integer CW = $clog2(isize + 1);
   localparam integer EW = exp_width + $clog2(isize + 3 * sig_width + 10) + 3;
   localparam [EW-1:0] BIAS = (1 << (exp_width - 1)) - 1;
+  // every nonzero integer of isize bits is a normal number of the format and
+  // cannot overflow when isize + 2 <= bias (e.g. 32 or 64 bits to fp32): the
+  // rounder needs no subnormal or overflow logic
+  localparam integer NOEXC = (isize + 2 <= (1 << (exp_width - 1)) - 1) ? 1 : 0;
 
   wire neg = (isign != 0) & a[isize-1];
   wire [isize-1:0] mag = neg ? (~a + 1'b1) : a;
@@ -25,7 +29,7 @@ module DW_fp_i2flt #(parameter sig_width = 23, parameter exp_width = 8,
   wire [isize-1:0] mn = mag << lz;
   wire [EW-1:0] E = BIAS + (isize - 1) - {{(EW-CW){1'b0}}, lz};
   wire hg, tn, ix, zf, nf;
-  cip_fp_rnd #(.sig_width(sig_width), .exp_width(exp_width), .MW(MW), .EW(EW)) u_rnd (
+  cip_fp_rnd #(.sig_width(sig_width), .exp_width(exp_width), .MW(MW), .EW(EW), .NOEXC(NOEXC)) u_rnd (
     .s(neg), .E(E), .M({mn, {(P+2){1'b0}}}), .st(1'b0), .rnd(rnd),
     .z(z), .huge(hg), .tiny(tn), .inexact(ix), .zero(zf), .inf(nf));
   assign status = {2'b00, ix, hg, tn, 1'b0, nf, zf};
