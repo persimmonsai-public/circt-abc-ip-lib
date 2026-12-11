@@ -24,10 +24,15 @@
 //     behaves like 1, as in DW_fp_div).
 // Library-defined results: as DW_fp_div (rnd encoding, status layout with
 // status[7] = divide by zero, canonical NaN, tininess after rounding).
-// Architecture: restoring significand division of the normalized operands,
+// Architecture: restoring significand division of the normalized operands
+// (two rows at a time, radix 4, against y, 2y and a registered 3y),
 // KB = ceil((P+3) / (num_cyc-1)) quotient bits per step, the remainder and
 // partial quotient held in registers; the last step's quotient (S * KB
 // bits) and remainder sticky go through the shared rounder (cip_fp_rnd).
+// The operands are normalized once, from the pins at the start edge: the
+// normalized divisor and the result exponent are held in registers (and, with
+// early_start = 0, the normalized dividend is loaded into the remainder
+// register), so a step is only the KB rows and the result only the rounding.
 module DW_fp_div_seq #(parameter sig_width = 23, parameter exp_width = 8,
                        parameter ieee_compliance = 0, parameter num_cyc = 4,
                        parameter rst_mode = 0, parameter input_mode = 1,
@@ -58,6 +63,9 @@ module DW_fp_div_seq #(parameter sig_width = 23, parameter exp_width = 8,
   reg [QW-1:0] q;
   reg [P-1:0]  r;
   reg [CW-1:0] cnt;
+  reg [P-1:0]  yq;                                  // normalized divisor
+  reg [P+1:0]  y3q;                                 // 3 times the normalized divisor
+  reg [EW-1:0] eq;                                  // result exponent before the quotient's normalization
   reg [7:0]    st_q;
 
   wire [W-1:0] a_op   = (input_mode != 0) ? a_q : a;
@@ -65,11 +73,14 @@ module DW_fp_div_seq #(parameter sig_width = 23, parameter exp_width = 8,
   wire [2:0]   rnd_op = (input_mode != 0) ? rnd_q : rnd;
 
   // ---- one step: KB restoring quotient bits. At an early-start edge it
-  // works on the live operands; the first step starts from x = |a|'s
-  // normalized significand, later ones from the doubled remainder.
+  // works on the live operands; otherwise the first step starts from x = |a|'s
+  // normalized significand (loaded into r at the start edge), later ones from
+  // the doubled remainder, always against the registered divisor yq.
   wire         es   = start & (early_start != 0);
-  wire [W-1:0] a_st = es ? a : a_op;
-  wire [W-1:0] b_st = es ? b : b_op;
+  // the operands as they are at the start edge: the pins (registered into
+  // a_q / b_q at that edge with input_mode = 1, held with input_mode = 0)
+  wire [W-1:0] a_st = a;
+  wire [W-1:0] b_st = b;
   wire s0a, s0b, z0a, z0b, i0a, i0b, n0a, n0b, q0a, q0b;
   wire [exp_width-1:0] e0a, e0b;
   wire [P-1:0] m0a, m0b, x0, y0;
@@ -79,20 +90,40 @@ module DW_fp_div_seq #(parameter sig_width = 23, parameter exp_width = 8,
   cip_fp_norm #(sig_width, exp_width, EW) u_xa (.e(e0a), .m(m0a), .mn(x0), .en(f0a));
   cip_fp_norm #(sig_width, exp_width, EW) u_xb (.e(e0b), .m(m0b), .mn(y0), .en(f0b));
   // b = 0 would leave the divisor without its MSB; it is a special case below
-  wire [P-1:0]  y     = z0b ? {1'b1, {(P-1){1'b0}}} : y0;
+  wire [P-1:0]  y_st  = z0b ? {1'b1, {(P-1){1'b0}}} : y0;
+  wire [EW-1:0] e_st  = f0a - f0b + BIAS;
+  wire [P-1:0]  y     = es ? y_st : yq;
   wire [CW-1:0] c_in  = start ? SC : cnt;
   wire          first = (c_in == SC);
   wire [P:0]    rr [0:KB];
   wire [P-1:0]  rm [1:KB];
   wire [KB-1:0] qb;
-  assign rr[0] = first ? {1'b0, x0} : {r, 1'b0};
+  assign rr[0] = es ? {1'b0, x0} : first ? {1'b0, r} : {r, 1'b0};
+  // rows in pairs (radix 4: R = 2 rr against y, 2y and 3y in parallel, the
+  // same two quotient bits and remainder as two restoring rows), a last
+  // single row when KB is odd
+  wire [P+1:0] y3 = es ? ({2'b00, y_st} + {1'b0, y_st, 1'b0}) : y3q;
   genvar j;
   generate
-    for (j = 0; j < KB; j = j + 1) begin : g_row
-      wire [P+1:0] d = {1'b0, rr[j]} - {2'b00, y};
-      assign qb[KB-1-j] = ~d[P+1];
-      assign rm[j + 1]  = d[P+1] ? rr[j][P-1:0] : d[P-1:0];
-      assign rr[j + 1]  = {rm[j + 1], 1'b0};
+    for (j = 0; j + 1 < KB; j = j + 2) begin : g_pair
+      wire [P+2:0] R  = {1'b0, rr[j], 1'b0};
+      wire [P+2:0] t1 = R - {3'b000, y};
+      wire [P+2:0] t2 = R - {2'b00, y, 1'b0};
+      wire [P+2:0] t3 = R - {1'b0, y3};
+      wire b1 = ~t2[P+2];
+      wire b2 = b1 ? ~t3[P+2] : ~t1[P+2];
+      assign qb[KB-1-j]   = b1;
+      assign qb[KB-2-j]   = b2;
+      assign rm[j + 1]    = {P{1'b0}};                  // not used
+      assign rr[j + 1]    = {(P+1){1'b0}};
+      assign rm[j + 2]    = b1 ? (b2 ? t3[P-1:0] : t2[P-1:0]) : (b2 ? t1[P-1:0] : R[P-1:0]);
+      assign rr[j + 2]    = {rm[j + 2], 1'b0};
+    end
+    if (KB % 2 == 1) begin : g_last
+      wire [P+1:0] d = {1'b0, rr[KB-1]} - {2'b00, y};
+      assign qb[0]   = ~d[P+1];
+      assign rm[KB]  = d[P+1] ? rr[KB-1][P-1:0] : d[P-1:0];
+      assign rr[KB]  = {rm[KB], 1'b0};
     end
   endgenerate
   wire [QW+KB-1:0] qcat   = {(first ? {QW{1'b0}} : q), qb};
@@ -105,15 +136,12 @@ module DW_fp_div_seq #(parameter sig_width = 23, parameter exp_width = 8,
   wire [P-1:0]  fr = (output_mode != 0) ? r_step : r;
   wire sa, sb, za, zb, ia, ib, na, nb, qa, qb_;
   wire [exp_width-1:0] ea, eb;
-  wire [P-1:0] ma, mb, mna, mnb;
-  wire [EW-1:0] ena, enb;
+  wire [P-1:0] ma, mb;
   cip_fp_dec #(sig_width, exp_width) u_da (.a(a_op), .s(sa), .e(ea), .m(ma), .zero(za), .inf(ia), .nan(na), .snan(qa));
   cip_fp_dec #(sig_width, exp_width) u_db (.a(b_op), .s(sb), .e(eb), .m(mb), .zero(zb), .inf(ib), .nan(nb), .snan(qb_));
-  cip_fp_norm #(sig_width, exp_width, EW) u_na (.e(ea), .m(ma), .mn(mna), .en(ena));
-  cip_fp_norm #(sig_width, exp_width, EW) u_nb (.e(eb), .m(mb), .mn(mnb), .en(enb));
   wire          top = fq[QW-1];
   wire [QW-1:0] qn  = top ? fq : {fq[QW-2:0], 1'b0};
-  wire [EW-1:0] E   = ena - enb + BIAS - {{(EW-1){1'b0}}, ~top};
+  wire [EW-1:0] E   = eq - {{(EW-1){1'b0}}, ~top};
   wire s = sa ^ sb;
 
   wire [W-1:0] zr;
@@ -145,8 +173,11 @@ module DW_fp_div_seq #(parameter sig_width = 23, parameter exp_width = 8,
   wire [2:0]    rnd_d = start ? rnd : rnd_q;
   wire [QW-1:0] q_d   = start ? ((early_start != 0) ? q_step : {QW{1'b0}})
                       : (adv ? q_step : q);
-  wire [P-1:0]  r_d   = start ? ((early_start != 0) ? r_step : {P{1'b0}})
+  wire [P-1:0]  r_d   = start ? ((early_start != 0) ? r_step : x0)
                       : (adv ? r_step : r);
+  wire [P-1:0]  yq_d  = start ? y_st : yq;
+  wire [P+1:0]  y3q_d = start ? ({2'b00, y_st} + {1'b0, y_st, 1'b0}) : y3q;
+  wire [EW-1:0] eq_d  = start ? e_st : eq;
   wire [CW-1:0] cnt_d = start ? ((early_start != 0) ? SC - 1'b1 : SC)
                       : (adv ? cnt - 1'b1 : cnt);
   wire [W-1:0]  z_d   = fin ? f_z : z_q;
@@ -158,10 +189,12 @@ module DW_fp_div_seq #(parameter sig_width = 23, parameter exp_width = 8,
         if (!rst_n) begin
           a_q <= {W{1'b0}}; b_q <= {W{1'b0}}; rnd_q <= 3'b000;
           q <= {QW{1'b0}}; r <= {P{1'b0}}; cnt <= {CW{1'b0}};
+          yq <= {P{1'b0}}; y3q <= {(P+2){1'b0}}; eq <= {EW{1'b0}};
           z_q <= {W{1'b0}}; st_q <= 8'h00;
         end else begin
           a_q <= a_d; b_q <= b_d; rnd_q <= rnd_d;
           q <= q_d; r <= r_d; cnt <= cnt_d;
+          yq <= yq_d; y3q <= y3q_d; eq <= eq_d;
           z_q <= z_d; st_q <= st_d;
         end
     end else begin : g_sync
@@ -169,10 +202,12 @@ module DW_fp_div_seq #(parameter sig_width = 23, parameter exp_width = 8,
         if (!rst_n) begin
           a_q <= {W{1'b0}}; b_q <= {W{1'b0}}; rnd_q <= 3'b000;
           q <= {QW{1'b0}}; r <= {P{1'b0}}; cnt <= {CW{1'b0}};
+          yq <= {P{1'b0}}; y3q <= {(P+2){1'b0}}; eq <= {EW{1'b0}};
           z_q <= {W{1'b0}}; st_q <= 8'h00;
         end else begin
           a_q <= a_d; b_q <= b_d; rnd_q <= rnd_d;
           q <= q_d; r <= r_d; cnt <= cnt_d;
+          yq <= yq_d; y3q <= y3q_d; eq <= eq_d;
           z_q <= z_d; st_q <= st_d;
         end
     end

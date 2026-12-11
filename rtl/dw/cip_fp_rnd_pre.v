@@ -3,8 +3,11 @@
 // for the function); a pipelined block may put registers between the two halves.
 // Out: mz (exact zero), den (subnormal), ef (the exponent field before the increment), kept (the P kept bits), inc (the
 // increment), lost (guard or sticky), tz (the tininess exception: E = 0 and the unbounded rounding carries out).
+// NOEXC = 1: the caller guarantees 1 <= E < 2^exp_width - 2 (no subnormal and no overflow result is possible), so
+// the subnormal shift is left out. DSHMAX > 0: the caller guarantees E >= 1 - DSHMAX (a subnormal result is
+// shifted by at most DSHMAX positions), so the subnormal shifter has only that range.
 module cip_fp_rnd_pre #(parameter sig_width = 23, parameter exp_width = 8,
-                        parameter MW = 27, parameter EW = 12) (
+                        parameter MW = 27, parameter EW = 12, parameter NOEXC = 0, parameter DSHMAX = 0) (
   input                 s,
   input  [EW-1:0]       E,
   input  [MW-1:0]       M,
@@ -19,13 +22,14 @@ module cip_fp_rnd_pre #(parameter sig_width = 23, parameter exp_width = 8,
   output                tz
 );
   localparam integer P  = sig_width + 1;
-  localparam integer SW = $clog2(MW + 1) + 1;
+  localparam integer DL = (DSHMAX > 0 && DSHMAX < MW) ? DSHMAX : MW;   // largest subnormal shift
+  localparam integer SW = $clog2(DL + 1) + 1;
 
   assign mz  = ~|M & ~st;                    // exact zero
-  assign den = $signed(E) < $signed({{(EW-1){1'b0}}, 1'b1});
+  assign den = (NOEXC != 0) ? 1'b0 : ($signed(E) < $signed({{(EW-1){1'b0}}, 1'b1}));
   // subnormal: shift right by 1 - E (clamped) collecting a sticky bit
   wire [EW-1:0] d = {{(EW-1){1'b0}}, 1'b1} - E;
-  wire [SW-1:0] dsh = (d > MW) ? MW : d[SW-1:0];
+  wire [SW-1:0] dsh = (d > DL) ? DL : d[SW-1:0];
   wire [MW-1:0] Md;
   wire          sd;
   cip_fp_rsh #(.W(MW), .SW(SW)) u_den (.a(M), .sh(den ? dsh : {SW{1'b0}}), .y(Md), .st(sd));

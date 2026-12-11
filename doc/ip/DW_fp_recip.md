@@ -52,10 +52,12 @@ Computes z = 1 / a on IEEE 754 binary floating-point words of
 
 ## Implementation
 
-- Instantiates `DW_fp_div` with `a = 1.0` (`{2'b00, {(exp_width-1){1'b1}}, 0}`)
-  and `b = a`.
-- `DW_fp_div`: normalize subnormal operands, SRT significand division
-  (carry-save remainder) with a remainder sticky bit (`cip_fp_divq`), round in `cip_fp_rnd`.
+- `DW_fp_div`'s datapath with the dividend fixed at 1.0: SRT significand
+  division (carry-save remainder, overlapped digit selection) with a remainder
+  sticky bit (`cip_fp_divq`), round in `cip_fp_rnd`.
+- A subnormal a is normalized by at most three positions (three or more
+  leading zeros overflow whatever the significand), and the rounder's
+  subnormal shift covers at most two positions (1/a > 2^-(bias+1)).
 - Purely combinational.
 
 ## Verification

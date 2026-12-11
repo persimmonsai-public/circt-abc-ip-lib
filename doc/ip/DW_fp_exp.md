@@ -45,7 +45,7 @@ Computes z = e^a for an IEEE 754 operand. There is no rounding-mode input: the r
 ## Implementation
 
 - |a| becomes fixed point (`cip_fp_fix`) and is multiplied by a truncated log2(e) constant: t = |a|·log2(e) with Q = sig_width + 8 + clog2(sig_width + 5) fraction bits (error < 2^-(Q+1)).
-- 2^frac(x) by additive normalization (`cip_fp_exp2c`): sig_width + 4 shift-and-add steps with constants log2(1 + 2^-i); internal error below 1/8 ulp (sampling the whole fraction grid in Python gave at most 0.127 half-ulp).
+- 2^frac(x) by additive normalization (`cip_fp_exp2c`): sig_width + 4 shift-and-add steps with constants log2(1 + 2^-i); internal error below 1/8 ulp (sampling the whole fraction grid in Python gave at most 0.127 half-ulp). For binary32, a 128-entry table and a quadratic summed as one expression instead (`tests/fp/gen_exp2q.py`; operands truncated to the widths the error needs, error below 2^-27.9 = 1/16 ulp, faithful on all 2^32 inputs).
 - Rounded to nearest-even by `cip_fp_rnd` with a sticky bit set whenever the exact result is irrational.
 - Purely combinational.
 

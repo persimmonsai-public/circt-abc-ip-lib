@@ -20,7 +20,7 @@ module DW_fp_div #(parameter sig_width = 23, parameter exp_width = 8,
 );
   localparam integer W  = sig_width + exp_width + 1;
   localparam integer P  = sig_width + 1;
-  localparam integer K  = P + 2;
+  localparam integer K  = P + 1;                     // q has P+1 or P+2 bits: P kept, a guard bit, the rest sticky
   localparam integer EW = exp_width + $clog2(3 * sig_width + 10) + 3;
   localparam [EW-1:0] BIAS = (1 << (exp_width - 1)) - 1;
 

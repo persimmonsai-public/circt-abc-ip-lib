@@ -52,7 +52,7 @@ Computes z = a / b for IEEE 754 operands, rounded once by `rnd`. The result is a
 ## Implementation
 
 - Normalize subnormal operands (`cip_fp_norm`).
-- Significand division with a remainder sticky bit (`cip_fp_divq`, K = P + 2 fraction bits, P = sig_width + 1): radix-2 SRT with a carry-save partial remainder, so a quotient row has no carry chain (digit selection from a 4-bit estimate, one 3:2 row, the +1 and -1 digits kept as two vectors and subtracted once at the end, one carry-propagate add for the remainder's sign and the sticky bit).
+- Significand division with a remainder sticky bit (`cip_fp_divq`, K = P + 1 fraction bits, P = sig_width + 1): radix-2 SRT with a carry-save partial remainder, so a quotient row has no carry chain (digit selection from a 4-bit estimate, one 3:2 row, the +1 and -1 digits kept as two vectors). Overlapped selection: each row's digit is selected for all three digits of the previous row in parallel and picked by it, so the recurrence per row is a multiplexer. At the end Q and Q - 1 are formed in parallel with the remainder's sign, and the sticky bit is a carry-free zero test of the carry-save remainder.
 - Normalize the quotient by one bit if needed, then round with the shared rounder `cip_fp_rnd`.
 - Purely combinational.
 

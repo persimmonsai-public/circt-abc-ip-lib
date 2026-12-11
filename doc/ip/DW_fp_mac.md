@@ -55,9 +55,12 @@ rounded once, by `rnd`. An 8-bit `status` describes the result.
 
 ## Implementation
 
-- Normalize a and b, form the exact P x P product, align c against it in a
-  3P+5-bit window; bits of c below the window, or a product far below c,
-  become a jammed sticky bit.
+- Form the exact P x P product of the significands as they are (a subnormal
+  a or b is not normalized first; the product's leading zeros are removed by
+  the final normalization), align c against it in a 3P+5-bit window, with the
+  alignment shift taken from one three-operand sum of the exponent fields;
+  bits of c below the window, or a product far below c, become a jammed
+  sticky bit (exact also for an unnormalized product: see the RTL header).
 - Add/subtract, normalize (`cip_fp_lzc`), round once in `cip_fp_rnd`.
 - Purely combinational.
 

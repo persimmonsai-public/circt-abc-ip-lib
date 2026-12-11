@@ -9,9 +9,10 @@
 // stage under measured segment delays (the generated cut table below, tests/fp/gen_sincos_cuts.py); beyond 13 ranks,
 // or S above the table, the extra ranks go after the rounding. The registers (cip_pipe_reg) load when en = 1 and have
 // no reset. S = 1: no register, clk and en are ignored.
-//   Cuts: A after decode and reduction, B after the fold (w); in the core C1 after the square's partial products,
-//   C2 after the square, D1 after the table, D2 after the coefficient products' partial products, D3 after those
-//   products, E after g, F1 after the final product's partial products, F2 after it (the core's outputs); G before the
+//   Cuts: A after decode and reduction, B after the fold (w); in the core (cip_fx_sinpi) C1 after the table and dt^2,
+//   C2 after the coefficient products, D1 after g, D2 after the final product's partial products, D3 after it, E, F1
+//   and F2 on the core's outputs (the generated table below was measured on an earlier core, with a square before
+//   the table: still a valid, if no longer best, placement); G before the
 //   rounding, H1 inside it (between cip_fp_rnd_pre and cip_fp_rnd_post: the shift and the decision, the increment),
 //   H after it. The small-argument path runs alongside the core, staged at C1, C2 and D1. Above sig_width
 //   23 (the CORDIC) the eight core cuts fall after every eighth of its iterations (the last after the normalization).
@@ -155,14 +156,15 @@ module cip_fp_sincos #(parameter sig_width = 23, parameter exp_width = 8, parame
     .d({X0, sa0, za0, ia0, na0, qa0, sin_cos, lost0, tinyA0, mn0, en0}),
     .q({X, sa, za, ia, na, qa, sc, lost, tinyA, mn, en1}));
 
-  // ---- 2. fold: n = nearest integer of r (ties up), t = r - n, w in [0, 1/2]
-  wire [FRX+1:0] u    = {1'b0, X} + ({{(FRX+1){1'b0}}, 1'b1} << (FRX - 1));
-  wire           nodd0 = u[FRX];
-  wire [FRX-1:0] f    = u[FRX-1:0];
-  wire           tneg0 = ~f[FRX-1];
+  // ---- 2. fold: n = nearest integer of r (ties up), t = r - n, w in [0, 1/2]. With x = frac(r): n odd = r's integer
+  //      bit xor (x >= 1/2), t < 0 iff x >= 1/2, |t| = min(x, 1 - x); for the cosine w = 1/2 - |t| = |x - 1/2|. Both are
+  //      y or 1 - y with y = x (sine) or x xor 1/2 (cosine), chosen by y's top bit: one conditional negation.
   localparam [FRX-1:0] HALF = {1'b1, {(FRX-1){1'b0}}};
-  wire [FRX-1:0] at   = tneg0 ? (HALF - f) : (f - HALF);
-  wire [FRX-1:0] w0v  = sc ? (HALF - at) : at;
+  wire           xt    = X[FRX-1];
+  wire           nodd0 = X[FRX] ^ xt;
+  wire           tneg0 = xt;
+  wire [FRX-1:0] y     = {xt ^ sc, X[FRX-2:0]};
+  wire [FRX-1:0] w0v   = y[FRX-1] ? (~y + 1'b1) : y;
 
   // ---- cut B
   wire [FRX-1:0] w;
@@ -245,7 +247,7 @@ module cip_fp_sincos #(parameter sig_width = 23, parameter exp_width = 8, parame
   wire [EW-1:0] Ec;
   generate
     if (POLY) begin : g_poly
-      // table + degree-2 polynomial (cip_fx_sinpi, made for binary32: its error is below 0.3 ulp of a binary32
+      // table + degree-2 polynomial (cip_fx_sinpi, made for binary32: its error is below 0.2 ulp of a binary32
       // result, so of any narrower format too); w with at least 39 fraction bits (padded when FRX < 39; the radian
       // reduction's FRX = 2P + 18 bits all go to the product)
       localparam integer WI = (FRX < 39) ? 39 : FRX;

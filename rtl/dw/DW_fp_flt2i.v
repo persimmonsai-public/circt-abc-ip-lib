@@ -43,13 +43,19 @@ module DW_fp_flt2i #(parameter sig_width = 23, parameter exp_width = 8,
            : (rnd == 3'd3) ? (s & (g | sk))
            : (rnd == 3'd4) ? g
            : (g | sk);
-  wire [isize:0] mag = {1'b0, ip} + {{isize{1'b0}}, inc};
-  wire [isize:0] lim = {2'b01, {(isize-1){1'b0}}};       // 2^(isize-1)
-  wire ovf = ia | huge_a | (s ? (mag > lim) : (mag >= lim));
+  // mag = ip + inc is not formed: the range check and the zero test use ip and
+  // inc directly, and the signed result is one increment,
+  // -(ip + inc) = ~ip + ~inc, i.e. zi = (ip ^ s) + (inc ^ s)
+  wire [isize-1:0] lim1 = {1'b0, {(isize-1){1'b1}}};     // 2^(isize-1) - 1
+  wire top  = ip[isize-1];                               // ip >= 2^(isize-1)
+  wire at1  = (ip == lim1);                              // ip == 2^(isize-1) - 1
+  wire atl  = top & ~|ip[isize-2:0];                     // ip == 2^(isize-1)
+  // s: ip + inc > 2^(isize-1); else ip + inc >= 2^(isize-1)
+  wire ovf = ia | huge_a | (s ? ((top & ~atl) | (atl & inc)) : (top | (at1 & inc)));
   wire [isize-1:0] imax = {1'b0, {(isize-1){1'b1}}};
   wire [isize-1:0] imin = {1'b1, {(isize-1){1'b0}}};
-  wire [isize-1:0] zi = s ? (~mag[isize-1:0] + 1'b1) : mag[isize-1:0];
+  wire [isize-1:0] zi = (ip ^ {isize{s}}) + {{(isize-1){1'b0}}, inc ^ s};
   assign z = na ? imax : ovf ? (s ? imin : imax) : zi;
   wire ok = ~na & ~ovf;
-  assign status = {1'b0, ~na & ovf, ok & (g | sk), 2'b00, na | ovf, 1'b0, ok & ~|mag};
+  assign status = {1'b0, ~na & ovf, ok & (g | sk), 2'b00, na | ovf, 1'b0, ok & ~|ip & ~inc};
 endmodule
